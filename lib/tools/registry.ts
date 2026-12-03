@@ -78,6 +78,7 @@ export type ToolId =
   | "jee-main-photo"
   | "upessc-photo"
   | "uptet-photo"
+  | "nda-cds-photo"
   | "rrc-apprentice-photo"
   | "indian-bank-photo"
   | "kea-photo"
@@ -626,11 +627,22 @@ export const tools: Record<ToolId, ToolDefinition> = {
     path: "/tools/upsc-photo",
     name: "UPSC Photo Resizer",
     navLabel: "UPSC photo",
-    summary: "Crop and size a photo or signature for a UPSC application using the numbers in your notice.",
-    linkText: "Prepare a photo for a UPSC application",
+    summary: "The UPSC photo (JPG, 20–200 KB, face 75%) and triple signature (20–100 KB, 350–500 px) for every UPSC exam.",
+    linkText: "Prepare your UPSC photo and triple signature",
     category: "application",
-    related: ["image-cropper", "resize-image-to-kb", "passport-photo-resizer", "signature-resizer", "50kb-photo", "image-compressor"],
-    updated: "2026-10-07",
+    related: ["nda-cds-photo", "afcat-photo", "live-photo-practice", "signature-resizer", "white-background-photo", "resize-image-to-kb"],
+    updated: "2026-12-03",
+  },
+  "nda-cds-photo": {
+    id: "nda-cds-photo",
+    path: "/tools/nda-cds-photo",
+    name: "NDA & CDS Photo and Signature",
+    navLabel: "NDA/CDS photo",
+    summary: "UPSC NDA and CDS 2027: photo JPG of 20–200 KB with a white background, live photo, and triple signature of 20–100 KB.",
+    linkText: "Prepare your NDA or CDS photo and signature",
+    category: "application",
+    related: ["upsc-photo", "afcat-photo", "live-photo-practice", "white-background-photo", "signature-resizer", "image-cropper"],
+    updated: "2026-12-03",
   },
   "ibps-photo": {
     id: "ibps-photo",
@@ -1452,6 +1464,7 @@ export const toolOrder: ToolId[] = [
   "live-photo-practice",
   "ssc-photo",
   "upsc-photo",
+  "nda-cds-photo",
   "ibps-photo",
   "sbi-photo",
   "neet-photo",

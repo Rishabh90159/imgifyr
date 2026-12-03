@@ -280,16 +280,9 @@ async function makeFile(page, fileName, kindLabel) {
 }
 {
   const page = await openPage("/tools/upsc-photo");
-  check("UPSC: honest 'no verified requirement' notice with official links", (await page.getByText("No verified requirement to apply yet").count()) === 1 && (await page.locator('a[href="https://upsconline.nic.in/"]').count()) >= 1);
-  await page.locator("#req-width").fill("350");
-  await page.locator("#req-height").fill("350");
-  await page.locator("#req-minKB").fill("20");
-  await page.locator("#req-maxKB").fill("300");
+  check("UPSC: official CAF instructions linked", (await page.locator('a[href^="https://upsconline.nic.in/caf/assets/PDF/"]').count()) >= 1);
   const r = await makeFile(page, "portrait.jpg");
-  check("UPSC: user-entered 350 × 350 px, 20–300 KB applied", r.info.width === 350 && r.info.height === 350 && r.dl.buf.length >= 20 * KB && r.dl.buf.length <= 300 * KB, `${r.dl.buf.length} bytes`);
-  await page.locator("#req-width").fill("350");
-  await page.locator("#req-height").fill("");
-  check("UPSC: half-entered size explained", (await page.getByText("Enter both width and height in pixels").count()) === 1 && (await page.getByRole("button", { name: /^Create/ }).isDisabled()));
+  check("UPSC: photo JPG within 20–200 KB", r.dl.buf.length >= 20 * KB && r.dl.buf.length <= 200 * KB, `${r.info.width}×${r.info.height}, ${r.dl.buf.length} bytes`);
   await page.close();
 }
 {

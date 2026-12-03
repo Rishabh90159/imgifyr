@@ -49,9 +49,12 @@ export interface ImageSpec {
   /**
    * How the pixel size relates to the source: stated exactly, stated as "preferred",
    * stated as a minimum (the tool produces that minimum), or derived by the tool
-   * from a physical print size at `dpi`.
+   * from a physical print size at `dpi`; or, for "range", the source gives a range for each side (`pixelRange`)
+   * and widthPx × heightPx is the size the tool saves, chosen inside it.
    */
-  pixelBasis?: "stated" | "preferred" | "minimum" | "derived";
+  pixelBasis?: "stated" | "preferred" | "minimum" | "derived" | "range";
+  /** Smallest and largest accepted pixels for each side, when the source states a range (UPSC signature: 350–500). */
+  pixelRange?: { min: number; max: number };
   /** Physical size as written in the source, for display only (e.g. "4.5 cm × 3.5 cm"). */
   physical?: string;
   /** Crop shape (width / height). Derived from the stated pixel or physical size; omitted when the source gives neither. */
@@ -64,6 +67,17 @@ export interface ImageSpec {
   faceCoverage?: number;
   /** Requirements as stated in the source. */
   rules: string[];
+}
+
+/** True when a width × height meets the spec's pixel rule (exact, minimum or range); specs without pixels always pass. */
+export function pixelsMeetSpec(spec: ImageSpec, width: number, height: number): boolean {
+  if (spec.pixelBasis === "range" && spec.pixelRange) {
+    const { min, max } = spec.pixelRange;
+    return width >= min && width <= max && height >= min && height <= max;
+  }
+  if (!spec.widthPx || !spec.heightPx) return true;
+  if (spec.pixelBasis === "minimum") return width >= spec.widthPx && height >= spec.heightPx;
+  return width === spec.widthPx && height === spec.heightPx;
 }
 
 export interface RequirementSet {

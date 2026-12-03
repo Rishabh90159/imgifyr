@@ -312,9 +312,17 @@ export const KEYWORD_MAP: KeywordTarget[] = [
   {
     path: "/tools/upsc-photo",
     primary: "upsc photo",
-    secondary: ["upsc photo size", "upsc signature size", "upsc photo resizer", "nda photo size", "cds photo size"],
+    secondary: ["upsc photo size", "upsc signature size", "upsc photo resizer", "upsc triple signature", "upsc photo and signature size"],
     intent: "application",
-    supportedBy: ["/tools/application-photos"],
+    supportedBy: ["/tools/application-photos", "/tools/nda-cds-photo"],
+  },
+  {
+    path: "/tools/nda-cds-photo",
+    primary: "nda photo size",
+    // Google India autocomplete, 3 Dec 2026: "nda photo resizer", "nda photo size in kb", "nda signature size", "upsc cds photo size".
+    secondary: ["cds photo size", "nda photo resizer", "nda photo size in kb", "nda signature size", "nda signature format", "upsc nda photo size", "upsc cds photo size", "nda form photo size"],
+    intent: "application",
+    supportedBy: ["/tools/upsc-photo", "/tools/application-photos", "/tools/afcat-photo"],
   },
   {
     path: "/tools/ibps-photo",

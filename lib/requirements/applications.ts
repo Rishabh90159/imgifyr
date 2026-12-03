@@ -1358,24 +1358,72 @@ const UPTET_SETS: RequirementSet[] = [
   },
 ];
 
+// ---------------------------------------------------------------- UPSC (Common Application Form)
+// "Instructions for uploading the photo & signature", linked from the Common Application Form on upsconline.nic.in and
+// used for every UPSC exam (CSE, NDA, CDS and the rest). The NDA & NA (I) 2027 notice (Notice 03/2027-NDA-I, Note 2-4)
+// points to these instructions. Photo: colour JPG, 20-200 KB, face at least 75% of the photo, plain white background.
+// Signature: three signatures one below the other, one JPG, 20-100 KB, 350-500 pixels.
+
+const UPSC_SETS: RequirementSet[] = [
+  {
+    id: "upsc-caf-2026",
+    name: "Common Application Form (CAF), used for NDA, CDS, Civil Services and every UPSC exam",
+    photo: {
+      kind: "photo",
+      fileName: "photo.jpg",
+      format: "JPG",
+      minKB: 20,
+      maxKB: 200,
+      faceCoverage: 75,
+      rules: [
+        "Latest passport-size colour photo in JPG, 20–200 KB, saved with the file name ‘photo’",
+        "Face covers at least 75% (3/4th) of the photo, looking straight at the camera, both ears visible",
+        "Plain white background; no shadows, no dark or coloured glasses, no uniform, eyes open",
+      ],
+    },
+    signature: {
+      kind: "signature",
+      label: "Triple signature",
+      fileName: "signature.jpg",
+      format: "JPG",
+      widthPx: 400,
+      heightPx: 500,
+      pixelBasis: "range",
+      pixelRange: { min: 350, max: 500 },
+      aspect: 400 / 500,
+      minKB: 20,
+      maxKB: 100,
+      rules: [
+        "Sign three times, one below the other, in black ink on plain white paper, with space between them",
+        "Scan all three in one clear image, upright, saved as JPG with the file name ‘signature’",
+        "20–100 KB and 350–500 pixels; files outside these are rejected",
+      ],
+    },
+    livePhotoCapture: {
+      rules: [
+        "A live photo is also compulsory: capture it with this device's camera, or scan the QR code and use your phone",
+        "Take it in good light with your face clearly visible; it is matched with the uploaded photo, and a mismatch stops the application",
+      ],
+    },
+    notes: [
+      "The uploaded photo and the live photo must look like the same person: use a recent photo.",
+      "Category, disability and other certificates are PDFs of 50–300 KB.",
+    ],
+    source: {
+      title: "Instructions for Uploading the Photo & Signature",
+      url: "https://upsconline.nic.in/caf/assets/PDF/instruction-photo-signature-upload-upsc.pdf",
+      publisher: "Union Public Service Commission (UPSC)",
+      section: "Sections 1 to 3, pages 2 to 5",
+      lastVerified: "2026-12-03",
+    },
+  },
+];
+
 // ---------------------------------------------------------------- Applications
 
 export const APPLICATIONS = {
   ssc: { name: "SSC", fullName: "Staff Selection Commission", sets: SSC_SETS },
-  upsc: {
-    name: "UPSC",
-    fullName: "Union Public Service Commission",
-    sets: [],
-    unverified: {
-      reason:
-        "UPSC's current photo instructions are published inside its online application portal. The publicly available UPSC documents we checked give different pixel limits from each other, so we couldn't confirm which values apply to the current application form.",
-      whereToCheck: [
-        { label: "UPSC online application portal (Instructions and FAQs > Photos and Signature)", url: "https://upsconline.nic.in/" },
-        { label: "UPSC website: examination notices", url: "https://upsc.gov.in/" },
-      ],
-      checkedOn: "2026-10-07",
-    },
-  },
+  upsc: { name: "UPSC", fullName: "Union Public Service Commission", sets: UPSC_SETS },
   ibps: { name: "IBPS", fullName: "Institute of Banking Personnel Selection", sets: IBPS_SETS },
   sbi: { name: "SBI", fullName: "State Bank of India", sets: SBI_SETS },
   neet: { name: "NEET", fullName: "National Eligibility cum Entrance Test (UG), conducted by NTA", sets: NEET_SETS },

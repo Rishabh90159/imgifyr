@@ -14,7 +14,7 @@ import { handOffFiles } from "@/lib/handoff";
 import { toImageToolError, type ImageToolError } from "@/lib/image-processing/errors";
 import { RASTER_INPUT_FORMATS } from "@/lib/image-processing/formats";
 import { deriveCrop, KIT_GROUPS, shortNoticeName, specAspect, type KitExam, type KitSet } from "@/lib/requirements/kit";
-import { formatKbRange, type ImageSpec } from "@/lib/requirements/types";
+import { formatKbRange, type ImageSpec, pixelsMeetSpec } from "@/lib/requirements/types";
 import type { ToolId } from "@/lib/tools/registry";
 import { formatBytes } from "@/lib/utils/format";
 import { useJobRunner, useSourceImage, useToolOpen, type SourceImage } from "./hooks";
@@ -46,9 +46,8 @@ interface KitFile {
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function pixelsOk(spec: ImageSpec, width: number, height: number, grown: boolean): boolean {
-  if (!spec.widthPx || !spec.heightPx || grown) return true;
-  if (spec.pixelBasis === "minimum") return width >= spec.widthPx && height >= spec.heightPx;
-  return width === spec.widthPx && height === spec.heightPx;
+  if (grown && spec.pixelBasis !== "range") return true;
+  return pixelsMeetSpec(spec, width, height);
 }
 
 export function ExamKitTool({ exams }: { exams: KitExam[] }) {
