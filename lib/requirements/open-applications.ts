@@ -13,6 +13,7 @@ export interface OpenApplication {
 }
 
 export const OPEN_APPLICATIONS: OpenApplication[] = [
+  { tool: "uptet-photo", exam: "UPTET February 2027 (UPESSC Advt 10/2026)", closes: "2026-12-23" },
   { tool: "upessc-photo", exam: "UP TGT 2026 (UPESSC Advt 07/2026)", closes: "2026-11-23" },
   { tool: "upessc-photo", exam: "UPESSC Principal and Headmaster (08 and 09/2026)", closes: "2026-11-22" },
   { tool: "jee-main-photo", exam: "JEE Main 2027, Session 1", closes: "2026-11-22" },

@@ -77,6 +77,7 @@ export type ToolId =
   | "dsssb-photo"
   | "jee-main-photo"
   | "upessc-photo"
+  | "uptet-photo"
   | "rrc-apprentice-photo"
   | "indian-bank-photo"
   | "kea-photo"
@@ -978,8 +979,19 @@ export const tools: Record<ToolId, ToolDefinition> = {
     summary: "The UPESSC myOTR photo, signature and hand-written declaration (10–100 KB each) for UP TGT and every UPESSC exam.",
     linkText: "Prepare your UPESSC OTR photo, signature and declaration",
     category: "application",
-    related: ["upsssc-photo", "signature-resizer", "100kb-photo", "compress-pdf", "compress-pdf-to-1mb", "resize-image-to-kb"],
+    related: ["uptet-photo", "upsssc-photo", "signature-resizer", "100kb-photo", "compress-pdf-to-1mb", "resize-image-to-kb"],
     updated: "2026-11-18",
+  },
+  "uptet-photo": {
+    id: "uptet-photo",
+    path: "/tools/uptet-photo",
+    name: "UPTET Photo & Signature",
+    navLabel: "UPTET photo",
+    summary: "UPTET 2027 photo, signature and declaration: JPG files of 10–100 KB for the UPESSC One Time Registration.",
+    linkText: "Prepare your UPTET photo and signature",
+    category: "application",
+    related: ["upessc-photo", "ctet-photo", "signature-resizer", "100kb-photo", "live-photo-practice", "compress-pdf-to-200kb"],
+    updated: "2026-12-03",
   },
   "rrc-apprentice-photo": {
     id: "rrc-apprentice-photo",
@@ -1447,6 +1459,7 @@ export const toolOrder: ToolId[] = [
   "rrb-photo",
   "upsssc-photo",
   "upessc-photo",
+  "uptet-photo",
   "dsssb-photo",
   "rrc-apprentice-photo",
   "indian-bank-photo",

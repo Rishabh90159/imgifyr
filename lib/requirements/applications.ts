@@ -1311,6 +1311,53 @@ const UPESSC_SETS: RequirementSet[] = [
   },
 ];
 
+// ---------------------------------------------------------------- UPTET (run by UPESSC)
+// Advt. 10/2026 (UP-TET, February 2027), Hindi: para 5.2 makes the OTR-based online application mandatory; para 5.12
+// asks for the signature and a passport-size photo in JPG or JPEG; para 5.13 asks for documents as PDF; para 5.6
+// rejects forms without a photo of the prescribed size, a clear signature and the accepted declaration. The KB limits
+// are those of the myOTR portal where the files are uploaded (UPESSC myOTR user manual, section 4.6, Step-5).
+
+const UPTET_SETS: RequirementSet[] = [
+  {
+    id: "uptet-2027-advt-10-2026",
+    name: "UP-TET February 2027 (Advt. 10/2026): primary and upper primary levels",
+    photo: {
+      kind: "photo",
+      format: "JPG/JPEG",
+      minKB: 10,
+      maxKB: 100,
+      rules: ["Passport-size photograph, JPG or JPEG (advertisement para 5.12)", "10–100 KB, the myOTR upload limit"],
+    },
+    signature: {
+      kind: "signature",
+      format: "JPG/JPEG",
+      minKB: 10,
+      maxKB: 100,
+      rules: ["A clear signature, JPG or JPEG (para 5.6 and 5.12)", "10–100 KB, the myOTR upload limit"],
+    },
+    declaration: {
+      kind: "declaration",
+      format: "JPG/JPEG",
+      minKB: 10,
+      maxKB: 100,
+      rules: ["Copy by hand the declaration myOTR shows, then upload a photo or scan of it", "10–100 KB"],
+    },
+    notes: [
+      "One Time Registration (OTR) on upessc.up.gov.in is compulsory before the UP-TET form (para 5.2); the photo, signature and declaration are uploaded there.",
+      "Creating the OTR account also takes a live photograph with your camera, or a phone through the “Live QR” option, used on the admit card: plain, well-lit background, face and both ears visible, no cap or dark glasses.",
+      "Certificates and documents are uploaded as PDF (para 5.13).",
+      "Apply and pay the fee from 24 November to 23 December 2026; corrections until 27 December 2026. Exam on 26 and 27 February 2027.",
+    ],
+    source: {
+      title: "UPESSC Advertisement No. 10/2026: Uttar Pradesh Teacher Eligibility Test (UP-TET)",
+      url: "https://upessc.up.gov.in/Advertisment/52a659bd-63ae-4890-a78e-4f1378a21f3a.pdf",
+      publisher: "Uttar Pradesh Education Services Selection Commission (UPESSC)",
+      section: "Paras 1, 5.2, 5.6, 5.12 and 5.13, pages 2 and 4, in Hindi",
+      lastVerified: "2026-12-03",
+    },
+  },
+];
+
 // ---------------------------------------------------------------- Applications
 
 export const APPLICATIONS = {
@@ -1353,6 +1400,7 @@ export const APPLICATIONS = {
   upsssc: { name: "UPSSSC", fullName: "Uttar Pradesh Subordinate Services Selection Commission", sets: UPSSSC_SETS },
   dsssb: { name: "DSSSB", fullName: "Delhi Subordinate Services Selection Board", sets: DSSSB_SETS },
   upessc: { name: "UPESSC", fullName: "Uttar Pradesh Education Services Selection Commission", sets: UPESSC_SETS },
+  uptet: { name: "UPTET", fullName: "Uttar Pradesh Teacher Eligibility Test, conducted by UPESSC", sets: UPTET_SETS },
 } satisfies Record<string, ApplicationRequirements>;
 
 export type ApplicationId = keyof typeof APPLICATIONS;
