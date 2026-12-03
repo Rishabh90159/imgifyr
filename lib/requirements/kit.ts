@@ -26,6 +26,7 @@ export const KIT_EXAMS: { id: ApplicationId; tool: ToolId; group: KitGroup }[] =
   { id: "kcet", tool: "kcet-photo", group: "Entrance exams" },
   { id: "ctet", tool: "ctet-photo", group: "Teaching, police and state jobs" },
   { id: "upessc", tool: "upessc-photo", group: "Teaching, police and state jobs" },
+  { id: "uptet", tool: "uptet-photo", group: "Teaching, police and state jobs" },
   { id: "upsssc", tool: "upsssc-photo", group: "Teaching, police and state jobs" },
   { id: "upPolice", tool: "up-police-photo", group: "Teaching, police and state jobs" },
   { id: "gujaratPolice", tool: "gujarat-police-photo", group: "Teaching, police and state jobs" },

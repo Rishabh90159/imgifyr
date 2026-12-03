@@ -376,6 +376,14 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     supportedBy: ["/tools/application-photos", "/tools/upsssc-photo", "/tools/signature-resizer"],
   },
   {
+    path: "/tools/uptet-photo",
+    primary: "uptet photo",
+    // Google India autocomplete, 3 Dec 2026: "uptet photo and signature size", "uptet photo resizer", "uptet live photo", "uptet signature resize".
+    secondary: ["uptet photo and signature size", "uptet photo size", "uptet photo resizer", "uptet signature size", "uptet signature resize", "uptet live photo", "up tet photo size", "uptet form photo size"],
+    intent: "application",
+    supportedBy: ["/tools/application-photos", "/tools/upessc-photo", "/tools/signature-resizer"],
+  },
+  {
     path: "/tools/driving-licence-photo",
     primary: "driving licence photo",
     secondary: ["driving licence photo size", "sarathi photo size", "sarathi photo and signature size", "learner licence photo size", "dl photo upload size", "parivahan photo size"],
