@@ -27,6 +27,8 @@ const OFFICIAL_HOSTS = [
   "apply.upessc.org",
   // UPESSC's own site, which hosts the UPTET advertisement.
   "upessc.up.gov.in",
+  // UPSC Common Application Form instructions.
+  "upsconline.nic.in",
   "www.rrccr.com",
   "indianbank.bank.in",
   // KEA's notices, linked from cetonline.karnataka.gov.in/kea.
@@ -106,8 +108,11 @@ describe("requirement data", () => {
       expect(spec?.widthPx).toBeUndefined();
     }
 
-    expect(APPLICATIONS.upsc.sets).toHaveLength(0);
-    expect(APPLICATIONS.upsc.unverified?.reason).toBeTruthy();
+    const upsc = APPLICATIONS.upsc.sets[0];
+    expect(upsc.photo, "UPSC CAF: colour JPG 20–200 KB, face 75%, no pixel size").toMatchObject({ minKB: 20, maxKB: 200, faceCoverage: 75 });
+    expect(upsc.photo?.widthPx).toBeUndefined();
+    expect(upsc.signature, "UPSC CAF: triple signature 20–100 KB, 350–500 px").toMatchObject({ minKB: 20, maxKB: 100, pixelBasis: "range", pixelRange: { min: 350, max: 500 } });
+    expect(upsc.livePhotoCapture).toBeTruthy();
 
     for (const set of [...APPLICATIONS.ibps.sets, ...APPLICATIONS.sbi.sets]) {
       expect(set.photo).toMatchObject({ widthPx: 200, heightPx: 230, minKB: 20, maxKB: 50, pixelBasis: "preferred" });
@@ -144,6 +149,8 @@ describe("registry and freshness", () => {
     "jee-main-photo": APPLICATIONS.jee.sets,
     "upessc-photo": APPLICATIONS.upessc.sets,
     "uptet-photo": APPLICATIONS.uptet.sets,
+    "upsc-photo": APPLICATIONS.upsc.sets,
+    "nda-cds-photo": APPLICATIONS.upsc.sets,
     "rrc-apprentice-photo": APPLICATIONS.rrc.sets,
     "indian-bank-photo": APPLICATIONS.indianBank.sets,
     "kea-photo": APPLICATIONS.kea.sets,
@@ -161,10 +168,10 @@ describe("registry and freshness", () => {
     }
   });
 
-  it("has 106 tools in five navigation groups, each related list pointing to other existing tools", () => {
-    expect(allTools).toHaveLength(106);
+  it("has 107 tools in five navigation groups, each related list pointing to other existing tools", () => {
+    expect(allTools).toHaveLength(107);
     expect(toolsIn("size").map((t) => t.id)).toEqual(["10kb-photo", "20kb-photo", "30kb-photo", "50kb-photo", "100kb-photo", "200kb-photo", "500kb-photo", "200x230-photo", "413x531-photo", "630x810-photo", "600x600-photo", "140x60-signature", "20kb-signature", "30kb-signature", "mb-to-kb-converter"]);
-    expect(toolsIn("application")).toHaveLength(31);
+    expect(toolsIn("application")).toHaveLength(32);
     expect(toolsIn("image")).toHaveLength(32);
     expect(toolsIn("convert")).toHaveLength(14);
     expect(toolsIn("pdf").map((t) => t.id)).toEqual(["word-to-pdf", "pdf-to-word", "merge-pdf", "compress-pdf", "compress-pdf-to-50kb", "compress-pdf-to-100kb", "compress-pdf-to-200kb", "compress-pdf-to-300kb", "compress-pdf-to-500kb", "compress-pdf-to-1mb", "compress-pdf-to-2mb", "document-scanner", "pdf-to-jpg", "pdf-to-png"]);

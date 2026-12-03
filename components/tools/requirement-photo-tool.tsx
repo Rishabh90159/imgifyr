@@ -12,7 +12,7 @@ import { track } from "@/lib/analytics";
 import { toImageToolError } from "@/lib/image-processing/errors";
 import { FORMATS, RASTER_INPUT_FORMATS } from "@/lib/image-processing/formats";
 import type { BackgroundCleanup } from "@/lib/image-processing/types";
-import { formatKbRange, IMAGE_KINDS, type ImageKind, type ImageSpec, type RequirementSet } from "@/lib/requirements/types";
+import { formatKbRange, IMAGE_KINDS, type ImageKind, type ImageSpec, type RequirementSet, pixelsMeetSpec } from "@/lib/requirements/types";
 import type { ToolId } from "@/lib/tools/registry";
 import { formatBytes, formatDimensions, KB, outputFileName, sizeBucket } from "@/lib/utils/format";
 import { useJobRunner, useSourceImage, useToolOpen, type SourceImage } from "./hooks";
@@ -486,7 +486,9 @@ function RequirementPhotoToolInner({ tool, sets, groupLabel, setLabel, appName }
 
 function SpecLine({ spec }: { spec: ImageSpec }) {
   const parts = [
-    spec.widthPx && spec.heightPx
+    spec.pixelBasis === "range" && spec.pixelRange && spec.widthPx && spec.heightPx
+      ? `${spec.widthPx} × ${spec.heightPx} px (within the accepted ${spec.pixelRange.min}–${spec.pixelRange.max} px)`
+      : spec.widthPx && spec.heightPx
       ? `${spec.widthPx} × ${spec.heightPx} px${spec.pixelBasis === "preferred" ? " (preferred)" : spec.pixelBasis === "minimum" ? " (minimum accepted)" : ""}`
       : spec.physical
         ? `${spec.physical}`
@@ -529,6 +531,9 @@ function Checklist({
       ok: image.width === out.widthPx && image.height === out.heightPx,
       detail: `${formatDimensions(image.width, image.height)}, enlarged from the ${spec?.pixelBasis === "minimum" ? "minimum" : "preferred"} ${made.grownFrom.width} × ${made.grownFrom.height} to reach the minimum file size`,
     });
+  } else if (spec?.pixelBasis === "range" && spec.pixelRange) {
+    const ok = pixelsMeetSpec(spec, image.width, image.height);
+    checks.push({ label: "Pixel size", ok, detail: `${formatDimensions(image.width, image.height)} (accepted ${spec.pixelRange.min}–${spec.pixelRange.max} px each side)` });
   } else if (out.widthPx && out.heightPx) {
     const ok = spec?.pixelBasis === "minimum" ? image.width >= out.widthPx && image.height >= out.heightPx : image.width === out.widthPx && image.height === out.heightPx;
     const word = spec?.pixelBasis === "preferred" ? "preferred" : spec?.pixelBasis === "minimum" ? "at least" : "required";

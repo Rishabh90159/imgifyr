@@ -250,6 +250,7 @@ function latestVerified(sets: RequirementSet[]): string {
 }
 
 export function pixelText(s: ImageSpec): string {
+  if (s.pixelBasis === "range" && s.pixelRange) return `${s.pixelRange.min}–${s.pixelRange.max} px each side`;
   if (!s.widthPx || !s.heightPx) return "Not specified";
   const size = `${s.widthPx} × ${s.heightPx} px`;
   switch (s.pixelBasis) {
