@@ -89,6 +89,11 @@ export function ImageCropper({
     setPan({ x: 0.5, y: 0.5 });
   }, [src, rotation]);
 
+  // The stage takes the image's own shape (between 12rem and the old fixed height), so a wide photo doesn't sit in a
+  // strip of empty checkerboard on a phone. Until the width is measured, the CSS height below applies.
+  const maxStage = typeof window === "undefined" ? 480 : Math.min(window.innerHeight * 0.6, 480);
+  const stageHeight = box.width ? Math.round(clamp((box.width * imageHeight) / imageWidth, 192, Math.max(192, maxStage))) : undefined;
+
   const current = draft ?? crop;
   const fit = box.width && box.height ? Math.min(box.width / imageWidth, box.height / imageHeight) : 0;
   const dispW = imageWidth * fit * zoom;
@@ -225,8 +230,8 @@ export function ImageCropper({
         onPointerMove={onPointerMove}
         onPointerUp={endPointer}
         onPointerCancel={endPointer}
-        className="checkerboard relative h-[min(60vh,30rem)] min-h-[17rem] touch-none select-none overflow-hidden rounded-md border border-line"
-        style={{ cursor: zoom > 1 ? "grab" : "default" }}
+        className={`checkerboard relative touch-none select-none overflow-hidden rounded-md border border-line ${stageHeight ? "" : "h-[min(60vh,30rem)] min-h-[17rem]"}`}
+        style={{ cursor: zoom > 1 ? "grab" : "default", height: stageHeight }}
       >
         {fit > 0 ? (
           <>
