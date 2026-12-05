@@ -20,6 +20,7 @@ const SEARCHED = {
   "/tools/gujarat-police-photo": ["gujarat police photo size", "photo and signature size", "ojas photo size", "15 kb", "lokrakshak"],
   "/tools/uksssc-photo": ["uksssc photo size", "photo and signature size", "thumb impression", "150 × 100", "live photo"],
   "/tools/uptet-photo": ["uptet photo and signature size", "uptet photo resizer", "live photo", "10–100 kb", "jpg"],
+  "/tools/rbi-photo": ["rbi photo size", "rbi photo and signature size", "rbi signature size", "200 × 230", "declaration"],
   "/tools/document-scanner": ["document scanner online", "scan document to pdf", "camscanner alternative", "phone photo to scanned pdf", "scan a certificate to a 200 kb pdf"],
   "/tools/compress-pdf-to-100kb": ["compress pdf to 100kb", "reduce pdf size to 100kb", "pdf size reducer"],
   "/tools/compress-pdf-to-200kb": ["compress pdf to 200kb", "reduce pdf size to 200kb", "pdf size reducer to 200kb"],

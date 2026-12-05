@@ -521,6 +521,14 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     supportedBy: ["/tools/application-photos", "/tools/ibps-photo", "/tools/signature-resizer"],
   },
   {
+    path: "/tools/rbi-photo",
+    primary: "rbi photo size",
+    // Google India autocomplete, 5 Dec 2026: "rbi photo and signature size", "rbi grade b photo size", "rbi signature size", "rbi declaration size".
+    secondary: ["rbi photo and signature size", "rbi signature size", "rbi grade a photo size", "rbi grade b photo size", "rbi declaration size", "rbi declaration format", "rbi assistant photo size", "rbi photo resizer"],
+    intent: "application",
+    supportedBy: ["/tools/application-photos", "/tools/ibps-photo", "/tools/thumb-impression-resizer"],
+  },
+  {
     path: "/tools/rrc-apprentice-photo",
     // Search Console, 7 Oct – 3 Nov 2026: "railway signature size in pixels" (11), "rrb photo resizer".
     primary: "railway apprentice photo size",
