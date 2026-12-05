@@ -466,6 +466,34 @@ const INDIAN_BANK_SETS: RequirementSet[] = [
   },
 ];
 
+// ---------------------------------------------------------------- RBI (Reserve Bank of India Services Board)
+// Advt. RBISB/DA/03/2026-27, Officers in Grade 'A' (DR) (General) in CSG Cadre, PY 2026: Appendix-I (D), "Guidelines for
+// scanning & uploading the photograph and signature". Same sizes and preferred pixels as IBPS; a live photo is also
+// captured; the declaration text is IBPS's word for word; without a left thumb, the right thumb may be used.
+
+const RBI_SETS: RequirementSet[] = [
+  {
+    id: "rbi-grade-a-csg-py2026",
+    name: "Officers in Grade 'A' (DR) (General), CSG Cadre, Panel Year 2026 (40 posts)",
+    photo: bankingPhoto(),
+    signature: bankingSignature(),
+    thumb: SBI_THUMB,
+    declaration: IBPS_DECLARATION,
+    notes: [
+      BANKING_LIVE_NOTE,
+      "Signature and declaration in CAPITAL LETTERS are not accepted; the declaration must be in your own handwriting, in English.",
+      "Apply online on rbi.org.in from 4 to 24 December 2026. The online exam is on 18 January 2027.",
+    ],
+    source: {
+      title: "Advt. RBISB/DA/03/2026-27, Appendix-I: Instructions for online application",
+      url: "https://rbidocs.rbi.org.in/rdocs/content/pdfs/DARODR04122026_AP1.pdf",
+      publisher: "Reserve Bank of India Services Board",
+      section: "Appendix-I, (D) Guidelines for scanning and uploading the photograph and signature",
+      lastVerified: "2026-12-05",
+    },
+  },
+];
+
 // ---------------------------------------------------------------- Driving licence (Parivahan Sarathi)
 // Sarathi's own "Photo and Signature Scan & Upload Process" PDF. Some states take the photo from Aadhaar e-KYC instead.
 
@@ -1430,6 +1458,7 @@ export const APPLICATIONS = {
   jee: { name: "JEE Main", fullName: "Joint Entrance Examination (Main), conducted by NTA", sets: JEE_SETS },
   rrb: { name: "RRB", fullName: "Railway Recruitment Boards (Indian Railways)", sets: RRB_SETS },
   rrc: { name: "RRC Central Railway", fullName: "Railway Recruitment Cell, Central Railway", sets: RRC_SETS },
+  rbi: { name: "RBI", fullName: "Reserve Bank of India Services Board", sets: RBI_SETS },
   indianBank: { name: "Indian Bank", fullName: "Indian Bank (public sector bank)", sets: INDIAN_BANK_SETS },
   kea: { name: "KEA", fullName: "Karnataka Examinations Authority", sets: KEA_SETS },
   afcat: { name: "AFCAT", fullName: "Air Force Common Admission Test (Indian Air Force)", sets: AFCAT_SETS },

@@ -79,6 +79,7 @@ export type ToolId =
   | "upessc-photo"
   | "uptet-photo"
   | "nda-cds-photo"
+  | "rbi-photo"
   | "rrc-apprentice-photo"
   | "indian-bank-photo"
   | "kea-photo"
@@ -1027,6 +1028,17 @@ export const tools: Record<ToolId, ToolDefinition> = {
     related: ["ibps-photo", "sbi-photo", "signature-resizer", "50kb-photo", "change-image-dpi", "resize-image-to-kb"],
     updated: "2026-11-18",
   },
+  "rbi-photo": {
+    id: "rbi-photo",
+    path: "/tools/rbi-photo",
+    name: "RBI Photo & Signature",
+    navLabel: "RBI photo",
+    summary: "RBI Grade A 2026: photo 200 × 230 (20–50 KB), signature 140 × 60 (10–20 KB), left thumb and hand-written declaration.",
+    linkText: "Prepare your RBI photo, signature, thumb and declaration",
+    category: "application",
+    related: ["ibps-photo", "sbi-photo", "indian-bank-photo", "thumb-impression-resizer", "signature-resizer", "change-image-dpi"],
+    updated: "2026-12-05",
+  },
   "kea-photo": {
     id: "kea-photo",
     path: "/tools/kea-photo",
@@ -1476,6 +1488,7 @@ export const toolOrder: ToolId[] = [
   "dsssb-photo",
   "rrc-apprentice-photo",
   "indian-bank-photo",
+  "rbi-photo",
   "kea-photo",
   "afcat-photo",
   "cuet-photo",
