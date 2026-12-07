@@ -81,6 +81,7 @@ export type ToolId =
   | "nda-cds-photo"
   | "rbi-photo"
   | "kerala-psc-photo"
+  | "tnpsc-photo"
   | "rrc-apprentice-photo"
   | "indian-bank-photo"
   | "kea-photo"
@@ -1051,6 +1052,17 @@ export const tools: Record<ToolId, ToolDefinition> = {
     related: ["add-name-and-date-on-photo", "white-background-photo", "signature-resizer", "image-cropper", "upessc-photo", "30kb-photo"],
     updated: "2026-12-07",
   },
+  "tnpsc-photo": {
+    id: "tnpsc-photo",
+    path: "/tools/tnpsc-photo",
+    name: "TNPSC Photo & Signature",
+    navLabel: "TNPSC photo",
+    summary: "TNPSC photo with name and date (130 × 170 px, 20–50 KB) and the 230 × 75 px signature for the One Time Registration.",
+    linkText: "Make your TNPSC photo with name and date, and signature",
+    category: "application",
+    related: ["kerala-psc-photo", "add-name-and-date-on-photo", "white-background-photo", "signature-resizer", "image-cropper", "change-image-dpi"],
+    updated: "2026-12-07",
+  },
   "kea-photo": {
     id: "kea-photo",
     path: "/tools/kea-photo",
@@ -1502,6 +1514,7 @@ export const toolOrder: ToolId[] = [
   "indian-bank-photo",
   "rbi-photo",
   "kerala-psc-photo",
+  "tnpsc-photo",
   "kea-photo",
   "afcat-photo",
   "cuet-photo",

@@ -17,6 +17,12 @@ export function formatPhotoDate(iso: string, format: DateFormat): string {
 }
 
 /** Caption strip for an output height: text scales with the photo, never below a readable 11 px. */
+/** Layout for a caption strip of a fixed height (TNPSC: 55 of 170 pixels): the largest font that fits the lines in it. */
+export function fixedStripLayout(strip: number, lines: number): { font: number; lineHeight: number; strip: number } {
+  const font = Math.max(8, Math.floor(strip / (Math.max(1, lines) * 1.25 + 0.5)));
+  return { font, lineHeight: Math.round(font * 1.25), strip };
+}
+
 export function stripLayout(height: number, lines: number): { font: number; lineHeight: number; strip: number } {
   const font = Math.max(11, Math.round(height * 0.07));
   const lineHeight = Math.round(font * 1.25);
