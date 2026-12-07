@@ -80,6 +80,7 @@ export type ToolId =
   | "uptet-photo"
   | "nda-cds-photo"
   | "rbi-photo"
+  | "kerala-psc-photo"
   | "rrc-apprentice-photo"
   | "indian-bank-photo"
   | "kea-photo"
@@ -1039,6 +1040,17 @@ export const tools: Record<ToolId, ToolDefinition> = {
     related: ["ibps-photo", "sbi-photo", "indian-bank-photo", "thumb-impression-resizer", "signature-resizer", "change-image-dpi"],
     updated: "2026-12-05",
   },
+  "kerala-psc-photo": {
+    id: "kerala-psc-photo",
+    path: "/tools/kerala-psc-photo",
+    name: "Kerala PSC Photo & Signature",
+    navLabel: "Kerala PSC photo",
+    summary: "Kerala PSC photo with name and date (150 × 200 px, under 30 KB) and the 150 × 100 px signature for the One Time Registration.",
+    linkText: "Make your Kerala PSC photo with name and date, and signature",
+    category: "application",
+    related: ["add-name-and-date-on-photo", "white-background-photo", "signature-resizer", "image-cropper", "upessc-photo", "30kb-photo"],
+    updated: "2026-12-07",
+  },
   "kea-photo": {
     id: "kea-photo",
     path: "/tools/kea-photo",
@@ -1278,7 +1290,7 @@ export const tools: Record<ToolId, ToolDefinition> = {
     summary: "Print your name and the date the photo was taken below it, with a Kerala PSC 150 × 200 px, 30 KB preset.",
     linkText: "Add your name and date on a photo",
     category: "edit",
-    related: ["merge-photo-and-signature", "white-background-photo", "passport-photo-resizer", "image-cropper", "resize-image-to-kb", "20kb-photo"],
+    related: ["kerala-psc-photo", "merge-photo-and-signature", "white-background-photo", "passport-photo-resizer", "image-cropper", "resize-image-to-kb"],
     updated: "2026-10-30",
   },
   "change-image-dpi": {
@@ -1489,6 +1501,7 @@ export const toolOrder: ToolId[] = [
   "rrc-apprentice-photo",
   "indian-bank-photo",
   "rbi-photo",
+  "kerala-psc-photo",
   "kea-photo",
   "afcat-photo",
   "cuet-photo",

@@ -12,7 +12,7 @@ const description =
   "Compress PDF to 100KB for forms with a tight limit: this PDF size reducer shrinks scans and certificates to 100 KB or less in your browser. Free, no upload.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Compress PDF to 100KB – Reduce PDF Size to 100KB Free",
+  title: "Compress PDF to 100KB – PDF Size Reducer 100 KB, Free",
   description,
   path: tool.path,
 });
@@ -60,7 +60,7 @@ export default function CompressPdfTo100kbPage() {
             <li>Check the size shown and download.</li>
           </ol>
 
-          <h2>Getting a scan under 100 KB</h2>
+          <h2>PDF reducer for 100 KB: getting a scan under the limit</h2>
           <p>
             Scanned pages are pictures, so they are saved as compact JPG pages at the highest quality that still fits. Keep
             only the pages the form needs: a single certificate fits far more easily than a ten-page file. Need a little more

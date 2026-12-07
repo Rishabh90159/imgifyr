@@ -31,6 +31,7 @@ const ORDER: { id: ApplicationId; tool: ToolId }[] = [
   { id: "upsssc", tool: "upsssc-photo" },
   { id: "upessc", tool: "upessc-photo" },
   { id: "uptet", tool: "uptet-photo" },
+  { id: "keralaPsc", tool: "kerala-psc-photo" },
   { id: "dsssb", tool: "dsssb-photo" },
   { id: "indianBank", tool: "indian-bank-photo" },
   { id: "rbi", tool: "rbi-photo" },

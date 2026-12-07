@@ -1447,6 +1447,54 @@ const UPSC_SETS: RequirementSet[] = [
   },
 ];
 
+// ---------------------------------------------------------------- Kerala PSC (One Time Registration, Thulasi)
+// Kerala PSC's OTR instructions (otr123.pdf, Malayalam): photo 150 px × 200 px, at most 30 KB, with the candidate's name
+// and the date the photo was taken printed on it; signature 150 px × 100 px, at most 30 KB. The photo instructions
+// (photo_0.pdf) add: JPG, face and shoulders, white or light background, face straight and centred, eyes visible, no cap
+// (except religious headwear) or goggles, and an uploaded photo stays valid for 10 years.
+
+const KERALA_PSC_SETS: RequirementSet[] = [
+  {
+    id: "kerala-psc-otr",
+    name: "One Time Registration (Thulasi profile), used for every Kerala PSC notification",
+    photo: {
+      kind: "photo",
+      format: "JPG",
+      widthPx: 150,
+      heightPx: 200,
+      pixelBasis: "stated",
+      aspect: 150 / 200,
+      maxKB: 30,
+      rules: [
+        "150 pixels wide × 200 pixels high, JPG, at most 30 KB",
+        "Your name and the date the photo was taken must be printed on the photo, at the bottom",
+        "Colour or black-and-white, face and shoulders clearly visible, on a white or light background",
+        "Face straight on and in the centre, eyes clearly visible; no cap (religious headwear allowed) or goggles, not side-on",
+      ],
+    },
+    signature: {
+      kind: "signature",
+      widthPx: 150,
+      heightPx: 100,
+      pixelBasis: "stated",
+      aspect: 150 / 100,
+      maxKB: 30,
+      rules: ["Scanned signature, 150 pixels wide × 100 pixels high, at most 30 KB"],
+    },
+    notes: [
+      "An uploaded photo stays valid for 10 years; a photo without the name and date can lead to the application being rejected at scrutiny.",
+      "You declare in the profile that the photo is your own, taken within ten years, with your name and the photo date legible at the bottom.",
+    ],
+    source: {
+      title: "One Time Registration: instructions to candidates (Malayalam)",
+      url: "https://www.keralapsc.gov.in/sites/default/files/inline-files/otr123.pdf",
+      publisher: "Kerala Public Service Commission",
+      section: "Points 3 and 4; photo details from the Commission's “Instruction regarding photo”",
+      lastVerified: "2026-12-07",
+    },
+  },
+];
+
 // ---------------------------------------------------------------- Applications
 
 export const APPLICATIONS = {
@@ -1477,6 +1525,7 @@ export const APPLICATIONS = {
   upsssc: { name: "UPSSSC", fullName: "Uttar Pradesh Subordinate Services Selection Commission", sets: UPSSSC_SETS },
   dsssb: { name: "DSSSB", fullName: "Delhi Subordinate Services Selection Board", sets: DSSSB_SETS },
   upessc: { name: "UPESSC", fullName: "Uttar Pradesh Education Services Selection Commission", sets: UPESSC_SETS },
+  keralaPsc: { name: "Kerala PSC", fullName: "Kerala Public Service Commission", sets: KERALA_PSC_SETS },
   uptet: { name: "UPTET", fullName: "Uttar Pradesh Teacher Eligibility Test, conducted by UPESSC", sets: UPTET_SETS },
 } satisfies Record<string, ApplicationRequirements>;
 
