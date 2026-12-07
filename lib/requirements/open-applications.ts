@@ -13,6 +13,7 @@ export interface OpenApplication {
 }
 
 export const OPEN_APPLICATIONS: OpenApplication[] = [
+  { tool: "bpsc-photo", exam: "BPSC Assistant Education Development Officer (935 posts)", closes: "2026-12-31" },
   { tool: "rbi-photo", exam: "RBI Officers in Grade A (General), PY 2026 (40 posts)", closes: "2026-12-24" },
   { tool: "nda-cds-photo", exam: "UPSC NDA & NA (I) 2027 (394 vacancies)", closes: "2026-12-22" },
   { tool: "uptet-photo", exam: "UPTET February 2027 (UPESSC Advt 10/2026)", closes: "2026-12-23" },

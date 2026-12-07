@@ -1556,6 +1556,50 @@ const TNPSC_SETS: RequirementSet[] = [
   },
 ];
 
+// ---------------------------------------------------------------- BPSC (One Time Registration)
+// Advt. 16/2026 (Assistant Education Development Officer, 935 posts, Hindi scan), para 9, OTR Step 6: the photo is a live
+// photo taken with a web camera; one English and one Hindi signature are uploaded, each at most 20 KB, width 150-220 px
+// and height 250-320 px. The OTR on bpsconline.bihar.gov.in is compulsory and serves every BPSC advertisement.
+
+const BPSC_SETS: RequirementSet[] = [
+  {
+    id: "bpsc-otr-aedo-16-2026",
+    name: "One Time Registration (used for every BPSC advertisement), as set out in Advt. 16/2026 (AEDO, 935 posts)",
+    signature: {
+      kind: "signature",
+      widthPx: 200,
+      heightPx: 300,
+      pixelBasis: "range",
+      pixelRange: { min: 150, max: 220 },
+      heightRange: { min: 250, max: 320 },
+      aspect: 200 / 300,
+      maxKB: 20,
+      rules: [
+        "Upload two signatures: one in English and one in Hindi",
+        "Each at most 20 KB, width 150–220 pixels and height 250–320 pixels",
+      ],
+    },
+    livePhotoCapture: {
+      rules: [
+        "In OTR Step 6 your photo is captured live with a web camera; no photo file is uploaded",
+        "Then upload the signatures, tick the declaration and select Submit and Lock Profile",
+      ],
+    },
+    notes: [
+      "OTR on bpsconline.bihar.gov.in is compulsory, and the same OTR is valid for every future BPSC advertisement; if you already have one, don't register again.",
+      "AEDO (Advt. 16/2026): apply online from 1 to 31 December 2026; pay the fee by 30 December 2026. Fee ₹100, plus ₹200 biometric fee if you don't give an Aadhaar number.",
+      "Keep 4 recent passport-size photos for document verification.",
+    ],
+    source: {
+      title: "Advertisement No. 16/2026: Assistant Education Development Officer (Hindi)",
+      url: "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/AEDO-Advt-No.-16-2026_BPSC-20261126-d39c5b.pdf",
+      publisher: "Bihar Public Service Commission (BPSC)",
+      section: "Para 8 (dates) and para 9, One Time Registration Step 6, pages 6 and 8",
+      lastVerified: "2026-12-07",
+    },
+  },
+];
+
 // ---------------------------------------------------------------- Applications
 
 export const APPLICATIONS = {
@@ -1586,6 +1630,7 @@ export const APPLICATIONS = {
   upsssc: { name: "UPSSSC", fullName: "Uttar Pradesh Subordinate Services Selection Commission", sets: UPSSSC_SETS },
   dsssb: { name: "DSSSB", fullName: "Delhi Subordinate Services Selection Board", sets: DSSSB_SETS },
   upessc: { name: "UPESSC", fullName: "Uttar Pradesh Education Services Selection Commission", sets: UPESSC_SETS },
+  bpsc: { name: "BPSC", fullName: "Bihar Public Service Commission", sets: BPSC_SETS },
   tnpsc: { name: "TNPSC", fullName: "Tamil Nadu Public Service Commission", sets: TNPSC_SETS },
   keralaPsc: { name: "Kerala PSC", fullName: "Kerala Public Service Commission", sets: KERALA_PSC_SETS },
   uptet: { name: "UPTET", fullName: "Uttar Pradesh Teacher Eligibility Test, conducted by UPESSC", sets: UPTET_SETS },

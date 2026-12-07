@@ -1,6 +1,6 @@
 import type { DetectedFormat } from "@/lib/image-processing/sniff";
 import type { ImageSpec } from "@/lib/requirements/types";
-import { pixelsMeetSpec } from "@/lib/requirements/types";
+import { pixelsMeetSpec, rangeText } from "@/lib/requirements/types";
 import type { PhotoMetrics, SignatureMetrics } from "./metrics";
 
 /**
@@ -115,7 +115,7 @@ export function checkFile(f: FileFacts, spec?: ImageSpec): Finding[] {
   const dims = `${f.width} × ${f.height} px`;
   if (spec?.pixelBasis === "range" && spec.pixelRange) {
     const ok = pixelsMeetSpec(spec, f.width, f.height);
-    out.push({ id: "pixels", label: "Pixel size", verdict: ok ? "pass" : "fail", detail: `${dims}; the form accepts ${spec.pixelRange.min}–${spec.pixelRange.max} px on each side.`, fix: ok ? undefined : "exam" });
+    out.push({ id: "pixels", label: "Pixel size", verdict: ok ? "pass" : "fail", detail: `${dims}; the form accepts ${rangeText(spec)}.`, fix: ok ? undefined : "exam" });
   } else if (spec?.widthPx && spec.heightPx) {
     const want = `${spec.widthPx} × ${spec.heightPx}`;
     const exact = f.width === spec.widthPx && f.height === spec.heightPx;
