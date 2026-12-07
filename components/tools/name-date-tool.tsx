@@ -14,10 +14,11 @@ import { toImageToolError } from "@/lib/image-processing/errors";
 import { FORMATS, RASTER_INPUT_FORMATS } from "@/lib/image-processing/formats";
 import type { ImageTransform } from "@/lib/image-processing/types";
 import { formatBytes, formatDimensions, KB, outputFileName, sizeBucket } from "@/lib/utils/format";
+import type { ToolId } from "@/lib/tools/registry";
 import { useJobRunner, useSourceImage, useToolOpen, type SourceImage } from "./hooks";
 import { ActionButton, ToolWorkspace } from "./tool-workspace";
 
-const TOOL = "add-name-and-date-on-photo" as const;
+const DEFAULT_TOOL = "add-name-and-date-on-photo" as const;
 
 type Size = "kerala-psc" | "custom";
 
@@ -72,7 +73,8 @@ async function compose(photo: Blob, spec: Spec, lines: string[]): Promise<Blob> 
   return blob;
 }
 
-export function NameDateTool() {
+/** `tool` is the page the tool sits on, for analytics (the Kerala PSC page reuses it). */
+export function NameDateTool({ tool: TOOL = DEFAULT_TOOL }: { tool?: ToolId } = {}) {
   useToolOpen(TOOL);
   const { source, loading, error, select, clear, setError } = useSourceImage({ tool: TOOL, accept: RASTER_INPUT_FORMATS });
   const runner = useJobRunner();

@@ -12,7 +12,7 @@ const description =
   "Compress PDF to 1MB free for visa, bank and job portals or email: reduce a large PDF below 1 MB with this 1 MB PDF converter, in your browser, no upload.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Compress PDF to 1MB Free – Reduce PDF Size Below 1 MB",
+  title: "Compress PDF to 1MB Free – 1 MB PDF Converter, Below 1 MB",
   description,
   path: tool.path,
 });
@@ -60,7 +60,7 @@ export default function CompressPdfTo1mbPage() {
             <li>Download the file once it shows under 1 MB.</li>
           </ol>
 
-          <h2>Visa, bank and job portals</h2>
+          <h2>1 MB PDF converter for visa, bank and job portals</h2>
           <p>
             When a portal allows 1 MB per document, that is usually plenty for bank statements, passport copies and
             multi-page forms. Have photos instead of a PDF? Combine them with <Link href="/tools/photo-to-pdf">photo to PDF</Link>. For a

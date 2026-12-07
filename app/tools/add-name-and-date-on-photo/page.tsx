@@ -12,7 +12,7 @@ const description =
   "Add name and date on photo online for PSC and other forms. Crop the photo, print your name and the photo date below it, and save a JPG, with a Kerala PSC preset.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Add Name and Date on Photo Online – Kerala PSC Photo Maker",
+  title: "Add Name and Date on Photo Online – PSC Photo Maker",
   description,
   path: tool.path,
 });

@@ -507,6 +507,14 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     supportedBy: ["/tools/application-photos", "/tools/50kb-photo", "/tools/signature-maker"],
   },
   {
+    path: "/tools/kerala-psc-photo",
+    primary: "kerala psc photo",
+    // Google India autocomplete, 5 Dec 2026: "kerala psc photo name and date", "kerala psc photo editor", "kerala psc photo size", "kerala psc photo upload instructions".
+    secondary: ["kerala psc photo size", "kerala psc photo with name and date", "kerala psc photo name and date", "kerala psc photo editor", "kerala psc signature size", "kerala psc photo upload", "psc photo size"],
+    intent: "application",
+    supportedBy: ["/tools/add-name-and-date-on-photo", "/tools/application-photos", "/tools/signature-resizer"],
+  },
+  {
     path: "/tools/kea-photo",
     primary: "kea fda sda photo",
     secondary: ["kea fda sda photo size", "kea photo size", "kea signature size", "kea fda photo and signature size", "karnataka sda photo size"],
@@ -606,7 +614,7 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     path: "/tools/add-name-and-date-on-photo",
     primary: "add name and date on photo",
     // Google India autocomplete, 30 Oct 2026: "add name and date on photo for psc", "kerala psc photo name and date".
-    secondary: ["name and date on photo", "photo with name and date", "add name and date on photo online", "kerala psc photo with name and date", "kerala psc photo size", "photo with name and date for psc"],
+    secondary: ["name and date on photo", "photo with name and date", "add name and date on photo online", "photo with name and date for psc"],
     intent: "tool",
     supportedBy: ["/tools/merge-photo-and-signature", "/tools/passport-photo-resizer", "/tools/application-photos"],
   },
@@ -688,7 +696,8 @@ export const KEYWORD_MAP: KeywordTarget[] = [
   {
     path: "/tools/compress-pdf-to-100kb",
     primary: "compress pdf to 100kb",
-    secondary: ["reduce pdf size to 100kb", "pdf size reducer 100kb", "compress pdf to 100kb on phone"],
+    // Search Console, 7 days to 5 Dec 2026: "pdf reducer 100 kb" (a click at 6.7), "pdf size reducer 100 kb" (7.4).
+    secondary: ["reduce pdf size to 100kb", "pdf size reducer 100kb", "compress pdf to 100kb on phone", "pdf reducer 100 kb"],
     intent: "file-size",
     supportedBy: ["/tools/compress-pdf", "/tools/pdf-tools"],
   },
@@ -727,7 +736,7 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     path: "/tools/compress-pdf-to-1mb",
     primary: "compress pdf to 1mb",
     // Search Console, 28 days to 22 Nov 2026: "compress pdf to 1mb free", "compress pdf file below 1mb", "1 mb pdf converter".
-    secondary: ["reduce pdf size to 1mb", "compress pdf under 1mb", "compress pdf to 1mb for email", "compress pdf to 1mb free", "compress pdf file below 1mb", "1 mb pdf converter"],
+    secondary: ["reduce pdf size to 1mb", "compress pdf under 1mb", "compress pdf to 1mb for email", "compress pdf to 1mb free", "compress pdf file below 1mb", "1 mb pdf converter", "pdf converter below 1 mb", "pdf less than 1mb"],
     intent: "file-size",
     supportedBy: ["/tools/compress-pdf", "/tools/pdf-tools"],
   },
