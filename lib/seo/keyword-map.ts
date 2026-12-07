@@ -523,6 +523,14 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     supportedBy: ["/tools/add-name-and-date-on-photo", "/tools/application-photos", "/tools/kerala-psc-photo"],
   },
   {
+    path: "/tools/bpsc-photo",
+    primary: "bpsc photo size",
+    // Google India autocomplete, 7 Dec 2026: "bpsc photo and signature size", "bpsc signature size in kb", "bpsc photo resizer", "bpsc otr registration".
+    secondary: ["bpsc photo and signature size", "bpsc signature size", "bpsc signature size in kb", "bpsc photo resizer", "bpsc signature resizer", "bpsc otr photo size", "bpsc aedo photo size", "bpsc photo upload size"],
+    intent: "application",
+    supportedBy: ["/tools/application-photos", "/tools/live-photo-practice", "/tools/signature-resizer"],
+  },
+  {
     path: "/tools/kea-photo",
     primary: "kea fda sda photo",
     secondary: ["kea fda sda photo size", "kea photo size", "kea signature size", "kea fda photo and signature size", "karnataka sda photo size"],

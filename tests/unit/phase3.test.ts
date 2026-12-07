@@ -33,6 +33,7 @@ const OFFICIAL_HOSTS = [
   "rbidocs.rbi.org.in",
   "www.keralapsc.gov.in",
   "tnpsc.gov.in",
+  "bpsc.bihar.gov.in",
   "www.rrccr.com",
   "indianbank.bank.in",
   // KEA's notices, linked from cetonline.karnataka.gov.in/kea.
@@ -160,6 +161,7 @@ describe("registry and freshness", () => {
     "rbi-photo": APPLICATIONS.rbi.sets,
     "kerala-psc-photo": APPLICATIONS.keralaPsc.sets,
     "tnpsc-photo": APPLICATIONS.tnpsc.sets,
+    "bpsc-photo": APPLICATIONS.bpsc.sets,
     "kea-photo": APPLICATIONS.kea.sets,
     "driving-licence-photo": APPLICATIONS.sarathi.sets,
     "voter-id-photo": APPLICATIONS.eci.sets,
@@ -175,10 +177,10 @@ describe("registry and freshness", () => {
     }
   });
 
-  it("has 110 tools in five navigation groups, each related list pointing to other existing tools", () => {
-    expect(allTools).toHaveLength(110);
+  it("has 111 tools in five navigation groups, each related list pointing to other existing tools", () => {
+    expect(allTools).toHaveLength(111);
     expect(toolsIn("size").map((t) => t.id)).toEqual(["10kb-photo", "20kb-photo", "30kb-photo", "50kb-photo", "100kb-photo", "200kb-photo", "500kb-photo", "200x230-photo", "413x531-photo", "630x810-photo", "600x600-photo", "140x60-signature", "20kb-signature", "30kb-signature", "mb-to-kb-converter"]);
-    expect(toolsIn("application")).toHaveLength(35);
+    expect(toolsIn("application")).toHaveLength(36);
     expect(toolsIn("image")).toHaveLength(32);
     expect(toolsIn("convert")).toHaveLength(14);
     expect(toolsIn("pdf").map((t) => t.id)).toEqual(["word-to-pdf", "pdf-to-word", "merge-pdf", "compress-pdf", "compress-pdf-to-50kb", "compress-pdf-to-100kb", "compress-pdf-to-200kb", "compress-pdf-to-300kb", "compress-pdf-to-500kb", "compress-pdf-to-1mb", "compress-pdf-to-2mb", "document-scanner", "pdf-to-jpg", "pdf-to-png"]);

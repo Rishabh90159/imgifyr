@@ -55,6 +55,8 @@ export interface ImageSpec {
   pixelBasis?: "stated" | "preferred" | "minimum" | "derived" | "range";
   /** Smallest and largest accepted pixels for each side, when the source states a range (UPSC signature: 350–500). */
   pixelRange?: { min: number; max: number };
+  /** Separate range for the height, when the source gives width and height different ranges (BPSC signature: 250–320). */
+  heightRange?: { min: number; max: number };
   /** Physical size as written in the source, for display only (e.g. "4.5 cm × 3.5 cm"). */
   physical?: string;
   /** Crop shape (width / height). Derived from the stated pixel or physical size; omitted when the source gives neither. */
@@ -69,11 +71,20 @@ export interface ImageSpec {
   rules: string[];
 }
 
+/** The accepted pixel range in words: "350–500 px each side", or "width 150–220 px, height 250–320 px". */
+export function rangeText(spec: ImageSpec): string {
+  if (!spec.pixelRange) return "";
+  const w = spec.pixelRange;
+  if (!spec.heightRange) return `${w.min}–${w.max} px each side`;
+  return `width ${w.min}–${w.max} px, height ${spec.heightRange.min}–${spec.heightRange.max} px`;
+}
+
 /** True when a width × height meets the spec's pixel rule (exact, minimum or range); specs without pixels always pass. */
 export function pixelsMeetSpec(spec: ImageSpec, width: number, height: number): boolean {
   if (spec.pixelBasis === "range" && spec.pixelRange) {
-    const { min, max } = spec.pixelRange;
-    return width >= min && width <= max && height >= min && height <= max;
+    const w = spec.pixelRange;
+    const h = spec.heightRange ?? spec.pixelRange;
+    return width >= w.min && width <= w.max && height >= h.min && height <= h.max;
   }
   if (!spec.widthPx || !spec.heightPx) return true;
   if (spec.pixelBasis === "minimum") return width >= spec.widthPx && height >= spec.heightPx;

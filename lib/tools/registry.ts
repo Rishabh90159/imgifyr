@@ -82,6 +82,7 @@ export type ToolId =
   | "rbi-photo"
   | "kerala-psc-photo"
   | "tnpsc-photo"
+  | "bpsc-photo"
   | "rrc-apprentice-photo"
   | "indian-bank-photo"
   | "kea-photo"
@@ -1063,6 +1064,17 @@ export const tools: Record<ToolId, ToolDefinition> = {
     related: ["kerala-psc-photo", "add-name-and-date-on-photo", "white-background-photo", "signature-resizer", "image-cropper", "change-image-dpi"],
     updated: "2026-12-07",
   },
+  "bpsc-photo": {
+    id: "bpsc-photo",
+    path: "/tools/bpsc-photo",
+    name: "BPSC Photo & Signature",
+    navLabel: "BPSC photo",
+    summary: "BPSC OTR: live webcam photo, and English and Hindi signatures of up to 20 KB, 150–220 px wide and 250–320 px high.",
+    linkText: "Prepare your BPSC signatures and live photo",
+    category: "application",
+    related: ["live-photo-practice", "signature-resizer", "signature-maker", "uksssc-photo", "upsssc-photo", "20kb-signature"],
+    updated: "2026-12-07",
+  },
   "kea-photo": {
     id: "kea-photo",
     path: "/tools/kea-photo",
@@ -1515,6 +1527,7 @@ export const toolOrder: ToolId[] = [
   "rbi-photo",
   "kerala-psc-photo",
   "tnpsc-photo",
+  "bpsc-photo",
   "kea-photo",
   "afcat-photo",
   "cuet-photo",
