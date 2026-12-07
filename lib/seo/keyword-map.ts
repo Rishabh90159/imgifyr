@@ -515,6 +515,14 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     supportedBy: ["/tools/add-name-and-date-on-photo", "/tools/application-photos", "/tools/signature-resizer"],
   },
   {
+    path: "/tools/tnpsc-photo",
+    primary: "tnpsc photo size",
+    // Google India autocomplete, 7 Dec 2026: "tnpsc photo compressor", "tnpsc photo date and name", "tnpsc group 4 photo and signature size", "tnpsc otr photo size".
+    secondary: ["tnpsc photo and signature size", "tnpsc photo compressor", "tnpsc photo date and name", "tnpsc photo editor", "tnpsc signature size", "tnpsc signature compressor", "tnpsc group 4 photo and signature size", "tnpsc otr photo size", "tnpsc photo size in pixels"],
+    intent: "application",
+    supportedBy: ["/tools/add-name-and-date-on-photo", "/tools/application-photos", "/tools/kerala-psc-photo"],
+  },
+  {
     path: "/tools/kea-photo",
     primary: "kea fda sda photo",
     secondary: ["kea fda sda photo size", "kea photo size", "kea signature size", "kea fda photo and signature size", "karnataka sda photo size"],

@@ -1495,6 +1495,67 @@ const KERALA_PSC_SETS: RequirementSet[] = [
   },
 ];
 
+// ---------------------------------------------------------------- TNPSC (One Time Registration)
+// TNPSC "Instructions to Applicants" (18.06.2026), paras 2-M to 2-O: a colour studio photo, 3.5 × 4.5 cm (130 × 170 px),
+// face 3.0 cm (115 px) and the name and date of photography 1.5 cm (55 px) at the bottom, 20-50 KB, "Photograph.jpg",
+// 200 DPI; phone photos and selfies are not accepted. Signature: inside a 6.0 × 2.0 cm box (230 × 75 px), blue or black
+// ink, 200 DPI, 10-20 KB, "Signature.jpg".
+
+const TNPSC_SETS: RequirementSet[] = [
+  {
+    id: "tnpsc-otr-2026",
+    name: "One Time Registration, used for Group 1, 2, 4 and every TNPSC recruitment",
+    photo: {
+      kind: "photo",
+      fileName: "Photograph.jpg",
+      format: "JPG",
+      widthPx: 130,
+      heightPx: 170,
+      pixelBasis: "stated",
+      physical: "3.5 cm × 4.5 cm",
+      aspect: 130 / 170,
+      dpi: 200,
+      minKB: 20,
+      maxKB: 50,
+      rules: [
+        "Colour, passport size, white background, taken in a photo studio; front view showing both ears and part of the neck",
+        "Your name and the date of photography (on or after the notification date) printed at the bottom",
+        "130 px wide × 170 px high: the face in the top 115 px, the name and date in the bottom 55 px",
+        "20–50 KB, 200 DPI, saved as Photograph.jpg",
+        "Not accepted: phone photos, selfies, photocopies, family-function or tourist-place photos",
+      ],
+    },
+    signature: {
+      kind: "signature",
+      fileName: "Signature.jpg",
+      format: "JPG",
+      widthPx: 230,
+      heightPx: 75,
+      pixelBasis: "stated",
+      physical: "6.0 cm × 2.0 cm",
+      aspect: 230 / 75,
+      dpi: 200,
+      minKB: 10,
+      maxKB: 20,
+      rules: [
+        "Draw a 6.0 × 2.0 cm box on white paper and sign inside it with a blue or black pen",
+        "Crop to the box: 230 × 75 px, 200 DPI, 10–20 KB, saved as Signature.jpg",
+      ],
+    },
+    notes: [
+      "An inappropriate photograph can get the application rejected after due process.",
+      "Register once on apply.tnpscexams.in; each recruitment's application uses the OTR photo and signature.",
+    ],
+    source: {
+      title: "Instructions to Applicants (updated 18.06.2026)",
+      url: "https://tnpsc.gov.in/static_pdf/document/Instructions-to-Applicants%20-%2018.06.2026.pdf",
+      publisher: "Tamil Nadu Public Service Commission (TNPSC)",
+      section: "Paras 2-M, 2-N and 2-O",
+      lastVerified: "2026-12-07",
+    },
+  },
+];
+
 // ---------------------------------------------------------------- Applications
 
 export const APPLICATIONS = {
@@ -1525,6 +1586,7 @@ export const APPLICATIONS = {
   upsssc: { name: "UPSSSC", fullName: "Uttar Pradesh Subordinate Services Selection Commission", sets: UPSSSC_SETS },
   dsssb: { name: "DSSSB", fullName: "Delhi Subordinate Services Selection Board", sets: DSSSB_SETS },
   upessc: { name: "UPESSC", fullName: "Uttar Pradesh Education Services Selection Commission", sets: UPESSC_SETS },
+  tnpsc: { name: "TNPSC", fullName: "Tamil Nadu Public Service Commission", sets: TNPSC_SETS },
   keralaPsc: { name: "Kerala PSC", fullName: "Kerala Public Service Commission", sets: KERALA_PSC_SETS },
   uptet: { name: "UPTET", fullName: "Uttar Pradesh Teacher Eligibility Test, conducted by UPESSC", sets: UPTET_SETS },
 } satisfies Record<string, ApplicationRequirements>;
