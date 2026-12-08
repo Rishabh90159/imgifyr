@@ -1649,6 +1649,124 @@ const UPPSC_SETS: RequirementSet[] = [
   },
 ];
 
+// ---------------------------------------------------------------- RSSB / RSMSSB (Rajasthan)
+// Rajasthan Staff Selection Board, "Steps to upload scanned photograph and signature" (Exam Guidelines, item 8): photo
+// JPEG 3.5 × 4.5 cm, 240 × 320 to 480 × 640 px, 50-100 KB, recent colour, white or light background, face at least 50%,
+// no mobile or self-made photo; signature in a 7 × 2 cm box, JPEG, 280 × 80 to 560 × 160 px, 20-50 KB, scanned (a phone
+// photo of the signature is not accepted). The tool saves 360 × 480 and 420 × 120, inside both ranges.
+
+const RSSB_SETS: RequirementSet[] = [
+  {
+    id: "rssb-photo-sign-guidelines",
+    name: "RSSB (RSMSSB) online application forms: Patwari, LDC, CET and other Rajasthan Staff Selection Board posts",
+    photo: {
+      kind: "photo",
+      format: "JPEG",
+      physical: "3.5 cm × 4.5 cm",
+      widthPx: 360,
+      heightPx: 480,
+      pixelBasis: "range",
+      pixelRange: { min: 240, max: 480 },
+      heightRange: { min: 320, max: 640 },
+      aspect: 360 / 480,
+      minKB: 50,
+      maxKB: 100,
+      rules: [
+        "Latest colour photo (up to 6 months old); not a mobile or self-composed photo",
+        "White or light-coloured background; the face fills at least 50% of the photo",
+        "Face and head not covered by cloth, shade or hair; no black or sunglasses, and no flash glare on spectacles",
+        "JPEG, 3.5 × 4.5 cm, between 240 × 320 and 480 × 640 pixels, 50–100 KB",
+      ],
+    },
+    signature: {
+      kind: "signature",
+      format: "JPEG",
+      physical: "7 cm × 2 cm",
+      widthPx: 420,
+      heightPx: 120,
+      pixelBasis: "range",
+      pixelRange: { min: 280, max: 560 },
+      heightRange: { min: 80, max: 160 },
+      aspect: 420 / 120,
+      minKB: 20,
+      maxKB: 50,
+      rules: [
+        "Sign inside a 7 cm × 2 cm box on white A4 paper with a black or dark blue pen, then scan it",
+        "JPEG, between 280 × 80 and 560 × 160 pixels, 20–50 KB; a photo of the signature taken with a mobile phone is not accepted",
+      ],
+    },
+    notes: [
+      "Unclear photos or signatures can get the application rejected; at the exam your photo and signature must match the ones on your form and admit card.",
+      "Applications go through the Rajasthan recruitment portal (recruitment.rajasthan.gov.in) with your SSO ID and One Time Registration.",
+    ],
+    source: {
+      title: "Steps to upload scanned photograph and signature",
+      url: "https://rssb.rajasthan.gov.in/storage/guideline_item/1634728462.pdf",
+      publisher: "Rajasthan Staff Selection Board (RSSB, formerly RSMSSB)",
+      section: "Points 1(a)–(l) photograph and 2(a)–(i) signature",
+      lastVerified: "2026-12-08",
+    },
+  },
+];
+
+// ---------------------------------------------------------------- MPSC (Maharashtra, profile on mpsconline.gov.in)
+// MPSC "Instructions for Filling the Application Form" (mpsconline.gov.in): photo in formals on a solid-colour background
+// (preferably blue, green or red), passport-size colour, full face, 3.5 × 4.5 cm, at most 50 KB, JPG/JPEG; signature in
+// black ink on white paper, 3.5 × 1.5 cm, at most 50 KB, JPG/JPEG; file names at most 10 characters; no watermark or
+// scanning-app name. No pixels or DPI are stated: the tool derives pixels at 200 DPI and saves short file names.
+
+const MPSC_SETS: RequirementSet[] = [
+  {
+    id: "mpsc-online-profile",
+    name: "Online profile (one-time), used for every MPSC advertisement: Rajyaseva, Group B and C, and the rest",
+    photo: {
+      kind: "photo",
+      fileName: "photo.jpg",
+      format: "JPG/JPEG",
+      physical: "3.5 cm (breadth) × 4.5 cm (height)",
+      widthPx: 276,
+      heightPx: 354,
+      pixelBasis: "derived",
+      dpi: 200,
+      aspect: 276 / 354,
+      maxKB: 50,
+      rules: [
+        "Passport-size colour photo in formals, full face, directly facing the camera; no shadows or red eyes",
+        "Solid-colour background, preferably blue, green or red",
+        "3.5 cm × 4.5 cm, at most 50 KB, .jpg or .jpeg, file name of at most 10 characters",
+        "No watermark, stamp or scanning-app name on the image",
+      ],
+    },
+    signature: {
+      kind: "signature",
+      fileName: "sign.jpg",
+      format: "JPG/JPEG",
+      physical: "3.5 cm (breadth) × 1.5 cm (height)",
+      widthPx: 276,
+      heightPx: 118,
+      pixelBasis: "derived",
+      dpi: 200,
+      aspect: 276 / 118,
+      maxKB: 50,
+      rules: [
+        "Sign with black ink on blank white paper and scan it; signed only by you",
+        "3.5 cm × 1.5 cm, at most 50 KB, .jpg or .jpeg, file name of at most 10 characters, no watermark",
+      ],
+    },
+    notes: [
+      "The profile is created once in six steps; step 6 uploads the photo and signature, then you submit and lock the profile before applying.",
+      "This tool saves the files as photo.jpg and sign.jpg so the names stay within MPSC's 10-character limit.",
+    ],
+    source: {
+      title: "Instructions for Filling the Application Form",
+      url: "https://mpsconline.gov.in/Guidelines/Instructions_for_Filling_the_Application_Form.pdf",
+      publisher: "Maharashtra Public Service Commission (MPSC)",
+      section: "Points c (photograph) and d (signature)",
+      lastVerified: "2026-12-08",
+    },
+  },
+];
+
 // ---------------------------------------------------------------- Applications
 
 export const APPLICATIONS = {
@@ -1679,6 +1797,8 @@ export const APPLICATIONS = {
   upsssc: { name: "UPSSSC", fullName: "Uttar Pradesh Subordinate Services Selection Commission", sets: UPSSSC_SETS },
   dsssb: { name: "DSSSB", fullName: "Delhi Subordinate Services Selection Board", sets: DSSSB_SETS },
   upessc: { name: "UPESSC", fullName: "Uttar Pradesh Education Services Selection Commission", sets: UPESSC_SETS },
+  mpsc: { name: "MPSC", fullName: "Maharashtra Public Service Commission", sets: MPSC_SETS },
+  rssb: { name: "RSSB (RSMSSB)", fullName: "Rajasthan Staff Selection Board", sets: RSSB_SETS },
   uppsc: { name: "UPPSC", fullName: "Uttar Pradesh Public Service Commission", sets: UPPSC_SETS },
   bpsc: { name: "BPSC", fullName: "Bihar Public Service Commission", sets: BPSC_SETS },
   tnpsc: { name: "TNPSC", fullName: "Tamil Nadu Public Service Commission", sets: TNPSC_SETS },
