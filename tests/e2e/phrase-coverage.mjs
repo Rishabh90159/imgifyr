@@ -24,6 +24,7 @@ const SEARCHED = {
   "/tools/kerala-psc-photo": ["kerala psc photo size", "name and date", "kerala psc signature size", "150 × 200", "30 kb"],
   "/tools/tnpsc-photo": ["tnpsc photo size", "tnpsc photo and signature size", "tnpsc signature size", "group 4", "130 × 170"],
   "/tools/bpsc-photo": ["bpsc photo size", "bpsc signature size", "live photo", "hindi", "20 kb"],
+  "/tools/uppsc-photo": ["uppsc photo size", "uppsc photo and signature size", "uppsc signature size", "50 kb", "200 dpi"],
   "/tools/document-scanner": ["document scanner online", "scan document to pdf", "camscanner alternative", "phone photo to scanned pdf", "scan a certificate to a 200 kb pdf"],
   "/tools/compress-pdf-to-100kb": ["compress pdf to 100kb", "reduce pdf size to 100kb", "pdf size reducer 100 kb", "pdf reducer for 100 kb"],
   "/tools/compress-pdf-to-200kb": ["compress pdf to 200kb", "reduce pdf size to 200kb", "pdf size reducer to 200kb"],

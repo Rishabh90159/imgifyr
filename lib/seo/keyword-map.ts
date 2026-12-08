@@ -531,6 +531,15 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     supportedBy: ["/tools/application-photos", "/tools/live-photo-practice", "/tools/signature-resizer"],
   },
   {
+    path: "/tools/uppsc-photo",
+    primary: "uppsc photo size",
+    // Search Console: "uppsc photo and signature size" at position 73 with no page (28 days to 2 Dec 2026). Google India
+    // autocomplete, 8 Dec 2026: "uppsc photo resizer", "uppsc signature size", "uppsc otr photo size", "uppsc ro photo size".
+    secondary: ["uppsc photo and signature size", "uppsc photo resizer", "uppsc signature size", "uppsc otr photo size", "uppsc photo and signature resize online", "uppsc signature format", "uppsc ro photo size"],
+    intent: "application",
+    supportedBy: ["/tools/application-photos", "/tools/upsssc-photo", "/tools/resize-image-in-cm"],
+  },
+  {
     path: "/tools/kea-photo",
     primary: "kea fda sda photo",
     secondary: ["kea fda sda photo size", "kea photo size", "kea signature size", "kea fda photo and signature size", "karnataka sda photo size"],
