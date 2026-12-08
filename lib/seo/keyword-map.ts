@@ -540,6 +540,22 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     supportedBy: ["/tools/application-photos", "/tools/upsssc-photo", "/tools/resize-image-in-cm"],
   },
   {
+    path: "/tools/rsmssb-photo",
+    primary: "rsmssb photo size",
+    // Google India autocomplete, 8 Dec 2026: "rsmssb photo size", "rsmssb signature size", "rssb photo size".
+    secondary: ["rsmssb signature size", "rssb photo size", "rsmssb photo and signature size", "rajasthan patwari photo size", "rssb signature size"],
+    intent: "application",
+    supportedBy: ["/tools/application-photos", "/tools/resize-image-in-cm", "/tools/signature-resizer"],
+  },
+  {
+    path: "/tools/mpsc-photo",
+    primary: "mpsc photo size",
+    // Google India autocomplete, 8 Dec 2026: "mpsc photo and signature size", "mpsc photo size in pixels", "mpsc signature size", "mpsc photo background".
+    secondary: ["mpsc photo and signature size", "mpsc photo size in pixels", "mpsc signature size", "mpsc signature size in pixels", "mpsc photo size converter", "mpsc profile photo size", "mpsc photo background"],
+    intent: "application",
+    supportedBy: ["/tools/application-photos", "/tools/photo-background-changer", "/tools/resize-image-in-cm"],
+  },
+  {
     path: "/tools/kea-photo",
     primary: "kea fda sda photo",
     secondary: ["kea fda sda photo size", "kea photo size", "kea signature size", "kea fda photo and signature size", "karnataka sda photo size"],

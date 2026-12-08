@@ -84,6 +84,8 @@ export type ToolId =
   | "tnpsc-photo"
   | "bpsc-photo"
   | "uppsc-photo"
+  | "rsmssb-photo"
+  | "mpsc-photo"
   | "rrc-apprentice-photo"
   | "indian-bank-photo"
   | "kea-photo"
@@ -1087,6 +1089,28 @@ export const tools: Record<ToolId, ToolDefinition> = {
     related: ["upsssc-photo", "upessc-photo", "uptet-photo", "up-police-photo", "signature-resizer", "resize-image-in-cm"],
     updated: "2026-12-08",
   },
+  "rsmssb-photo": {
+    id: "rsmssb-photo",
+    path: "/tools/rsmssb-photo",
+    name: "RSMSSB (RSSB) Photo & Signature",
+    navLabel: "RSMSSB photo",
+    summary: "Rajasthan RSSB/RSMSSB: photo 3.5 × 4.5 cm, 50–100 KB, and signature 7 × 2 cm, 20–50 KB, within the stated pixel ranges.",
+    linkText: "Prepare your RSMSSB photo and signature",
+    category: "application",
+    related: ["uppsc-photo", "white-background-photo", "signature-resizer", "resize-image-in-cm", "100kb-photo", "50kb-photo"],
+    updated: "2026-12-08",
+  },
+  "mpsc-photo": {
+    id: "mpsc-photo",
+    path: "/tools/mpsc-photo",
+    name: "MPSC Photo & Signature",
+    navLabel: "MPSC photo",
+    summary: "MPSC profile: photo 3.5 × 4.5 cm and signature 3.5 × 1.5 cm, each JPG under 50 KB, with file names under 10 characters.",
+    linkText: "Prepare your MPSC photo and signature",
+    category: "application",
+    related: ["photo-background-changer", "mht-cet-photo", "signature-resizer", "resize-image-in-cm", "50kb-photo", "rsmssb-photo"],
+    updated: "2026-12-08",
+  },
   "kea-photo": {
     id: "kea-photo",
     path: "/tools/kea-photo",
@@ -1541,6 +1565,8 @@ export const toolOrder: ToolId[] = [
   "tnpsc-photo",
   "bpsc-photo",
   "uppsc-photo",
+  "rsmssb-photo",
+  "mpsc-photo",
   "kea-photo",
   "afcat-photo",
   "cuet-photo",

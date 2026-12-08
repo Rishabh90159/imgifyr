@@ -7,7 +7,7 @@ import { chromium } from "playwright-core";
 
 const BASE = process.env.BASE_URL || "http://localhost:3100";
 const CHANNEL = process.env.BROWSER_CHANNEL || "msedge";
-const PAGES = ["afcat", "ctet", "cuet", "driving-licence", "dsssb", "ibps", "india-post-gds", "indian-bank", "rbi", "kerala-psc", "tnpsc", "bpsc", "uppsc", "jee-main", "kea", "neet", "rrb", "rrc-apprentice", "sbi", "ssc", "up-police", "gujarat-police", "uksssc", "upessc", "uptet", "nda-cds", "upsc", "upsssc", "voter-id", "passport", "mht-cet", "kcet", "pan-card", "india-visa"].map((p) => `/tools/${p}-photo`);
+const PAGES = ["afcat", "ctet", "cuet", "driving-licence", "dsssb", "ibps", "india-post-gds", "indian-bank", "rbi", "kerala-psc", "tnpsc", "bpsc", "uppsc", "rsmssb", "mpsc", "jee-main", "kea", "neet", "rrb", "rrc-apprentice", "sbi", "ssc", "up-police", "gujarat-police", "uksssc", "upessc", "uptet", "nda-cds", "upsc", "upsssc", "voter-id", "passport", "mht-cet", "kcet", "pan-card", "india-visa"].map((p) => `/tools/${p}-photo`);
 const PHONE = { width: 390, height: 844 };
 
 const results = [];
