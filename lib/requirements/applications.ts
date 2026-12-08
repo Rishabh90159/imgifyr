@@ -1600,6 +1600,55 @@ const BPSC_SETS: RequirementSet[] = [
   },
 ];
 
+// ---------------------------------------------------------------- UPPSC (One Time Registration)
+// UPPSC "Guidelines for Scanning Photograph with Signature" (OTR section): photo 5 cm wide × 6 cm high, less than 50 KB;
+// signature 6 cm wide × 3 cm high, less than 30 KB; both 200 DPI, true colour; full signature in the box, not in capital
+// letters. Pixels are not stated: the tool derives them from the print size at 200 DPI.
+
+const UPPSC_SETS: RequirementSet[] = [
+  {
+    id: "uppsc-otr",
+    name: "One Time Registration (OTR), used for UPPSC PCS, RO/ARO, lecturer and every UPPSC advertisement",
+    photo: {
+      kind: "photo",
+      physical: "5 cm (width) × 6 cm (height)",
+      widthPx: 394,
+      heightPx: 472,
+      pixelBasis: "derived",
+      dpi: 200,
+      aspect: 394 / 472,
+      maxKB: 50,
+      rules: ["5 cm wide × 6 cm high, 200 DPI, true colour", "Less than 50 KB"],
+    },
+    signature: {
+      kind: "signature",
+      physical: "6 cm (width) × 3 cm (height)",
+      widthPx: 472,
+      heightPx: 236,
+      pixelBasis: "derived",
+      dpi: 200,
+      aspect: 472 / 236,
+      maxKB: 30,
+      rules: [
+        "6 cm wide × 3 cm high, 200 DPI, true colour, less than 30 KB",
+        "Your full signature (not initials), signed by you; signatures in CAPITAL LETTERS are not permitted",
+      ],
+    },
+    notes: [
+      "The signature is printed on the hall ticket; if your signature on the answer script doesn't match it, you are disqualified.",
+      "The guidelines suggest pasting the photo on white paper, signing in the space below, scanning at 200 DPI and cropping each image to its size.",
+      "Register once at otr.pariksha.nic.in (linked from uppsc.up.nic.in); UPPSC applications use the OTR number.",
+    ],
+    source: {
+      title: "Guidelines for Scanning Photograph with Signature (OTR)",
+      url: "https://uppsc.up.nic.in/CMS/OTR_DOC/OTR_PHOTO_INSTRUCTION.pdf",
+      publisher: "Uttar Pradesh Public Service Commission (UPPSC)",
+      section: "Size and dimension table, points 1 to 8",
+      lastVerified: "2026-12-08",
+    },
+  },
+];
+
 // ---------------------------------------------------------------- Applications
 
 export const APPLICATIONS = {
@@ -1630,6 +1679,7 @@ export const APPLICATIONS = {
   upsssc: { name: "UPSSSC", fullName: "Uttar Pradesh Subordinate Services Selection Commission", sets: UPSSSC_SETS },
   dsssb: { name: "DSSSB", fullName: "Delhi Subordinate Services Selection Board", sets: DSSSB_SETS },
   upessc: { name: "UPESSC", fullName: "Uttar Pradesh Education Services Selection Commission", sets: UPESSC_SETS },
+  uppsc: { name: "UPPSC", fullName: "Uttar Pradesh Public Service Commission", sets: UPPSC_SETS },
   bpsc: { name: "BPSC", fullName: "Bihar Public Service Commission", sets: BPSC_SETS },
   tnpsc: { name: "TNPSC", fullName: "Tamil Nadu Public Service Commission", sets: TNPSC_SETS },
   keralaPsc: { name: "Kerala PSC", fullName: "Kerala Public Service Commission", sets: KERALA_PSC_SETS },

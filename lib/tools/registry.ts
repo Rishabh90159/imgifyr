@@ -83,6 +83,7 @@ export type ToolId =
   | "kerala-psc-photo"
   | "tnpsc-photo"
   | "bpsc-photo"
+  | "uppsc-photo"
   | "rrc-apprentice-photo"
   | "indian-bank-photo"
   | "kea-photo"
@@ -1075,6 +1076,17 @@ export const tools: Record<ToolId, ToolDefinition> = {
     related: ["live-photo-practice", "signature-resizer", "signature-maker", "uksssc-photo", "upsssc-photo", "20kb-signature"],
     updated: "2026-12-07",
   },
+  "uppsc-photo": {
+    id: "uppsc-photo",
+    path: "/tools/uppsc-photo",
+    name: "UPPSC Photo & Signature",
+    navLabel: "UPPSC photo",
+    summary: "UPPSC OTR: photo 5 × 6 cm under 50 KB and signature 6 × 3 cm under 30 KB, both at 200 DPI.",
+    linkText: "Prepare your UPPSC photo and signature",
+    category: "application",
+    related: ["upsssc-photo", "upessc-photo", "uptet-photo", "up-police-photo", "signature-resizer", "resize-image-in-cm"],
+    updated: "2026-12-08",
+  },
   "kea-photo": {
     id: "kea-photo",
     path: "/tools/kea-photo",
@@ -1528,6 +1540,7 @@ export const toolOrder: ToolId[] = [
   "kerala-psc-photo",
   "tnpsc-photo",
   "bpsc-photo",
+  "uppsc-photo",
   "kea-photo",
   "afcat-photo",
   "cuet-photo",

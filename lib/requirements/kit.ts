@@ -33,6 +33,7 @@ export const KIT_EXAMS: { id: ApplicationId; tool: ToolId; group: KitGroup }[] =
   { id: "gujaratPolice", tool: "gujarat-police-photo", group: "Teaching, police and state jobs" },
   { id: "uksssc", tool: "uksssc-photo", group: "Teaching, police and state jobs" },
   { id: "bpsc", tool: "bpsc-photo", group: "Teaching, police and state jobs" },
+  { id: "uppsc", tool: "uppsc-photo", group: "Teaching, police and state jobs" },
   { id: "dsssb", tool: "dsssb-photo", group: "Teaching, police and state jobs" },
   { id: "kea", tool: "kea-photo", group: "Teaching, police and state jobs" },
   { id: "gds", tool: "india-post-gds-photo", group: "Teaching, police and state jobs" },
