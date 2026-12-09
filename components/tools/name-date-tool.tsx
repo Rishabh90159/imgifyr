@@ -170,11 +170,13 @@ export function NameDateTool({ tool: TOOL = DEFAULT_TOOL, preset = "kerala-psc" 
       const base = { sourceId: newSourceId(), file: composed, noCache: true, width: target.width, height: target.height };
       let out: { blob: Blob; width: number; height: number };
       let overMax = false;
+      // With a KB range, aim for its middle (35 KB for TNPSC's 20–50 KB), safely clear of both limits.
+      const aim = target.maxKB ? Math.floor((target.minKB ? (target.minKB + target.maxKB) / 2 : target.maxKB) * KB) : 0;
       if (target.maxKB) {
-        const fitted = await runner.run({ ...base, kind: "target", sourceMime: "image/png", targetBytes: Math.floor(target.maxKB * KB), mime: "image/jpeg", allowResize: false, background: "#ffffff" });
+        const fitted = await runner.run({ ...base, kind: "target", sourceMime: "image/png", targetBytes: aim, mime: "image/jpeg", allowResize: false, background: "#ffffff" });
         if (!fitted) return;
         out = fitted;
-        overMax = fitted.outcome !== "met";
+        overMax = fitted.blob.size > target.maxKB * KB;
       } else {
         const encoded = await runner.run({ ...base, kind: "encode", mime: "image/jpeg", quality: 0.92, background: "#ffffff" });
         if (!encoded) return;
@@ -182,8 +184,8 @@ export function NameDateTool({ tool: TOOL = DEFAULT_TOOL, preset = "kerala-psc" 
       }
       // 4. Print resolution, then padding up to a minimum file size (pixels unchanged), when the notice asks for them.
       if (target.dpi) out = { ...out, blob: await setJpegDpi(out.blob, target.dpi) };
-      if (target.minKB && out.blob.size < target.minKB * KB) {
-        const padded = await runner.run({ kind: "inflate", sourceId: newSourceId(), file: out.blob, noCache: true, sourceMime: "image/jpeg", targetBytes: Math.ceil(target.minKB * KB), method: "pad" });
+      if (target.minKB && aim && out.blob.size < aim && !overMax) {
+        const padded = await runner.run({ kind: "inflate", sourceId: newSourceId(), file: out.blob, noCache: true, sourceMime: "image/jpeg", targetBytes: aim, method: "pad" });
         if (!padded) return;
         out = { ...out, blob: padded.blob };
       }

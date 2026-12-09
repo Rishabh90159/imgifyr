@@ -35,6 +35,8 @@ interface Made {
   spec: OutputSpec;
   overMax: boolean;
   underMin: boolean;
+  /** Bytes added to reach the minimum file size, with the pixels unchanged. */
+  paddedBytes?: number;
   /** Set when the user chose to enlarge a "preferred" pixel size, or an image whose source states no pixel size, to reach the minimum KB. */
   grownFrom?: { width: number; height: number };
 }
@@ -202,13 +204,14 @@ function RequirementPhotoToolInner({ tool, sets, groupLabel, setLabel, appName }
         spec,
         overMax: result.overMax,
         underMin: result.underMin,
+        paddedBytes: result.paddedBytes,
       });
       track("application_photo_completed", {
         tool,
         preset: presetName,
         mode: kind,
         size_bucket: sizeBucket(image.size),
-        outcome: result.overMax ? "over-max" : result.underMin ? "under-min" : "met",
+        outcome: result.overMax ? "over-max" : result.underMin ? "under-min" : result.paddedBytes ? "met-padded" : "met",
       });
     } catch (caught) {
       const normalized = toImageToolError(caught);
@@ -543,7 +546,8 @@ function Checklist({
   }
   if (out.minKB || out.maxKB) {
     const ok = (!out.minKB || size >= out.minKB * KB) && (!out.maxKB || size <= out.maxKB * KB);
-    checks.push({ label: "File size", ok, detail: `${formatBytes(size)} (required ${formatKbRange({ minKB: out.minKB, maxKB: out.maxKB })})` });
+    const padNote = made.paddedBytes ? `; filled up to the minimum with bytes image viewers ignore, so the picture and pixel size are unchanged` : "";
+    checks.push({ label: "File size", ok, detail: `${formatBytes(size)} (required ${formatKbRange({ minKB: out.minKB, maxKB: out.maxKB })})${padNote}` });
   }
   checks.push({
     label: "Format",

@@ -27,6 +27,8 @@ export interface SpecResult {
   overMax: boolean;
   /** A minimum file size was set but even maximum quality is below it. */
   underMin: boolean;
+  /** Bytes added (ignored by image viewers) to reach the minimum file size; pixels and picture unchanged. */
+  paddedBytes: number;
 }
 
 type Run = <J extends Job>(job: J) => Promise<ResultFor<J> | null>;
@@ -46,14 +48,19 @@ export async function runSpec(
   const natural = exact ?? { width: crop?.width ?? image.width, height: crop?.height ?? image.height };
   const base = { sourceId: image.id, file: image.file, transform, cleanup, dpi: spec.dpi };
 
+  const minBytes = spec.minKB ? spec.minKB * KB : 0;
+  const maxBytes = spec.maxKB ? Math.floor(spec.maxKB * KB) : null;
+  // With a range, aim for its middle (35 KB for 20–50 KB): safely clear of both limits, whichever way a portal counts KB.
+  const aim = minBytes && maxBytes ? Math.round((minBytes + maxBytes) / 2) : maxBytes;
+
   let out: { blob: Blob; width: number; height: number };
   let overMax = false;
-  if (spec.maxKB) {
+  if (spec.maxKB && aim) {
     const found: TargetResult | null = await run({
       ...base,
       kind: "target",
       sourceMime: image.mime,
-      targetBytes: Math.floor(spec.maxKB * KB),
+      targetBytes: aim,
       mime: "image/jpeg",
       // Exact pixel sizes must never change; otherwise shrinking is the better way to fit a small limit.
       allowResize: !exact,
@@ -63,7 +70,7 @@ export async function runSpec(
     });
     if (!found) return null;
     out = found;
-    overMax = found.outcome !== "met";
+    overMax = maxBytes !== null && found.blob.size > maxBytes;
   } else {
     const encoded: EncodeResult | null = await run({
       ...base,
@@ -78,8 +85,9 @@ export async function runSpec(
     out = encoded;
   }
 
-  // Some forms also set a minimum size. Maximum quality at the same dimensions is the honest way to reach it.
-  if (spec.minKB && out.blob.size < spec.minKB * KB) {
+  // A minimum without a maximum: maximum quality at the same dimensions is the first way to reach it. (With a range, the
+  // search above already found the best quality that fits the middle.)
+  if (spec.minKB && !maxBytes && out.blob.size < minBytes) {
     const best = await run({
       ...base,
       kind: "encode",
@@ -95,12 +103,30 @@ export async function runSpec(
     }
   }
 
+  // Still below the aim (very clean photos compress too well): add bytes that image viewers ignore, keeping the exact pixels
+  // and picture. With a range the file is filled to its middle; with only a minimum, to just above it (a small margin covers
+  // portals that count a KB as 1,000 bytes).
+  let paddedBytes = 0;
+  const fillTo = minBytes ? (maxBytes && aim ? aim : Math.ceil(minBytes) + 512) : 0;
+  if (fillTo && out.blob.size < fillTo && !overMax) {
+    const target = Math.min(fillTo, maxBytes ?? Infinity);
+    if (target >= minBytes) {
+      const padded = await run({ kind: "inflate", sourceId: `${image.id}:min:${out.blob.size}`, file: out.blob, noCache: true, sourceMime: "image/jpeg", targetBytes: target, method: "pad" });
+      if (!padded) return null;
+      if (padded.blob.size >= minBytes && (!maxBytes || padded.blob.size <= maxBytes)) {
+        paddedBytes = padded.blob.size - out.blob.size;
+        out = { ...out, blob: padded.blob };
+      }
+    }
+  }
+
   return {
     blob: out.blob,
     width: out.width,
     height: out.height,
     overMax,
     underMin: Boolean(spec.minKB && out.blob.size < spec.minKB * KB),
+    paddedBytes,
   };
 }
 

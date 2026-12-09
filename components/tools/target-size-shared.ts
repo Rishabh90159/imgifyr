@@ -32,12 +32,14 @@ export async function reduceToTarget(
   settings: TargetSettings,
 ): Promise<TargetOutput | null> {
   const capped = settings.maxWidth && settings.maxWidth < image.width ? settings.maxWidth : null;
+  // With a range (a minimum as well as the target), aim for its middle: safely clear of both limits.
+  const aim = settings.minBytes ? Math.round((settings.minBytes + settings.targetBytes) / 2) : settings.targetBytes;
   const result = await run({
     kind: "target",
     sourceId: image.id,
     file: image.file,
     sourceMime: image.mime,
-    targetBytes: settings.targetBytes,
+    targetBytes: aim,
     mime: settings.format,
     allowResize: settings.allowResize,
     background: "#ffffff",
@@ -49,9 +51,9 @@ export async function reduceToTarget(
   let mime: ImageMime = result.usedOriginal ? image.mime : settings.format;
   let blob = result.blob;
   let paddedBytes = 0;
-  // Under the form's minimum: add bytes that image viewers ignore, so the picture stays exactly the same.
-  if (settings.minBytes && blob.size < settings.minBytes) {
-    const padded = await run({ kind: "inflate", sourceId: `${image.id}:min:${blob.size}`, file: blob, sourceMime: mime, targetBytes: settings.minBytes, method: "pad" });
+  // Below the middle of the form's range: add bytes that image viewers ignore, so the picture stays exactly the same.
+  if (settings.minBytes && blob.size < aim && blob.size <= settings.targetBytes) {
+    const padded = await run({ kind: "inflate", sourceId: `${image.id}:min:${blob.size}`, file: blob, sourceMime: mime, targetBytes: aim, method: "pad" });
     if (!padded) return null;
     paddedBytes = padded.paddedBytes;
     blob = padded.blob;

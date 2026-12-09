@@ -83,6 +83,29 @@ for (const [kind, fixture, button, w, h, min, max] of cases) {
   const exact = out.size?.width === w && out.size?.height === h;
   const sameShape = out.grown && out.size && Math.abs(out.size.width / out.size.height - w / h) < 0.02 && out.size.width > w;
   check(`${kind}: ${w} × ${h} preferred, ${min}–${max} KB`, (exact || sameShape) && kb >= min && kb <= max, `${out.size?.width}×${out.size?.height}${out.grown ? " (enlarged)" : ""}, ${kb.toFixed(1)} KB`);
+  const mid = (min + max) / 2;
+  check(`${kind}: near the middle of the range (~${mid} KB)`, kb >= mid * 0.85 && kb <= mid * 1.02, `${kb.toFixed(1)} KB`);
+}
+// A very plain photo compresses below 20 KB even at maximum quality; the tool must still reach 20 KB at exactly 200 × 230.
+{
+  await page.goto(`${BASE}/tools/rbi-photo`, { waitUntil: "networkidle" });
+  const plain = Buffer.from(await page.evaluate(async () => {
+    const c = document.createElement("canvas"); c.width = 600; c.height = 690;
+    const x = c.getContext("2d"); x.fillStyle = "#eef2f7"; x.fillRect(0, 0, 600, 690);
+    x.fillStyle = "#c9a27e"; x.beginPath(); x.ellipse(300, 280, 120, 150, 0, 0, Math.PI * 2); x.fill();
+    const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.9));
+    return [...new Uint8Array(await blob.arrayBuffer())];
+  }));
+  await page.locator('input[type="file"]').first().setInputFiles({ name: "plain.jpg", mimeType: "image/jpeg", buffer: plain });
+  await page.getByRole("button", { name: /^(Create photo file|Create again)/ }).first().click();
+  const result = page.locator('section[aria-labelledby="result-heading"]');
+  await result.waitFor({ timeout: 60_000 });
+  const text = await result.innerText();
+  const [download] = await Promise.all([page.waitForEvent("download"), result.getByRole("link", { name: /^Download JPG/ }).click()]);
+  const bytes = fs.readFileSync(await download.path());
+  const sz = jpegSize(bytes);
+  check("plain photo: still exactly 200 × 230, about 35 KB (middle of 20–50)", sz?.width === 200 && sz?.height === 230 && bytes.length >= 30 * KB && bytes.length <= 36 * KB, `${sz?.width}×${sz?.height}, ${(bytes.length / KB).toFixed(1)} KB`);
+  check("plain photo: no under-minimum warning, padding explained", !/below the 20 KB minimum/.test(text) && /bytes image viewers ignore/.test(text));
 }
 await page.close();
 
