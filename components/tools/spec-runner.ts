@@ -27,6 +27,8 @@ export interface SpecResult {
   overMax: boolean;
   /** A minimum file size was set but even maximum quality is below it. */
   underMin: boolean;
+  /** Bytes added (ignored by image viewers) to reach the minimum file size; pixels and picture unchanged. */
+  paddedBytes: number;
 }
 
 type Run = <J extends Job>(job: J) => Promise<ResultFor<J> | null>;
@@ -95,12 +97,29 @@ export async function runSpec(
     }
   }
 
+  // Still under the minimum (very clean photos compress too well): add bytes that image viewers ignore, keeping the exact
+  // pixels and picture. A small margin above the minimum covers portals that count a KB as 1,000 bytes.
+  let paddedBytes = 0;
+  if (spec.minKB && out.blob.size < spec.minKB * KB) {
+    const ceiling = spec.maxKB ? Math.floor(spec.maxKB * KB) : Infinity;
+    const target = Math.min(Math.ceil(spec.minKB * KB) + 512, ceiling);
+    if (target >= spec.minKB * KB) {
+      const padded = await run({ kind: "inflate", sourceId: `${image.id}:min:${out.blob.size}`, file: out.blob, noCache: true, sourceMime: "image/jpeg", targetBytes: target, method: "pad" });
+      if (!padded) return null;
+      if (padded.blob.size >= spec.minKB * KB) {
+        paddedBytes = padded.blob.size - out.blob.size;
+        out = { ...out, blob: padded.blob };
+      }
+    }
+  }
+
   return {
     blob: out.blob,
     width: out.width,
     height: out.height,
     overMax,
     underMin: Boolean(spec.minKB && out.blob.size < spec.minKB * KB),
+    paddedBytes,
   };
 }
 

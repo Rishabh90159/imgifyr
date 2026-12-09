@@ -76,8 +76,8 @@ const summaryText = (page) => page.locator('section[aria-labelledby="requirement
 {
   const page = await open("/tools/afcat-photo");
   const sig = await make(page, "signature.jpg", "Create signature file", "Signature");
-  // A clean signature stays under 80 KB even at full quality; AFCAT sets no pixel size, so the tool offers to enlarge it.
-  check("AFCAT signature: enlarged to reach 80 KB, named Signature.jpg, 80–150 KB", sig.grown && sig.name === "Signature.jpg" && inRange(sig.bytes, 80, 150), `${sig.name}, ${kb(sig.bytes)}, enlarged: ${sig.grown}`);
+  // A clean signature stays under 80 KB even at full quality: the tool fills the file up to the minimum (pixels unchanged).
+  check("AFCAT signature: reaches 80 KB, named Signature.jpg, 80–150 KB", sig.name === "Signature.jpg" && inRange(sig.bytes, 80, 150), `${sig.name}, ${kb(sig.bytes)}, enlarged: ${sig.grown}`);
   await page.close();
 }
 {

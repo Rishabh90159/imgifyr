@@ -235,7 +235,7 @@ async function makeFile(page, fileName, kindLabel) {
     const gi = await inspect(page, grown.buf);
     check("IBPS: enlarged signature reaches 10–20 KB and keeps the 140:60 shape", grown.buf.length >= 10 * KB && grown.buf.length <= 20 * KB && Math.abs(gi.width / gi.height - 140 / 60) < 0.03, `${gi.width}×${gi.height}, ${grown.buf.length} bytes`);
   } else {
-    check("IBPS: signature within 10–20 KB", r.dl.buf.length <= 20 * KB, `${r.dl.buf.length} bytes`);
+    check("IBPS: signature reaches 10–20 KB at exactly 140 × 60 (padded if needed)", r.dl.buf.length >= 10 * KB && r.dl.buf.length <= 20 * KB && r.info.width === 140 && r.info.height === 60, `${r.dl.buf.length} bytes`);
   }
   const ev = await events(page);
   check("IBPS: application_photo_started/completed tracked with preset id", ev.some(([n, p]) => n === "application_photo_completed" && p.preset === "ibps-crp-po-mt-xvi"), ev.map(([n]) => n).join(","));
