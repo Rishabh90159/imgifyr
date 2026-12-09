@@ -83,6 +83,8 @@ for (const [kind, fixture, button, w, h, min, max] of cases) {
   const exact = out.size?.width === w && out.size?.height === h;
   const sameShape = out.grown && out.size && Math.abs(out.size.width / out.size.height - w / h) < 0.02 && out.size.width > w;
   check(`${kind}: ${w} × ${h} preferred, ${min}–${max} KB`, (exact || sameShape) && kb >= min && kb <= max, `${out.size?.width}×${out.size?.height}${out.grown ? " (enlarged)" : ""}, ${kb.toFixed(1)} KB`);
+  const mid = (min + max) / 2;
+  check(`${kind}: near the middle of the range (~${mid} KB)`, kb >= mid * 0.85 && kb <= mid * 1.02, `${kb.toFixed(1)} KB`);
 }
 // A very plain photo compresses below 20 KB even at maximum quality; the tool must still reach 20 KB at exactly 200 × 230.
 {
@@ -102,7 +104,7 @@ for (const [kind, fixture, button, w, h, min, max] of cases) {
   const [download] = await Promise.all([page.waitForEvent("download"), result.getByRole("link", { name: /^Download JPG/ }).click()]);
   const bytes = fs.readFileSync(await download.path());
   const sz = jpegSize(bytes);
-  check("plain photo: still exactly 200 × 230 and within 20–50 KB", sz?.width === 200 && sz?.height === 230 && bytes.length >= 20 * KB && bytes.length <= 50 * KB, `${sz?.width}×${sz?.height}, ${(bytes.length / KB).toFixed(1)} KB`);
+  check("plain photo: still exactly 200 × 230, about 35 KB (middle of 20–50)", sz?.width === 200 && sz?.height === 230 && bytes.length >= 30 * KB && bytes.length <= 36 * KB, `${sz?.width}×${sz?.height}, ${(bytes.length / KB).toFixed(1)} KB`);
   check("plain photo: no under-minimum warning, padding explained", !/below the 20 KB minimum/.test(text) && /bytes image viewers ignore/.test(text));
 }
 await page.close();
