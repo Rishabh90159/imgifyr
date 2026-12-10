@@ -135,10 +135,15 @@ function RequirementCard({ sets }: { sets: RequirementSet[] }) {
             · checked <time dateTime={latestVerified(sets)}>{formatVerifiedDate(latestVerified(sets))}</time>
           </span>
         </p>
-        {set.livePhotoCapture ? (
+        {set.livePhotoCapture && !set.photo ? (
           <p className="text-ink-soft">
             <strong className="font-medium text-ink">Photograph: captured live in the application form</strong>, so there is
             no photo file to upload.
+          </p>
+        ) : set.livePhotoCapture ? (
+          <p className="text-ink-soft">
+            <strong className="font-medium text-ink">Photograph: upload the photo below and also take a live photo</strong> in
+            the application form; the two are compared, so use a recent photo.
           </p>
         ) : null}
         {specs.length > 0 ? (

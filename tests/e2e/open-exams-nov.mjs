@@ -130,7 +130,12 @@ for (const route of ["/tools/application-photos"]) {
   const block = page.locator('section[aria-labelledby="open-applications-heading"]');
   const text = (await block.count()) ? await block.innerText() : "";
   const hrefs = await block.locator("a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  check(`${route}: "Applications open now" links the open exam pages`, ["/tools/upessc-photo", "/tools/jee-main-photo", "/tools/kea-photo", "/tools/indian-bank-photo", "/tools/rrc-apprentice-photo", "/tools/rrb-photo"].every((h) => hrefs.includes(h)), hrefs.join(", "));
+  // Every entry in lib/requirements/open-applications.ts that hasn't closed yet must be linked (entries drop the day after closing).
+  const today = new Date().toISOString().slice(0, 10);
+  const openData = [...fs.readFileSync("lib/requirements/open-applications.ts", "utf8").matchAll(/tool: "([a-z0-9-]+)", exam: "[^"]*", closes: "(\d{4}-\d{2}-\d{2})"/g)]
+    .filter((m) => m[2] >= today)
+    .map((m) => `/tools/${m[1]}`);
+  check(`${route}: "Applications open now" links every open exam page`, openData.length > 0 && openData.every((h) => hrefs.includes(h)), `open: ${[...new Set(openData)].join(", ")} | linked: ${hrefs.join(", ")}`);
   check(`${route}: each entry shows its last date`, (text.match(/Apply by/g) ?? []).length === hrefs.length);
   if (await block.count()) await block.screenshot({ path: path.join(OUT, "open-now-hub.png") });
   await page.close();

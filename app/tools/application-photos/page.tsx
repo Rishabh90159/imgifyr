@@ -74,14 +74,17 @@ function rowsFor(sets: RequirementSet[]): RequirementSet[][] {
 }
 
 function Cell({ spec, live }: { spec?: ImageSpec; live?: boolean }) {
-  if (live) return <span>Captured live in the application form (no upload)</span>;
   const lines = specLines(spec);
+  // Live capture only (SSC, UKSSSC, BPSC): no photo file at all.
+  if (live && lines.length === 0) return <span>Captured live in the application form (no upload)</span>;
   if (lines.length === 0) return <span className="text-muted">Not stated</span>;
   return (
     <ul className="space-y-0.5">
       {lines.map((line) => (
         <li key={line}>{line}</li>
       ))}
+      {/* Both an uploaded photo and a live one (UPSC, NDA/CDS): show the upload size and say the live photo is extra. */}
+      {live ? <li className="text-xs text-muted">Plus a live photo taken in the form</li> : null}
     </ul>
   );
 }
