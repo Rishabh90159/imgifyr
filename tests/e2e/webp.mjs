@@ -162,7 +162,7 @@ const isJpeg = (buf) => buf[0] === 0xff && buf[1] === 0xd8;
   const text = await page.locator("main").innerText();
   check("hub: comparison table lists every exam plus passports", rows >= 6 && ["IBPS", "SBI", "SSC", "NEET", "UPSC", "Passport"].every((n) => text.includes(n)), `${rows} rows`);
   check("hub: values come from the requirement data (IBPS 200 × 230 px, 20 KB – 50 KB)", /200 × 230 px \(preferred\)/.test(text) && text.includes("20 KB – 50 KB"));
-  check("hub: SSC shown as live capture, UPSC as not verified", /Captured live in the application form/.test(text) && /Not verified/.test(text));
+  check("hub: SSC shown as live capture, UPSC with its verified 20 KB – 200 KB photo", /Captured live in the application form/.test(text) && text.includes("20 KB – 200 KB"));
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   check("hub: no page-level horizontal scroll at phone width (table scrolls inside its box)", !overflow);
   await page.close();

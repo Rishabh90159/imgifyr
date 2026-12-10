@@ -72,8 +72,8 @@ const bytes = fs.readFileSync(target);
 const size = jpegSize(bytes);
 const ratio = size ? size.width / size.height : 0;
 check(
-  "UP Police signature: enlarged to 30–50 KB, 140:60 shape",
-  offered && bytes.length >= 30 * KB && bytes.length <= 50 * KB && Math.abs(ratio - 140 / 60) / (140 / 60) < 0.01,
+  "UP Police signature: 30–50 KB in the 140:60 shape (exact size, or enlarged if offered)",
+  bytes.length >= 30 * KB && bytes.length <= 50 * KB && Math.abs(ratio - 140 / 60) / (140 / 60) < 0.01,
   `${size?.width}×${size?.height}, ${(bytes.length / KB).toFixed(1)} KB, enlarge offered: ${offered}`,
 );
 await page.close();

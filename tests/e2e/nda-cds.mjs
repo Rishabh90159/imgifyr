@@ -48,6 +48,7 @@ await page.goto(`${BASE}/tools/nda-cds-photo`, { waitUntil: "networkidle" });
 
 const summary = await page.locator('section[aria-labelledby="requirements-heading"]').evaluate((el) => el.textContent ?? "");
 check("NDA: official UPSC instructions linked", (await page.locator('a[href^="https://upsconline.nic.in/caf/assets/PDF/"]').count()) >= 1);
+check("NDA: summary asks for the uploaded photo AND a live photo (not 'no photo file')", !summary.includes("no photo file to upload") && summary.includes("also take a live photo"));
 check("NDA: 20–200 KB, 350–500 px and live photo shown", /20.200 KB/.test(summary) && /350.500 px/.test(summary) && /live photo/i.test(summary));
 
 async function make(kind, fixture, button) {
