@@ -16,7 +16,7 @@ const description =
   "AFCAT 01/2027 asks for a 100–200 KB photo, an 80–150 KB signature and a 50–100 KB thumb impression, all JPG with set file names. Make all three here, free.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "AFCAT Photo Size 2027 – Signature & Thumb Impression Size",
+  title: "AFCAT Passport Size Photo, Signature & Thumb Size 2027",
   description,
   path: tool.path,
 });
@@ -26,7 +26,7 @@ export const revalidate = 86400;
 
 const faqs: FaqItem[] = [
   {
-    question: "What is the AFCAT photo size?",
+    question: "What is the AFCAT passport size photo size?",
     answer:
       "A recent passport-size colour photo with a light background, JPG/JPEG, between 100 KB and 200 KB, named Passport Photograph.jpg. The notification gives no pixel size.",
   },

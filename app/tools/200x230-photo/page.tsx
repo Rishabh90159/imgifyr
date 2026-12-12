@@ -12,7 +12,7 @@ const description =
   "Resize a photo to 200 × 230 pixels and 20–50 KB, the size IBPS, SBI and Indian Bank forms ask for. Crop with a face guide; your photo isn't uploaded.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Resize Photo to 200x230 Pixels – 20 to 50 KB JPG",
+  title: "Resize Photo to 200x230 – 200x230 Photo Size, 20–50 KB JPG",
   description,
   path: tool.path,
 });

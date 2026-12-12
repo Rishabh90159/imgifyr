@@ -12,7 +12,7 @@ const description =
   "Resize a photo to 413 × 531 pixels, the 3.5 × 4.5 cm passport size at 300 DPI, ready to print or upload. Add a KB limit if your form has one. No upload.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "413x531 Pixels Photo – 3.5 x 4.5 cm Passport Size",
+  title: "413x531 Pixels Photo Size – 3.5 x 4.5 cm Passport Photo",
   description,
   path: tool.path,
 });

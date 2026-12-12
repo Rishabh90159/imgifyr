@@ -12,7 +12,7 @@ const description =
   "Make a square 600 × 600 pixel photo, the 2 × 2 inch US passport size at 300 DPI. Crop with a face guide and set a KB limit if needed. Nothing uploaded.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "600x600 Pixel Photo – 2x2 Inch Photo Maker Online",
+  title: "600x600 Pixel Photo – Make Photo 600x600 Online (2x2 Inch)",
   description,
   path: tool.path,
 });

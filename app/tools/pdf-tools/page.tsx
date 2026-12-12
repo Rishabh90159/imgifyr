@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /** Image tools that also produce PDFs. */
-const IMAGE_TO_PDF: ToolId[] = ["jpg-to-pdf", "photo-to-pdf"];
+const IMAGE_TO_PDF: ToolId[] = ["jpg-to-pdf", "photo-to-pdf", "photo-to-pdf-in-kb"];
 
 export default function PdfToolsPage() {
   return (
@@ -73,7 +73,8 @@ export default function PdfToolsPage() {
           </li>
           <li>
             <strong>A form says the PDF is too large:</strong> <Link href="/tools/compress-pdf">compress the PDF</Link> to the
-            limit it states, such as 200 KB or 500 KB.
+            limit it states, such as <Link href="/tools/compress-pdf-to-50kb">50 KB</Link>,{" "}
+            <Link href="/tools/compress-pdf-to-300kb">300 KB</Link> or <Link href="/tools/compress-pdf-to-2mb">2 MB</Link>.
           </li>
           <li>
             <strong>A form wants an image, but you have a PDF:</strong> <Link href="/tools/pdf-to-jpg">convert the PDF to

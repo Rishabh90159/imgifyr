@@ -23,6 +23,10 @@ const faqs: FaqItem[] = [
     answer: "Drop the PDF above; 100 KB is already selected. Select Compress and download the result, which shows its exact size.",
   },
   {
+    question: "How do I compress a PDF under 100KB?",
+    answer: "Choose the PDF and select Compress; the PDF size reducer saves it at 100 KB or less, keeping it as readable as it can.",
+  },
+  {
     question: "Why is my PDF still above 100KB?",
     answer:
       "Each page needs some space to stay readable, so long documents can't all fit in 100 KB. Remove pages the form doesn't ask for, or check whether it accepts 200 KB.",
