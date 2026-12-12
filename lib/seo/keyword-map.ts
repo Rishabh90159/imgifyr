@@ -473,7 +473,7 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     primary: "gujarat police photo size",
     // Google India autocomplete, 25 Nov 2026: "gujarat police photo and signature size", "gujarat police photo resizer",
     // "ojas photo size converter", "ojas photo resizer in kb", "ojas photo upload size".
-    secondary: ["gujarat police photo and signature size", "gujarat police photo resizer", "ojas photo size", "ojas photo size converter", "ojas photo resizer in kb", "ojas photo upload size", "lrd photo size", "lokrakshak photo size"],
+    secondary: ["gujarat police photo and signature size", "gujarat police photo resizer", "ojas photo size", "ojas photo size converter", "ojas photo resizer in kb", "ojas photo upload size", "lrd photo size", "lokrakshak photo size", "gujarat police psi photo size", "gujarat police bharti photo size"],
     intent: "application",
     supportedBy: ["/tools/application-photos", "/tools/up-police-photo", "/tools/signature-resizer"],
   },

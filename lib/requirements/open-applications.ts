@@ -25,7 +25,7 @@ export const OPEN_APPLICATIONS: OpenApplication[] = [
   { tool: "indian-bank-photo", exam: "Indian Bank Apprentice 2026-27", closes: "2026-11-25" },
   { tool: "uksssc-photo", exam: "UKSSSC Uniformed Constable, Uttarakhand (1,694 posts)", closes: "2026-12-25" },
   { tool: "uksssc-photo", exam: "UKSSSC Uniformed Sub Inspector, Uttarakhand (200 posts)", closes: "2026-12-31" },
-  { tool: "gujarat-police-photo", exam: "Gujarat Police Lokrakshak and Technical Cadre (3,000 posts)", closes: "2026-12-16" },
+  { tool: "gujarat-police-photo", exam: "Gujarat Police Lokrakshak, Technical and PSI (13,152 posts)", closes: "2026-12-16" },
   { tool: "rrc-apprentice-photo", exam: "Central Railway Act Apprentice (RRC/CR/AA/2026)", closes: "2026-12-02" },
   { tool: "afcat-photo", exam: "AFCAT 01/2027 (Indian Air Force)", closes: "2026-12-18" },
   { tool: "up-police-photo", exam: "UP Police Constable 2026 (2,954 posts)", closes: "2027-01-10" },

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RequirementSummary } from "@/components/requirements/requirement-summary";
+import { WhileOpen } from "@/components/requirements/while-open";
 import { PrivacyNote, ToolPageShell } from "@/components/tool-page/tool-page-shell";
 import { RequirementPhotoTool } from "@/components/tools/requirement-photo-tool";
 import { APPLICATIONS } from "@/lib/requirements/applications";
@@ -12,13 +13,16 @@ const tool = getTool("gujarat-police-photo");
 const app = APPLICATIONS.gujaratPolice;
 
 const description =
-  "Gujarat Police (GPRB) on OJAS: photo 5 × 3.6 cm and signature 2.5 × 7.5 cm, each a JPG under 15 KB. Make both files here for the Lokrakshak form, free.";
+  "Gujarat Police (GPRB) on OJAS: photo 5 × 3.6 cm and signature 2.5 × 7.5 cm, each a JPG under 15 KB. Make both for the Lokrakshak or PSI form, free.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Gujarat Police Photo Size & Signature – OJAS 15 KB Resizer",
   description,
   path: tool.path,
 });
+
+// Regenerated daily so the dates section drops the day after the window closes.
+export const revalidate = 86400;
 
 const faqs: FaqItem[] = [
   {
@@ -42,7 +46,7 @@ const faqs: FaqItem[] = [
   {
     question: "When can I apply for Gujarat Police Lokrakshak?",
     answer:
-      "Online on ojas.gujarat.gov.in from 26 November to 16 December 2026 (11:59 pm). Apply separately for each cadre you want.",
+      "Online on ojas.gujarat.gov.in from 26 November to 16 December 2026 (11:59 pm), for Lokrakshak, Technical and PSI posts alike. Apply separately for each cadre you want.",
   },
 ];
 
@@ -62,12 +66,16 @@ export default function GujaratPolicePhotoPage() {
             <li>Upload both on OJAS, then confirm the application and print it.</li>
           </ol>
 
-          <h2>Lokrakshak and Technical Cadre 2026-27</h2>
+          <WhileOpen closes="2026-12-16">
+            <h2>Gujarat Police 2026-27: 13,152 posts</h2>
+            <p>
+              Four advertisements, the same photo and signature rules: 12,752 Lokrakshak (unarmed, armed and SRPF constables
+              and jail sepoys), 133 Head Constable Driver Mechanic, 26 Motor Transport Supervisor and 241 PSI cadre posts.
+            </p>
+          </WhileOpen>
           <p>
-            The recruitment covers 3,000 posts: unarmed, armed and SRPF constables (Lokrakshak), Head Constable Driver
-            Mechanic and Motor Transport Supervisor. Forms for other boards on OJAS can use different sizes, so check the
-            advertisement you apply for. Preparing for other police forms? See the{" "}
-            <Link href="/tools/up-police-photo">UP Police photo and signature</Link> page.
+            Forms for other boards on OJAS can use different sizes, so check the advertisement you apply for. Preparing for
+            other police forms? See the <Link href="/tools/up-police-photo">UP Police photo and signature</Link> page.
           </p>
 
           <PrivacyNote>

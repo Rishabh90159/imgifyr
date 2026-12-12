@@ -47,7 +47,8 @@ page.on("console", (m) => m.type() === "error" && consoleErrors.push(m.text()));
 await page.goto(`${BASE}/tools/gujarat-police-photo`, { waitUntil: "networkidle" });
 
 const summary = await page.locator('section[aria-labelledby="requirements-heading"]').evaluate((el) => el.textContent ?? "");
-check("Gujarat Police: official GPRB document linked", (await page.locator('a[href^="https://gprb.gujarat.gov.in/"]').count()) >= 1);
+check("Gujarat Police: official GPRB advertisement on OJAS linked", (await page.locator('a[href^="https://ojas.gujarat.gov.in/ojas1/AdvtDetailFiles/GPRB_202627_1.pdf"]').count()) >= 1);
+check("Gujarat Police: 13,152 posts including PSI shown", (await page.locator("main").innerText()).includes("13,152"));
 check("Gujarat Police: 15 KB, 5 × 3.6 cm and 2.5 × 7.5 cm shown", /up to 15 KB/.test(summary) && summary.includes("5 cm (height) × 3.6 cm (width)") && summary.includes("2.5 cm (height) × 7.5 cm (width)"));
 check("Gujarat Police: OJAS dates and OTR note shown", summary.includes("16 December 2026") && summary.includes("One Time Registration"));
 
