@@ -52,7 +52,8 @@ check("UP Police: 30–50 KB, 140 × 60 and 50 mm × 20 mm shown", /30 KB – 50
 check("UP Police: live photo and no-uniform rules shown", summary.includes("real-time photo") && summary.includes("uniform"));
 // The "checked <date>" line is when we verified the notice, so it is left out of this check.
 const withoutCheckDate = summary.replace(/checked \d{1,2} \w+ \d{4}/, "");
-check("UP Police: no year or 'previous notice' wording", !/2025|2026|previous|last year|isn't out yet/i.test(withoutCheckDate));
+// Since 11 Dec 2026 the page follows the Constable 2026 and SI 2026 notices: both must be named, with no stale wording.
+check("UP Police: Constable 2026 and SI 2026 named, no 'previous notice' wording", /Constable 2026/.test(withoutCheckDate) && /Sub Inspector 2026/.test(withoutCheckDate) && !/previous|last year|isn't out yet/i.test(withoutCheckDate));
 
 // A 140 × 60 JPEG can't reach 30 KB, so the tool offers a larger image with the same shape, as the notice allows 50 × 20 mm.
 await page.locator('input[type="file"]').first().setInputFiles(path.join(FIX, "signature.jpg"));

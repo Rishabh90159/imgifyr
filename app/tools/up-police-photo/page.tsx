@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RequirementSummary } from "@/components/requirements/requirement-summary";
+import { WhileOpen } from "@/components/requirements/while-open";
 import { PrivacyNote, ToolPageShell } from "@/components/tool-page/tool-page-shell";
 import { RequirementPhotoTool } from "@/components/tools/requirement-photo-tool";
 import { APPLICATIONS } from "@/lib/requirements/applications";
@@ -12,10 +13,13 @@ const tool = getTool("up-police-photo");
 const app = APPLICATIONS.upPolice;
 
 const description =
-  "UP Police constable forms take a live photo and ask for a 30–50 KB JPG signature, 140 × 60 px or 50 × 20 mm, in black pen. Make the signature file here, free.";
+  "UP Police Constable and SI 2026 forms take a live photo and a 30–50 KB JPG signature, 140 × 60 px or 50 × 20 mm, in black pen. Make the signature file here, free.";
+
+// Regenerated daily so the application dates below drop the day after the window closes.
+export const revalidate = 86400;
 
 export const metadata: Metadata = pageMetadata({
-  title: "UP Police Photo Size & Signature Size – Constable Resizer",
+  title: "UP Police Photo & Signature Size 2026 – Constable and SI",
   description,
   path: tool.path,
 });
@@ -31,9 +35,13 @@ const faqs: FaqItem[] = [
     answer: "A JPG/JPEG of 30–50 KB, sized 50 mm × 20 mm or 140 × 60 pixels, signed in black pen on white paper.",
   },
   {
-    question: "Why is my 140 × 60 signature under 30 KB?",
+    question: "Why is a 140 × 60 signature hard to get to 30 KB?",
     answer:
-      "A 140 × 60 image is tiny and compresses to a few KB. The notice also allows 50 mm × 20 mm, so press \"Make it larger\": the tool keeps the shape and raises the size until it reaches 30 KB.",
+      "A 140 × 60 image is tiny and compresses to a few KB. The tool keeps it at exactly 140 × 60 and fills the file to about 40 KB, the middle of the 30–50 KB range, with bytes image viewers ignore.",
+  },
+  {
+    question: "Is it the same for UP Police SI 2026?",
+    answer: "Yes. The SI 2026 notice uses the same live photo rules and the same 30–50 KB, 140 × 60 signature as Constable 2026.",
   },
   {
     question: "Can I sign in capital letters?",
@@ -50,7 +58,7 @@ export default function UpPolicePhotoPage() {
   return (
     <ToolPageShell
       tool={tool}
-      h1="UP Police Photo Size and Signature Size (Constable)"
+      h1="UP Police Photo Size and Signature Size (Constable and SI 2026)"
       schemaDescription={description}
       faqs={faqs}
       content={
@@ -59,14 +67,20 @@ export default function UpPolicePhotoPage() {
           <ol>
             <li>Draw a 50 mm × 20 mm box on white paper and sign inside it with a black pen, in joined letters.</li>
             <li>Photograph it straight on, add it above and fit the crop box around the signature.</li>
-            <li>
-              Create the file. If it comes out under 30 KB, press <strong>Make it larger</strong> to reach 30–50 KB.
-            </li>
+            <li>Create the file: it comes out at 140 × 60 and about 40 KB, inside the 30–50 KB range.</li>
           </ol>
           <p>
             Just need an exact 140 × 60 file for another form? Use the{" "}
             <Link href="/tools/140x60-signature">140 × 60 signature resizer</Link>.
           </p>
+
+          <WhileOpen closes="2027-01-10">
+            <h2>UP Police 2026 dates</h2>
+            <p>
+              Constable 2026 (2,954 posts): apply from 11 December 2026 to 10 January 2027. Sub Inspector 2026 (1,668 posts):
+              5 December 2026 to 4 January 2027. Register on the board&apos;s OTR first.
+            </p>
+          </WhileOpen>
 
           <h2>Before the live photo</h2>
           <p>

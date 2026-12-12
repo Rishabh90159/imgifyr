@@ -652,7 +652,7 @@ const AFCAT_SETS: RequirementSet[] = [
       ],
     },
     livePhotoCapture: { rules: ["The form also captures a live image of you through your device camera"] },
-    notes: ["Apply on afcat.edcil.co.in from 12 November (11 am) to 11 December 2026 (11:30 pm). The online exam is on 31 January 2027."],
+    notes: ["Apply on afcat.edcil.co.in from 12 November (11 am) to 18 December 2026 (extended from 11 December). The online exam is on 31 January 2027."],
     source: {
       title: "Notification for AFCAT 01/2027",
       url: "https://afcat.edcil.co.in/assets/images/news/Notification%20for%20AFCAT%2001%20of%202027%20Final.pdf",
@@ -668,47 +668,70 @@ const AFCAT_SETS: RequirementSet[] = [
 // The signature may be 50 mm × 20 mm or 140 × 60 px, so 140 × 60 is treated as preferred: a 140 × 60
 // JPEG can't reach the 30 KB minimum, and the tool then offers a larger image with the same shape.
 
+// Constable 2026 (PRPB-B (Constable cadre)-18/2026, 10 Dec 2026, 2,954 posts) and Sub Inspector 2026 (PRPB-B (SI
+// cadre)-25/2026, 4 Dec 2026, 1,668 posts): paras 5.7 and 5.8 are word for word the same in both Hindi scans.
+
+const UP_POLICE_SIGNATURE: ImageSpec = {
+  kind: "signature",
+  format: "JPG/JPEG",
+  widthPx: 140,
+  heightPx: 60,
+  pixelBasis: "preferred",
+  physical: "50 mm × 20 mm",
+  aspect: 140 / 60,
+  minKB: 30,
+  maxKB: 50,
+  rules: [
+    "Sign with a black ink pen on white paper, inside a 50 mm × 20 mm box",
+    "Running letters (joined handwriting), not block letters",
+    "Only your own signature, nobody else's",
+  ],
+};
+
+const UP_POLICE_LIVE = {
+  rules: [
+    "The form takes a real-time photo with a webcam or another camera; no photo file is uploaded",
+    "No cap: a photo with a cap is not accepted",
+    "Nothing may cover your face: no mask, hair, cloth, shadow or jewellery",
+    "If you wear glasses, make sure no reflection or light falls on them and your eyes are clearly visible",
+    "The photo must not be blurred or have strong glare",
+    "Don't wear any uniform: an application with a uniform in the photo is not accepted",
+  ],
+};
+
+const UP_POLICE_NOTES = [
+  "If your live photo doesn't match your Aadhaar photo, you must fill in a declaration in the online form; without Aadhaar, a self-declaration is required.",
+  "Register first on the board's One Time Registration (OTR); it is compulsory before applying.",
+  "Don't wear any uniform at any stage of the recruitment, including the written exam.",
+];
+
 const UP_POLICE_SETS: RequirementSet[] = [
   {
-    id: "up-police-constable",
-    name: "UP Police Constable: Civil Police, PAC/Armed Police, Special Security Force, Mounted Police and Jail Warder",
-    signature: {
-      kind: "signature",
-      format: "JPG/JPEG",
-      widthPx: 140,
-      heightPx: 60,
-      pixelBasis: "preferred",
-      physical: "50 mm × 20 mm",
-      aspect: 140 / 60,
-      minKB: 30,
-      maxKB: 50,
-      rules: [
-        "Sign with a black ink pen on white paper, inside a 50 mm × 20 mm box",
-        "Running letters (joined handwriting), not block letters",
-        "Only your own signature, nobody else's",
-      ],
-    },
-    livePhotoCapture: {
-      rules: [
-        "The form takes a real-time photo with a webcam or another camera; no photo file is uploaded",
-        "No cap: a photo with a cap is not accepted",
-        "Nothing may cover your face: no mask, hair, cloth, shadow or jewellery",
-        "If you wear glasses, make sure no reflection or light falls on them and your eyes are clearly visible",
-        "The photo must not be blurred or have strong glare",
-        "Don't wear any uniform: an application with a uniform in the photo is not accepted",
-      ],
-    },
-    notes: [
-      "If your live photo doesn't match your Aadhaar photo, you must fill in a declaration in the online form; without Aadhaar, a self-declaration is required.",
-      "Register first on the board's One Time Registration (OTR) with a unique email ID and mobile number, verified through DigiLocker; neither can be changed later.",
-      "Don't wear any uniform at any stage of the recruitment, including the written exam.",
-    ],
+    id: "up-police-constable-2026",
+    name: "Constable 2026: Civil Police (men and women) and Special Security Force (men), 2,954 posts",
+    signature: UP_POLICE_SIGNATURE,
+    livePhotoCapture: UP_POLICE_LIVE,
+    notes: [...UP_POLICE_NOTES, "Apply online and pay the fee from 11 December 2026 to 10 January 2027."],
     source: {
-      title: "UPPRPB notice: Constable (Civil Police) and equivalent posts",
-      url: "https://uppbpb.gov.in/FilesUploaded/Notice/CONSTABLE-VIGYAPTIc7be0cc8-3365-471e-9237-447c528d341a.pdf",
+      title: "UPPRPB notice PRPB-B (Constable cadre)-18/2026: Constable Civil Police and equivalent posts, direct recruitment 2026",
+      url: "https://uppbpb.gov.in/FilesUploaded/Notice/Notice_Constable_2026eb1b9005-fc79-4111-bc25-4b935dc60727.pdf",
       publisher: "Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)",
-      section: "Para 5.7 (photograph) and 5.8 (signature), in Hindi",
-      lastVerified: "2026-11-14",
+      section: "Para 2 (dates), 5.7 (photograph) and 5.8 (signature), pages 2, 22–23, in Hindi",
+      lastVerified: "2026-12-11",
+    },
+  },
+  {
+    id: "up-police-si-2026",
+    name: "Sub Inspector 2026: SI Civil Police, Platoon Commander PAC / SI Armed Police and SSF, 1,668 posts",
+    signature: UP_POLICE_SIGNATURE,
+    livePhotoCapture: UP_POLICE_LIVE,
+    notes: [...UP_POLICE_NOTES, "Apply online and pay the fee from 5 December 2026 to 4 January 2027."],
+    source: {
+      title: "UPPRPB notice PRPB-B (SI cadre)-25/2026: Sub Inspector Civil Police and equivalent posts, direct recruitment 2026",
+      url: "https://uppbpb.gov.in/FilesUploaded/Notice/1-%20Application%20Form%20Vigyapti%20Dated-04.12.20261e36f29e-6d40-44e1-afef-f0d3ddc6d69f.pdf",
+      publisher: "Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)",
+      section: "Para 2 (dates), 5.7 (photograph) and 5.8 (signature), pages 2, 23–24, in Hindi",
+      lastVerified: "2026-12-11",
     },
   },
 ];

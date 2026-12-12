@@ -464,7 +464,7 @@ export const KEYWORD_MAP: KeywordTarget[] = [
   {
     path: "/tools/up-police-photo",
     primary: "up police photo size",
-    secondary: ["up police signature size", "up police constable photo size", "up police constable signature size", "upprpb signature size", "up police photo resize"],
+    secondary: ["up police signature size", "up police constable photo size", "up police constable signature size", "upprpb signature size", "up police photo resize", "up police si photo size", "up police si signature size"],
     intent: "application",
     supportedBy: ["/tools/application-photos", "/tools/140x60-signature", "/tools/signature-resizer"],
   },

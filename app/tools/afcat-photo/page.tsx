@@ -78,10 +78,10 @@ export default function AfcatPhotoPage() {
             KB range.
           </p>
 
-          <WhileOpen closes="2026-12-11">
+          <WhileOpen closes="2026-12-18">
             <h2>Application dates</h2>
             <p>
-              Apply on afcat.edcil.co.in from 12 November to 11 December 2026 (11:30 pm). The online exam is on 31 January
+              Apply on afcat.edcil.co.in from 12 November to 18 December 2026 (extended from 11 December). The online exam is on 31 January
               2027.
             </p>
           </WhileOpen>
