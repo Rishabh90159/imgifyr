@@ -23,6 +23,10 @@ const faqs: FaqItem[] = [
     answer: "Add the file here with 1 MB selected and press Compress. Save it once the result shows a size below 1 MB.",
   },
   {
+    question: "How do I compress a PDF to less than 1 MB?",
+    answer: "Use this PDF to 1 MB converter: the target is already 1 MB, so the file comes back below 1 MB, ready for any portal that caps uploads there.",
+  },
+  {
     question: "Is 1 MB 1,000 KB or 1,024 KB?",
     answer: "This tool counts 1 MB as 1,024 KB, as most upload forms do. If a portal still refuses the file, set a custom target of 950 KB.",
   },

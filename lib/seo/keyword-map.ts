@@ -128,14 +128,14 @@ export const KEYWORD_MAP: KeywordTarget[] = [
   {
     path: "/tools/200x230-photo",
     primary: "resize photo to 200x230",
-    secondary: ["200x230 photo", "photo 200x230 pixels", "200 x 230 photo resize", "bank exam photo size 200x230"],
+    secondary: ["200x230 photo", "photo 200x230 pixels", "200 x 230 photo resize", "bank exam photo size 200x230", "200x230 photo size"],
     intent: "file-size",
     supportedBy: ["/tools/ibps-photo", "/tools/sbi-photo", "/tools/passport-photo-resizer"],
   },
   {
     path: "/tools/413x531-photo",
     primary: "413x531 pixels photo",
-    secondary: ["3.5 x 4.5 cm photo in pixels", "413 x 531 photo", "passport size photo 413x531", "35x45 mm photo pixels"],
+    secondary: ["3.5 x 4.5 cm photo in pixels", "413 x 531 photo", "passport size photo 413x531", "35x45 mm photo pixels", "413x531 photo size"],
     intent: "file-size",
     supportedBy: ["/tools/passport-photo", "/tools/resize-image-in-cm"],
   },
@@ -149,7 +149,7 @@ export const KEYWORD_MAP: KeywordTarget[] = [
   {
     path: "/tools/600x600-photo",
     primary: "600x600 pixel photo",
-    secondary: ["2x2 photo maker", "600 x 600 photo", "2 x 2 inch photo in pixels", "square photo 600x600"],
+    secondary: ["2x2 photo maker", "600 x 600 photo", "2 x 2 inch photo in pixels", "square photo 600x600", "make photo 600x600"],
     intent: "file-size",
     supportedBy: ["/tools/passport-photo", "/tools/413x531-photo"],
   },
@@ -443,7 +443,8 @@ export const KEYWORD_MAP: KeywordTarget[] = [
   {
     path: "/tools/afcat-photo",
     primary: "afcat photo size",
-    secondary: ["afcat signature size", "afcat thumb impression size", "afcat photo and signature size", "afcat 01/2027 photo size", "afcat photo resizer"],
+    // Search Console, 28 days to 10 Dec 2026: "afcat passport size photo" (position 8, no clicks).
+    secondary: ["afcat signature size", "afcat thumb impression size", "afcat photo and signature size", "afcat 01/2027 photo size", "afcat photo resizer", "afcat passport size photo"],
     intent: "application",
     supportedBy: ["/tools/application-photos", "/tools/thumb-impression-resizer", "/tools/signature-resizer"],
   },

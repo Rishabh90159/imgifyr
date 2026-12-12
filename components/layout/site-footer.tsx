@@ -58,7 +58,8 @@ const columns: {
     label: "PDF tools",
     tint: "sky",
     icon: <path d="M5 2.5h7l3.5 3.5v11.5H5z M12 2.5V6h3.5 M7.5 10.5h5 M7.5 13.5h5" />,
-    tools: ["compress-pdf", "jpg-to-pdf", "pdf-to-jpg", "merge-pdf", "pdf-to-word", "word-to-pdf"],
+    // The size pages stay out of the header menus (phone width), so the footer links the main ones from every page.
+    tools: ["compress-pdf", "compress-pdf-to-1mb", "compress-pdf-to-300kb", "compress-pdf-to-100kb", "compress-pdf-to-2mb", "photo-to-pdf-in-kb", "jpg-to-pdf", "merge-pdf"],
     more: { href: PDF_HUB.path, label: "All PDF tools" },
   },
 ];
