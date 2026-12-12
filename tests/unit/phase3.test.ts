@@ -8,6 +8,8 @@ import { allTools, getTool, navGroupOf, toolsIn, type ToolId } from "@/lib/tools
 /** Hosts we accept as official sources. Anything else fails the build. */
 const OFFICIAL_HOSTS = [
   "gprb.gujarat.gov.in",
+  // OJAS, where GPRB publishes its detailed advertisements.
+  "ojas.gujarat.gov.in",
   "www.ibps.in",
   "sbi.bank.in",
   "afcat.edcil.co.in",

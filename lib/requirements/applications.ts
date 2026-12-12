@@ -794,7 +794,7 @@ const UKSSSC_SETS: RequirementSet[] = [
 const GUJARAT_POLICE_SETS: RequirementSet[] = [
   {
     id: "gprb-lokrakshak-technical-2026-27",
-    name: "Gujarat Police Lokrakshak (UPC, APC, SRPF constable) and Technical Cadre 2026-27, GPRB/202627/1–3",
+    name: "Gujarat Police 2026-27 (13,152 posts): Lokrakshak, Technical Cadre and PSI Cadre, GPRB/202627/1–4",
     photo: {
       kind: "photo",
       format: "JPG",
@@ -820,17 +820,17 @@ const GUJARAT_POLICE_SETS: RequirementSet[] = [
       rules: ["Clearly legible", "Sign on white paper with a dark pen, then scan or photograph it"],
     },
     notes: [
-      "3,000 posts: 2,841 Lokrakshak (1,000 unarmed, 1,000 armed and 841 SRPF constables), 133 Head Constable Driver Mechanic and 26 Motor Transport Supervisor.",
+      "13,152 posts in four advertisements: 12,752 Lokrakshak (unarmed, armed and SRPF constables and jail sepoys), 133 Head Constable Driver Mechanic, 26 Motor Transport Supervisor and 241 PSI cadre (225 unarmed PSI and 16 Jailor Group-2, women).",
       "Apply online only, on ojas.gujarat.gov.in, from 26 November 2026 (2 pm) to 16 December 2026 (11:59 pm); each cadre needs a separate application.",
       "If you applied with an OJAS One Time Registration (OTR) number, your photo and signature are already on file; upload again only to change them.",
       "Confirm the application after uploading and keep a printout; the board asks for it later.",
     ],
     source: {
-      title: "GPRB detailed advertisement: PSI and Lokrakshak Cadre recruitment 2025 (photo and signature rules)",
-      url: "https://gprb.gujarat.gov.in/ViewDocument.aspx?CDID=f62cf2f26b5aeaa2e350645cae6581cb",
+      title: "GPRB detailed advertisement GPRB/202627/1: Lokrakshak Cadre (the PSI advertisement GPRB/202627/4 has the same rules)",
+      url: "https://ojas.gujarat.gov.in/ojas1/AdvtDetailFiles/GPRB_202627_1.pdf",
       publisher: "Gujarat Police Recruitment Board (GPRB)",
-      section: "Page 1 (15 KB JPG photo and signature, in Gujarati); sizes from the OJAS upload screen (How to Apply guide, page 16); dates from the newspaper advertisement of 19 Nov 2026",
-      lastVerified: "2026-11-25",
+      section: "Page 1 (dates; 15 KB JPG photo and signature, in Gujarati) and page 2 (posts); cm sizes from the OJAS upload screen (How to Apply guide, page 16)",
+      lastVerified: "2026-12-12",
     },
   },
 ];
