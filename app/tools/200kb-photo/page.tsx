@@ -39,9 +39,9 @@ const faqs: FaqItem[] = [
       "Yes. Size scales with pixel count, so a slightly smaller image saves a lot. Unless your form fixes the pixel size, leave “Allow smaller dimensions” on to balance size and quality.",
   },
   {
-    question: "My photo is already smaller than 200KB. What happens?",
+    question: "My JPG is under 200KB. How do I increase JPG size to 200KB?",
     answer:
-      "A JPG under 200 KB is returned unchanged; PNG or WebP is converted to JPG. If the form also sets a minimum, such as 100–200 KB, and your photo is below it, use the Image Size Increase tool instead.",
+      "This page only makes files smaller, so a JPG under 200 KB comes back unchanged. If a form needs a bigger file, such as 100–200 KB, the Image Size Increase tool raises the JPG size in KB without changing the picture.",
   },
   {
     question: "What format works best at 200KB?",

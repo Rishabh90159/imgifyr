@@ -12,7 +12,7 @@ const description =
   "Reduce image size to 100KB online and keep it sharp. Check the 100 kb photo size, dimensions and quality before you download. Free photo resizer, no upload.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Resize Image to 100KB – Reduce Photo Size to 100KB Free",
+  title: "Resize Image to 100KB – Image Size Less Than 100KB, Free",
   description,
   path: tool.path,
 });

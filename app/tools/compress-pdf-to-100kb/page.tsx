@@ -9,7 +9,7 @@ import { getTool } from "@/lib/tools/registry";
 const tool = getTool("compress-pdf-to-100kb");
 
 const description =
-  "Compress PDF to 100KB for forms with a tight limit: this PDF size reducer shrinks scans and certificates to 100 KB or less in your browser. Free, no upload.";
+  "Compress or resize PDF to 100KB for tight form limits: this PDF size reducer shrinks scans and certificates to 100 KB or less in your browser. Free, no upload.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Compress PDF to 100KB – PDF Size Reducer 100 KB, Free",
