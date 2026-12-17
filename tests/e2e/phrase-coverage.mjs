@@ -20,6 +20,7 @@ const SEARCHED = {
   "/tools/gujarat-police-photo": ["gujarat police photo size", "photo and signature size", "ojas photo size", "15 kb", "lokrakshak"],
   "/tools/uksssc-photo": ["uksssc photo size", "photo and signature size", "thumb impression", "150 × 100", "live photo"],
   "/tools/up-bed-jee-photo": ["up b.ed jee photo size", "up bed photo resizer", "signature", "index finger", "35 × 45 mm", "50 kb"],
+  "/tools/ptet-photo": ["rajasthan ptet photo size", "ptet photo resizer", "thumb impression", "100 kb", "jpg"],
   "/tools/uptet-photo": ["uptet photo and signature size", "uptet photo resizer", "live photo", "10–100 kb", "jpg"],
   "/tools/rbi-photo": ["rbi photo size", "rbi photo and signature size", "rbi signature size", "200 × 230", "declaration"],
   "/tools/kerala-psc-photo": ["kerala psc photo size", "name and date", "kerala psc signature size", "150 × 200", "30 kb"],

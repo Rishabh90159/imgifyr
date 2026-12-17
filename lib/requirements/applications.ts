@@ -1850,6 +1850,49 @@ const UP_BED_JEE_SETS: RequirementSet[] = [
   },
 ];
 
+// ---------------------------------------------------------------- Rajasthan PTET (VMOU Kota)
+// PTET-2026 guidelines from Vardhman Mahaveer Open University, Kota (Hindi), page 7: scan a recent passport-size colour
+// photo, the thumb impression and the signature separately in JPG/JPEG, each at most 100 KB. No pixel size is given.
+// Notification 1/2026 (18 Feb 2026) invited applications on ptetvmoukota2026.in.
+
+const PTET_SETS: RequirementSet[] = [
+  {
+    id: "ptet-2026",
+    name: "PTET 2026: two-year B.Ed entrance, Rajasthan (VMOU Kota)",
+    photo: {
+      kind: "photo",
+      format: "JPG/JPEG",
+      maxKB: 100,
+      rules: ["Recent passport-size colour photograph", "JPG or JPEG of at most 100 KB"],
+    },
+    signature: {
+      kind: "signature",
+      format: "JPG/JPEG",
+      maxKB: 100,
+      rules: ["Scanned separately, JPG or JPEG of at most 100 KB", "Sign in dark ink on white paper"],
+    },
+    thumb: {
+      kind: "thumb",
+      label: "Thumb impression",
+      format: "JPG/JPEG",
+      maxKB: 100,
+      rules: ["Scanned separately, JPG or JPEG of at most 100 KB", "Press the thumb on an ink pad, then on plain white paper"],
+    },
+    notes: [
+      "Apply online on the PTET website, yourself or through an e-Mitra kiosk.",
+      "Keep your Class 10 and 12 mark sheets, category, domicile and other certificates and bank passbook details at hand while filling the form.",
+      "Errors in the form can bar you from the exam or make you ineligible even after the result, so check it before submitting.",
+    ],
+    source: {
+      title: "PTET-2026 Guidelines (instructions for the online application)",
+      url: "https://ptetvmoukota2026.in/PdFDocs/new_Guidelines%20PTET-2026.pdf",
+      publisher: "Vardhman Mahaveer Open University (VMOU), Kota",
+      section: "Page 7, in Hindi",
+      lastVerified: "2026-12-17",
+    },
+  },
+];
+
 // ---------------------------------------------------------------- Applications
 
 export const APPLICATIONS = {
@@ -1888,6 +1931,7 @@ export const APPLICATIONS = {
   keralaPsc: { name: "Kerala PSC", fullName: "Kerala Public Service Commission", sets: KERALA_PSC_SETS },
   uptet: { name: "UPTET", fullName: "Uttar Pradesh Teacher Eligibility Test, conducted by UPESSC", sets: UPTET_SETS },
   upBedJee: { name: "UP B.Ed JEE", fullName: "Uttar Pradesh Joint B.Ed. Entrance Examination, conducted by Bundelkhand University, Jhansi", sets: UP_BED_JEE_SETS },
+  ptet: { name: "PTET", fullName: "Pre Teacher Education Test, Rajasthan, conducted by VMOU Kota", sets: PTET_SETS },
 } satisfies Record<string, ApplicationRequirements>;
 
 export type ApplicationId = keyof typeof APPLICATIONS;
