@@ -127,6 +127,16 @@ const KIND_TEXT: Record<ImageKind, { option: string; prompt: string; button: str
   },
 };
 
+// Some forms ask for index finger impressions instead of a thumb (UP B.Ed JEE); the thumb slot then says "finger".
+const FINGER_TEXT: (typeof KIND_TEXT)["thumb"] = {
+  option: "Finger impression",
+  prompt: "Drop a photo or scan of your finger impression",
+  button: "Create finger impression file",
+  busy: "Preparing finger impression…",
+  crop: "Finger impression crop area",
+  heading: "Your finger impression file",
+};
+
 function RequirementPhotoToolInner({ tool, sets, groupLabel, setLabel, appName }: RequirementPhotoToolProps) {
   useToolOpen(tool);
   const { source, loading, error, select, clear, setError } = useSourceImage({ tool, accept: RASTER_INPUT_FORMATS });
@@ -157,7 +167,8 @@ function RequirementPhotoToolInner({ tool, sets, groupLabel, setLabel, appName }
   const setCleanBg = (value: boolean) => setCleanBgByKind((current) => ({ ...current, [kind]: value }));
   const [threshold, setThreshold] = useState(190);
   const cleanup: BackgroundCleanup | undefined = kind !== "photo" && cleanBg ? { threshold, to: "white" } : undefined;
-  const text = KIND_TEXT[kind];
+  const kindText = (k: ImageKind) => (k === "thumb" && /finger/i.test(set?.thumb?.label ?? "") ? FINGER_TEXT : KIND_TEXT[k]);
+  const text = kindText(kind);
   // NTA's "80% of the photo is the face" rule gets its own crop guide and a hint on how to use it.
   const faceRule = kind === "photo" && imageSpec?.faceCoverage === 80;
 
@@ -280,7 +291,7 @@ function RequirementPhotoToolInner({ tool, sets, groupLabel, setLabel, appName }
         legend="What are you preparing?"
         value={kind}
         onChange={setKindChoice}
-        options={kinds.map((k) => ({ value: k, label: KIND_TEXT[k].option }))}
+        options={kinds.map((k) => ({ value: k, label: kindText(k).option }))}
       />
     ) : null;
 

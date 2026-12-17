@@ -1790,6 +1790,109 @@ const MPSC_SETS: RequirementSet[] = [
   },
 ];
 
+// ---------------------------------------------------------------- UP B.Ed JEE (Bundelkhand University, Jhansi)
+// Information Brochure, UP B.Ed JEE 2026-28 (Hindi, Kruti Dev text), page 11, instruction 16: upload a recent colour
+// front-face photograph, both index finger impressions and the signature "in (35mm X 45mm) size", each a JPG computer
+// file of at most 50 KB; blurred photos or photos with dark glasses are not accepted. Instruction 15 adds a photo
+// identity card upload. The 35 × 45 mm is applied to the photo only (a signature box of that shape would be unusual,
+// and the brochure gives no other size), so the signature and finger marks get the 50 KB JPG limit alone. Photo pixels
+// are derived at 200 DPI. The 2026 cycle took applications on bujhansi.ac.in from 10 Feb to 30 Apr 2026.
+
+const UP_BED_JEE_SETS: RequirementSet[] = [
+  {
+    id: "up-bed-jee-2026-28",
+    name: "UP B.Ed JEE 2026-28: joint B.Ed entrance, Bundelkhand University, Jhansi",
+    photo: {
+      kind: "photo",
+      format: "JPG",
+      physical: "35 mm × 45 mm",
+      widthPx: 276,
+      heightPx: 354,
+      pixelBasis: "derived",
+      aspect: 276 / 354,
+      dpi: 200,
+      maxKB: 50,
+      rules: [
+        "Recent colour photograph, face to the front",
+        "35 mm × 45 mm, JPG of at most 50 KB",
+        "Not blurred, and not taken with dark glasses",
+      ],
+    },
+    signature: {
+      kind: "signature",
+      format: "JPG",
+      maxKB: 50,
+      rules: ["Clear signature, JPG of at most 50 KB", "Sign in dark ink on white paper, then scan or photograph it"],
+    },
+    thumb: {
+      kind: "thumb",
+      label: "Index finger impressions (left and right)",
+      format: "JPG",
+      maxKB: 50,
+      rules: [
+        "Both index fingers, each uploaded as its own JPG of at most 50 KB",
+        "Press the finger on an ink pad, then on plain white paper",
+        "No index finger? Use another finger or the thumb of the same hand",
+      ],
+    },
+    notes: [
+      "Apply online on bujhansi.ac.in in three steps: registration, the application form, then the fee.",
+      "A photo identity card is also uploaded with the form (instruction 15).",
+      "Paste the same photo on the printed admit card, sign it and put both index finger impressions on it; bring two copies on exam day.",
+    ],
+    source: {
+      title: "Information Brochure: Uttar Pradesh Joint B.Ed. Entrance Examination 2026-28",
+      url: "https://bujhansi.ac.in/media/c4znv2bk/informationbrochure_upbedjee_2026.pdf",
+      publisher: "Bundelkhand University, Jhansi",
+      section: "Online application instructions 15 and 16, page 11, in Hindi",
+      lastVerified: "2026-12-17",
+    },
+  },
+];
+
+// ---------------------------------------------------------------- Rajasthan PTET (VMOU Kota)
+// PTET-2026 guidelines from Vardhman Mahaveer Open University, Kota (Hindi), page 7: scan a recent passport-size colour
+// photo, the thumb impression and the signature separately in JPG/JPEG, each at most 100 KB. No pixel size is given.
+// Notification 1/2026 (18 Feb 2026) invited applications on ptetvmoukota2026.in.
+
+const PTET_SETS: RequirementSet[] = [
+  {
+    id: "ptet-2026",
+    name: "PTET 2026: two-year B.Ed entrance, Rajasthan (VMOU Kota)",
+    photo: {
+      kind: "photo",
+      format: "JPG/JPEG",
+      maxKB: 100,
+      rules: ["Recent passport-size colour photograph", "JPG or JPEG of at most 100 KB"],
+    },
+    signature: {
+      kind: "signature",
+      format: "JPG/JPEG",
+      maxKB: 100,
+      rules: ["Scanned separately, JPG or JPEG of at most 100 KB", "Sign in dark ink on white paper"],
+    },
+    thumb: {
+      kind: "thumb",
+      label: "Thumb impression",
+      format: "JPG/JPEG",
+      maxKB: 100,
+      rules: ["Scanned separately, JPG or JPEG of at most 100 KB", "Press the thumb on an ink pad, then on plain white paper"],
+    },
+    notes: [
+      "Apply online on the PTET website, yourself or through an e-Mitra kiosk.",
+      "Keep your Class 10 and 12 mark sheets, category, domicile and other certificates and bank passbook details at hand while filling the form.",
+      "Errors in the form can bar you from the exam or make you ineligible even after the result, so check it before submitting.",
+    ],
+    source: {
+      title: "PTET-2026 Guidelines (instructions for the online application)",
+      url: "https://ptetvmoukota2026.in/PdFDocs/new_Guidelines%20PTET-2026.pdf",
+      publisher: "Vardhman Mahaveer Open University (VMOU), Kota",
+      section: "Page 7, in Hindi",
+      lastVerified: "2026-12-17",
+    },
+  },
+];
+
 // ---------------------------------------------------------------- Applications
 
 export const APPLICATIONS = {
@@ -1827,6 +1930,8 @@ export const APPLICATIONS = {
   tnpsc: { name: "TNPSC", fullName: "Tamil Nadu Public Service Commission", sets: TNPSC_SETS },
   keralaPsc: { name: "Kerala PSC", fullName: "Kerala Public Service Commission", sets: KERALA_PSC_SETS },
   uptet: { name: "UPTET", fullName: "Uttar Pradesh Teacher Eligibility Test, conducted by UPESSC", sets: UPTET_SETS },
+  upBedJee: { name: "UP B.Ed JEE", fullName: "Uttar Pradesh Joint B.Ed. Entrance Examination, conducted by Bundelkhand University, Jhansi", sets: UP_BED_JEE_SETS },
+  ptet: { name: "PTET", fullName: "Pre Teacher Education Test, Rajasthan, conducted by VMOU Kota", sets: PTET_SETS },
 } satisfies Record<string, ApplicationRequirements>;
 
 export type ApplicationId = keyof typeof APPLICATIONS;

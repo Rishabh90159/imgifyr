@@ -392,6 +392,21 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     supportedBy: ["/tools/application-photos", "/tools/upessc-photo", "/tools/signature-resizer"],
   },
   {
+    path: "/tools/up-bed-jee-photo",
+    primary: "up b.ed jee photo size",
+    // Searches seen on competitor pages and Google India, 17 Dec 2026: "up bed photo size", "up bed photo resizer".
+    secondary: ["up bed photo size", "up bed jee photo and signature size", "up b.ed signature size", "up bed photo resizer", "up b.ed finger impression size", "up bed jee photo"],
+    intent: "application",
+    supportedBy: ["/tools/application-photos", "/tools/uptet-photo", "/tools/thumb-impression-resizer"],
+  },
+  {
+    path: "/tools/ptet-photo",
+    primary: "ptet photo size",
+    secondary: ["rajasthan ptet photo size", "ptet photo and signature size", "ptet signature size", "ptet thumb impression size", "ptet photo resizer"],
+    intent: "application",
+    supportedBy: ["/tools/application-photos", "/tools/up-bed-jee-photo", "/tools/thumb-impression-resizer"],
+  },
+  {
     path: "/tools/driving-licence-photo",
     primary: "driving licence photo",
     secondary: ["driving licence photo size", "sarathi photo size", "sarathi photo and signature size", "learner licence photo size", "dl photo upload size", "parivahan photo size"],
