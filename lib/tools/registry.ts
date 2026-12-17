@@ -78,6 +78,7 @@ export type ToolId =
   | "jee-main-photo"
   | "upessc-photo"
   | "uptet-photo"
+  | "up-bed-jee-photo"
   | "nda-cds-photo"
   | "rbi-photo"
   | "kerala-psc-photo"
@@ -1012,6 +1013,17 @@ export const tools: Record<ToolId, ToolDefinition> = {
     related: ["upessc-photo", "ctet-photo", "signature-resizer", "100kb-photo", "live-photo-practice", "compress-pdf-to-200kb"],
     updated: "2026-12-03",
   },
+  "up-bed-jee-photo": {
+    id: "up-bed-jee-photo",
+    path: "/tools/up-bed-jee-photo",
+    name: "UP B.Ed JEE Photo & Signature",
+    navLabel: "UP B.Ed JEE photo",
+    summary: "UP B.Ed JEE photo (35 × 45 mm), signature and both index finger impressions: JPG files of up to 50 KB.",
+    linkText: "Prepare your UP B.Ed JEE photo and signature",
+    category: "application",
+    related: ["uptet-photo", "upessc-photo", "signature-resizer", "thumb-impression-resizer", "50kb-photo", "resize-image-in-cm"],
+    updated: "2026-12-17",
+  },
   "rrc-apprentice-photo": {
     id: "rrc-apprentice-photo",
     path: "/tools/rrc-apprentice-photo",
@@ -1557,6 +1569,7 @@ export const toolOrder: ToolId[] = [
   "upsssc-photo",
   "upessc-photo",
   "uptet-photo",
+  "up-bed-jee-photo",
   "dsssb-photo",
   "rrc-apprentice-photo",
   "indian-bank-photo",

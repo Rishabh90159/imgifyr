@@ -1790,6 +1790,66 @@ const MPSC_SETS: RequirementSet[] = [
   },
 ];
 
+// ---------------------------------------------------------------- UP B.Ed JEE (Bundelkhand University, Jhansi)
+// Information Brochure, UP B.Ed JEE 2026-28 (Hindi, Kruti Dev text), page 11, instruction 16: upload a recent colour
+// front-face photograph, both index finger impressions and the signature "in (35mm X 45mm) size", each a JPG computer
+// file of at most 50 KB; blurred photos or photos with dark glasses are not accepted. Instruction 15 adds a photo
+// identity card upload. The 35 × 45 mm is applied to the photo only (a signature box of that shape would be unusual,
+// and the brochure gives no other size), so the signature and finger marks get the 50 KB JPG limit alone. Photo pixels
+// are derived at 200 DPI. The 2026 cycle took applications on bujhansi.ac.in from 10 Feb to 30 Apr 2026.
+
+const UP_BED_JEE_SETS: RequirementSet[] = [
+  {
+    id: "up-bed-jee-2026-28",
+    name: "UP B.Ed JEE 2026-28: joint B.Ed entrance, Bundelkhand University, Jhansi",
+    photo: {
+      kind: "photo",
+      format: "JPG",
+      physical: "35 mm × 45 mm",
+      widthPx: 276,
+      heightPx: 354,
+      pixelBasis: "derived",
+      aspect: 276 / 354,
+      dpi: 200,
+      maxKB: 50,
+      rules: [
+        "Recent colour photograph, face to the front",
+        "35 mm × 45 mm, JPG of at most 50 KB",
+        "Not blurred, and not taken with dark glasses",
+      ],
+    },
+    signature: {
+      kind: "signature",
+      format: "JPG",
+      maxKB: 50,
+      rules: ["Clear signature, JPG of at most 50 KB", "Sign in dark ink on white paper, then scan or photograph it"],
+    },
+    thumb: {
+      kind: "thumb",
+      label: "Index finger impressions (left and right)",
+      format: "JPG",
+      maxKB: 50,
+      rules: [
+        "Both index fingers, each uploaded as its own JPG of at most 50 KB",
+        "Press the finger on an ink pad, then on plain white paper",
+        "No index finger? Use another finger or the thumb of the same hand",
+      ],
+    },
+    notes: [
+      "Apply online on bujhansi.ac.in in three steps: registration, the application form, then the fee.",
+      "A photo identity card is also uploaded with the form (instruction 15).",
+      "Paste the same photo on the printed admit card, sign it and put both index finger impressions on it; bring two copies on exam day.",
+    ],
+    source: {
+      title: "Information Brochure: Uttar Pradesh Joint B.Ed. Entrance Examination 2026-28",
+      url: "https://bujhansi.ac.in/media/c4znv2bk/informationbrochure_upbedjee_2026.pdf",
+      publisher: "Bundelkhand University, Jhansi",
+      section: "Online application instructions 15 and 16, page 11, in Hindi",
+      lastVerified: "2026-12-17",
+    },
+  },
+];
+
 // ---------------------------------------------------------------- Applications
 
 export const APPLICATIONS = {
@@ -1827,6 +1887,7 @@ export const APPLICATIONS = {
   tnpsc: { name: "TNPSC", fullName: "Tamil Nadu Public Service Commission", sets: TNPSC_SETS },
   keralaPsc: { name: "Kerala PSC", fullName: "Kerala Public Service Commission", sets: KERALA_PSC_SETS },
   uptet: { name: "UPTET", fullName: "Uttar Pradesh Teacher Eligibility Test, conducted by UPESSC", sets: UPTET_SETS },
+  upBedJee: { name: "UP B.Ed JEE", fullName: "Uttar Pradesh Joint B.Ed. Entrance Examination, conducted by Bundelkhand University, Jhansi", sets: UP_BED_JEE_SETS },
 } satisfies Record<string, ApplicationRequirements>;
 
 export type ApplicationId = keyof typeof APPLICATIONS;
