@@ -407,6 +407,27 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     supportedBy: ["/tools/application-photos", "/tools/up-bed-jee-photo", "/tools/thumb-impression-resizer"],
   },
   {
+    path: "/tools/bstc-photo",
+    primary: "bstc photo size",
+    secondary: ["pre deled photo size", "bstc photo and signature size", "bstc signature size", "bstc thumb impression size", "bstc photo resizer"],
+    intent: "application",
+    supportedBy: ["/tools/application-photos", "/tools/ptet-photo", "/tools/thumb-impression-resizer"],
+  },
+  {
+    path: "/tools/bihar-bed-cet-photo",
+    primary: "bihar b.ed cet photo size",
+    secondary: ["bihar bed photo size", "bihar b.ed photo and signature size", "bihar b.ed signature size", "bihar bed photo resizer"],
+    intent: "application",
+    supportedBy: ["/tools/application-photos", "/tools/up-bed-jee-photo", "/tools/signature-resizer"],
+  },
+  {
+    path: "/tools/dcece-photo",
+    primary: "dcece photo size",
+    secondary: ["dcece placard photo", "bihar polytechnic photo size", "dcece photo and signature size", "dcece photo resizer", "bihar paramedical photo size"],
+    intent: "application",
+    supportedBy: ["/tools/application-photos", "/tools/bpsc-photo", "/tools/resize-image-to-kb"],
+  },
+  {
     path: "/tools/driving-licence-photo",
     primary: "driving licence photo",
     secondary: ["driving licence photo size", "sarathi photo size", "sarathi photo and signature size", "learner licence photo size", "dl photo upload size", "parivahan photo size"],
