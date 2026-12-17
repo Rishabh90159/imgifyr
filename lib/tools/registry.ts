@@ -80,6 +80,9 @@ export type ToolId =
   | "uptet-photo"
   | "up-bed-jee-photo"
   | "ptet-photo"
+  | "bstc-photo"
+  | "bihar-bed-cet-photo"
+  | "dcece-photo"
   | "nda-cds-photo"
   | "rbi-photo"
   | "kerala-psc-photo"
@@ -1022,7 +1025,7 @@ export const tools: Record<ToolId, ToolDefinition> = {
     summary: "UP B.Ed JEE photo (35 × 45 mm), signature and both index finger impressions: JPG files of up to 50 KB.",
     linkText: "Prepare your UP B.Ed JEE photo and signature",
     category: "application",
-    related: ["ptet-photo", "uptet-photo", "signature-resizer", "thumb-impression-resizer", "50kb-photo", "resize-image-in-cm"],
+    related: ["ptet-photo", "bihar-bed-cet-photo", "uptet-photo", "signature-resizer", "thumb-impression-resizer", "50kb-photo"],
     updated: "2026-12-17",
   },
   "ptet-photo": {
@@ -1033,7 +1036,40 @@ export const tools: Record<ToolId, ToolDefinition> = {
     summary: "Rajasthan PTET photo, signature and thumb impression: separate JPG files of up to 100 KB each.",
     linkText: "Prepare your PTET photo and signature",
     category: "application",
-    related: ["up-bed-jee-photo", "rsmssb-photo", "signature-resizer", "thumb-impression-resizer", "100kb-photo", "ctet-photo"],
+    related: ["up-bed-jee-photo", "bstc-photo", "rsmssb-photo", "signature-resizer", "thumb-impression-resizer", "100kb-photo"],
+    updated: "2026-12-17",
+  },
+  "bstc-photo": {
+    id: "bstc-photo",
+    path: "/tools/bstc-photo",
+    name: "BSTC Pre D.El.Ed Photo & Signature",
+    navLabel: "BSTC photo",
+    summary: "Rajasthan BSTC (Pre D.El.Ed) photo, signature and thumb impression: JPG files of up to 100 KB each.",
+    linkText: "Prepare your BSTC photo and signature",
+    category: "application",
+    related: ["ptet-photo", "rsmssb-photo", "signature-resizer", "thumb-impression-resizer", "100kb-photo", "ctet-photo"],
+    updated: "2026-12-17",
+  },
+  "bihar-bed-cet-photo": {
+    id: "bihar-bed-cet-photo",
+    path: "/tools/bihar-bed-cet-photo",
+    name: "Bihar B.Ed CET Photo & Signature",
+    navLabel: "Bihar B.Ed photo",
+    summary: "Bihar B.Ed CET photo (35 × 45 mm) and signature: JPG files of up to 100 KB.",
+    linkText: "Prepare your Bihar B.Ed CET photo and signature",
+    category: "application",
+    related: ["up-bed-jee-photo", "dcece-photo", "bpsc-photo", "signature-resizer", "100kb-photo", "ptet-photo"],
+    updated: "2026-12-17",
+  },
+  "dcece-photo": {
+    id: "dcece-photo",
+    path: "/tools/dcece-photo",
+    name: "DCECE Photo & Signature",
+    navLabel: "DCECE photo",
+    summary: "Bihar DCECE (Polytechnic, Paramedical) photo with name and date placard, 3.5 × 4.5 cm, and signature.",
+    linkText: "Prepare your DCECE photo and signature",
+    category: "application",
+    related: ["bihar-bed-cet-photo", "bpsc-photo", "live-photo-practice", "signature-resizer", "resize-image-to-kb", "resize-image-in-cm"],
     updated: "2026-12-17",
   },
   "rrc-apprentice-photo": {
@@ -1583,6 +1619,9 @@ export const toolOrder: ToolId[] = [
   "uptet-photo",
   "up-bed-jee-photo",
   "ptet-photo",
+  "bstc-photo",
+  "bihar-bed-cet-photo",
+  "dcece-photo",
   "dsssb-photo",
   "rrc-apprentice-photo",
   "indian-bank-photo",

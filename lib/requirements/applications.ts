@@ -1893,6 +1893,138 @@ const PTET_SETS: RequirementSet[] = [
   },
 ];
 
+// ---------------------------------------------------------------- Rajasthan BSTC / Pre D.El.Ed (VMOU Kota)
+// Pre D.El.Ed 2026 guidelines ("Disha Nirdesh", Hindi), page 5: the same wording as PTET — scan a recent passport-size
+// colour photo, the thumb impression and the signature separately in JPG/JPEG, each at most 100 KB. No pixel size.
+// The 2026 form ran on predeledraj2026.com from 2 Dec 2025, extended to 2 Apr 2026.
+
+const BSTC_SETS: RequirementSet[] = [
+  {
+    id: "pre-deled-2026",
+    name: "Pre D.El.Ed (BSTC) 2026: D.El.Ed entrance, Rajasthan (VMOU Kota)",
+    photo: {
+      kind: "photo",
+      format: "JPG/JPEG",
+      maxKB: 100,
+      rules: ["Latest passport-size colour photograph", "JPG or JPEG of at most 100 KB"],
+    },
+    signature: {
+      kind: "signature",
+      format: "JPG/JPEG",
+      maxKB: 100,
+      rules: ["Scanned on its own, JPG or JPEG of at most 100 KB"],
+    },
+    thumb: {
+      kind: "thumb",
+      label: "Thumb impression",
+      format: "JPG/JPEG",
+      maxKB: 100,
+      rules: ["Scanned on its own, JPG or JPEG of at most 100 KB"],
+    },
+    notes: [
+      "Apply online on the Pre D.El.Ed website run by VMOU, Kota.",
+      "Keep your mark sheets, category and domicile certificates at hand while you fill the form.",
+    ],
+    source: {
+      title: "Pre D.El.Ed 2026 Guidelines (Disha Nirdesh)",
+      url: "https://predeledraj2026.com/DOCS/doc/Pre_D_El_Ed_DISHA_NIRDESH_1.pdf",
+      publisher: "Vardhman Mahaveer Open University (VMOU), Kota",
+      section: "Page 5, general instructions, in Hindi",
+      lastVerified: "2026-12-17",
+    },
+  },
+];
+
+// ---------------------------------------------------------------- Bihar B.Ed CET (2026: BRABU, Muzaffarpur)
+// CET-B.Ed 2026 prospectus, page 5, instruction 4: a recent front-face colour photograph and signature "in 35 mm × 45 mm
+// size", each a JPG of at most 100 KB; page 20 adds that the signature is made with a black ball pen on a white sheet.
+// As with UP B.Ed JEE, the 35 × 45 mm is applied to the photo only. The PDF is hosted on the portal's CDN
+// (cloudfront) and linked from biharcetbed-brabu.in. Applications ran 27 Apr – 18 May 2026.
+
+const BIHAR_BED_CET_SETS: RequirementSet[] = [
+  {
+    id: "bihar-cet-bed-2026",
+    name: "Bihar CET-B.Ed 2026: two-year B.Ed entrance (B.R.A. Bihar University, Muzaffarpur)",
+    photo: {
+      kind: "photo",
+      format: "JPG",
+      physical: "35 mm × 45 mm",
+      widthPx: 276,
+      heightPx: 354,
+      pixelBasis: "derived",
+      aspect: 276 / 354,
+      dpi: 200,
+      maxKB: 100,
+      rules: ["Recent front-face colour photograph", "35 mm × 45 mm, JPG of at most 100 KB"],
+    },
+    signature: {
+      kind: "signature",
+      format: "JPG",
+      maxKB: 100,
+      rules: ["Sign with a black ball pen on a white sheet", "JPG of at most 100 KB"],
+    },
+    notes: [
+      "Apply online on the Bihar CET-B.Ed website; keep an e-mail ID, mobile number and your certificates ready.",
+      "Keep the printout of the online form and your registration details for later.",
+    ],
+    source: {
+      title: "Prospectus: Bihar Combined Entrance Test B.Ed. 2026",
+      url: "https://d16rxdsdysn1nu.cloudfront.net/ums/cetbed-brabu/2026/notices/1777289328_prospectus-cet-bed2026.pdf",
+      publisher: "B.R. Ambedkar Bihar University, Muzaffarpur (nodal university, CET-B.Ed 2026)",
+      section: "Page 5, instruction 4, and page 20",
+      lastVerified: "2026-12-17",
+    },
+  },
+];
+
+// ---------------------------------------------------------------- Bihar DCECE (BCECE Board)
+// DCECE (PE/PMM/PM) 2026 prospectus (Hindi, image pages): para 10.1 (e), printed page 9 — upload a high-contrast colour
+// passport-size photo and a signature in Hindi or English; the photo must be taken with a placard showing the name and
+// the date of the photo, and a live photograph is also uploaded. Para 11.2, printed page 11 — 3.5 cm × 4.5 cm, studio
+// photo with the placard, taken on or after 1 Jan 2026, both ears visible, not over/under-exposed, no cap or dark
+// glasses, else the form is cancelled. File-size limits are only on the portal, so none are applied here. Photo
+// pixels derived at 200 DPI. Applications ran 19 Mar – 21 Apr 2026.
+
+const DCECE_SETS: RequirementSet[] = [
+  {
+    id: "dcece-pe-pmm-pm-2026",
+    name: "DCECE (PE/PMM/PM) 2026: Bihar Polytechnic and Paramedical entrance",
+    photo: {
+      kind: "photo",
+      format: "JPG",
+      physical: "3.5 cm × 4.5 cm",
+      widthPx: 276,
+      heightPx: 354,
+      pixelBasis: "derived",
+      aspect: 276 / 354,
+      dpi: 200,
+      rules: [
+        "Passport-size colour photo with high contrast, taken in a studio",
+        "Hold a placard showing your name and the date the photo was taken",
+        "Both ears visible; not blurred, over- or under-exposed; no cap or dark glasses",
+        "The file-size limit is shown on the application portal",
+      ],
+    },
+    signature: {
+      kind: "signature",
+      format: "JPG",
+      rules: ["Your signature in Hindi or English", "The file-size limit is shown on the application portal"],
+    },
+    livePhotoCapture: { rules: ["A live photograph is also taken and uploaded while you fill in the form"] },
+    notes: [
+      "The 2026 prospectus required the placard photo to be taken on or after 1 January 2026.",
+      "After downloading the confirmation page, paste the photo and sign in full in both Hindi and English.",
+    ],
+    source: {
+      title: "DCECE (PE/PMM/PM) 2026 Prospectus",
+      url: "https://bceceboard.bihar.gov.in/pdf_Pros/PROS_DCECE26.pdf",
+      publisher: "Bihar Combined Entrance Competitive Examination Board (BCECEB)",
+      section: "Para 10.1 (e), printed page 9, and para 11.2, printed page 11, in Hindi",
+      lastVerified: "2026-12-17",
+    },
+  },
+];
+
 // ---------------------------------------------------------------- Applications
 
 export const APPLICATIONS = {
@@ -1932,6 +2064,9 @@ export const APPLICATIONS = {
   uptet: { name: "UPTET", fullName: "Uttar Pradesh Teacher Eligibility Test, conducted by UPESSC", sets: UPTET_SETS },
   upBedJee: { name: "UP B.Ed JEE", fullName: "Uttar Pradesh Joint B.Ed. Entrance Examination, conducted by Bundelkhand University, Jhansi", sets: UP_BED_JEE_SETS },
   ptet: { name: "PTET", fullName: "Pre Teacher Education Test, Rajasthan, conducted by VMOU Kota", sets: PTET_SETS },
+  bstc: { name: "BSTC (Pre D.El.Ed)", fullName: "Pre D.El.Ed (BSTC) entrance, Rajasthan, conducted by VMOU Kota", sets: BSTC_SETS },
+  biharBedCet: { name: "Bihar B.Ed CET", fullName: "Bihar Combined Entrance Test for B.Ed", sets: BIHAR_BED_CET_SETS },
+  dcece: { name: "DCECE", fullName: "Diploma Certificate Entrance Competitive Examination, Bihar (BCECEB)", sets: DCECE_SETS },
 } satisfies Record<string, ApplicationRequirements>;
 
 export type ApplicationId = keyof typeof APPLICATIONS;
