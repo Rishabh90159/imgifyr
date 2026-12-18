@@ -14,7 +14,7 @@ const description =
   "Convert PDF to PNG online, free: each page becomes a sharp, lossless PNG at 72, 150 or 300 DPI, as one image or a ZIP of pages. In your browser, no upload.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "PDF to PNG Converter – Convert PDF Pages to PNG Online",
+  title: "PDF to PNG Converter Online – Convert PDF to PNG Free",
   description,
   path: tool.path,
 });

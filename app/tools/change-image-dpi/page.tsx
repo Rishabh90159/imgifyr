@@ -12,7 +12,7 @@ const description =
   "Change DPI of image online: an image DPI converter and checker. See a JPG or PNG's DPI and change DPI to 300, 200 or 600 without touching pixels. Free, no upload.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Change DPI of Image Online – 300 DPI Converter & Checker",
+  title: "Change DPI of Image Online – 300 DPI Converter & PPI Checker",
   description,
   path: tool.path,
 });
@@ -29,7 +29,7 @@ const faqs: FaqItem[] = [
       "Not here. For JPG and PNG the image data is copied unchanged and only the header is edited. WebP and HEIC can't store DPI, so they're saved as a high-quality JPG at the same size.",
   },
   {
-    question: "How do I check the DPI of an image?",
+    question: "How do I check the DPI or PPI of an image online?",
     answer:
       "Drop it in: the current DPI and where it's stored are shown straight away, with the printed size it gives. Phone photos usually say 72 DPI, which only matters when printing.",
   },

@@ -198,14 +198,14 @@ export const KEYWORD_MAP: KeywordTarget[] = [
   {
     path: "/tools/100kb-photo",
     primary: "resize image to 100kb",
-    secondary: ["compress image to 100kb", "image compressor to 100kb", "100kb photo", "reduce photo to 100kb"],
+    secondary: ["compress image to 100kb", "image compressor to 100kb", "100kb photo", "reduce photo to 100kb", "image size less than 100kb"],
     intent: "file-size",
     supportedBy: ["/tools/resize-image-to-kb", "/tools/50kb-photo", "/tools/200kb-photo", "/tools/image-compressor"],
   },
   {
     path: "/tools/200kb-photo",
     primary: "resize image to 200kb",
-    secondary: ["compress image to 200kb", "image compressor to 200kb", "200kb photo", "photo size 200 kb", "image resizer 200kb"],
+    secondary: ["compress image to 200kb", "image compressor to 200kb", "200kb photo", "photo size 200 kb", "image resizer 200kb", "increase jpg size to 200kb"],
     intent: "file-size",
     supportedBy: ["/tools/100kb-photo", "/tools/neet-photo", "/tools/image-compressor"],
   },
@@ -700,7 +700,7 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     path: "/tools/change-image-dpi",
     primary: "change dpi of image",
     // Google India autocomplete, 30 Oct 2026: "change dpi to 200", "300 dpi converter", "change dpi and size of image online".
-    secondary: ["change image dpi", "dpi converter", "300 dpi converter", "change dpi to 300", "change dpi to 200", "check image dpi", "dpi checker"],
+    secondary: ["change image dpi", "dpi converter", "300 dpi converter", "change dpi to 300", "change dpi to 200", "check image dpi", "dpi checker", "check ppi of image online"],
     intent: "tool",
     supportedBy: ["/tools/resize-image-in-cm", "/tools/resize-jpg", "/tools/passport-photo-resizer"],
   },
@@ -775,7 +775,7 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     path: "/tools/compress-pdf-to-100kb",
     primary: "compress pdf to 100kb",
     // Search Console, 7 days to 5 Dec 2026: "pdf reducer 100 kb" (a click at 6.7), "pdf size reducer 100 kb" (7.4).
-    secondary: ["reduce pdf size to 100kb", "pdf size reducer 100kb", "compress pdf to 100kb on phone", "pdf reducer 100 kb"],
+    secondary: ["reduce pdf size to 100kb", "pdf size reducer 100kb", "compress pdf to 100kb on phone", "pdf reducer 100 kb", "resize pdf to 100kb"],
     intent: "file-size",
     supportedBy: ["/tools/compress-pdf", "/tools/pdf-tools"],
   },
@@ -860,7 +860,7 @@ export const KEYWORD_MAP: KeywordTarget[] = [
   {
     path: "/tools/pdf-to-png",
     primary: "pdf to png",
-    secondary: ["pdf to png converter", "convert pdf to png", "pdf to png high quality", "pdf to png converter online"],
+    secondary: ["pdf to png converter", "convert pdf to png", "pdf to png high quality", "pdf to png converter online", "pdf to png online"],
     intent: "tool",
     supportedBy: ["/tools/pdf-tools", "/tools/pdf-to-jpg"],
   },
