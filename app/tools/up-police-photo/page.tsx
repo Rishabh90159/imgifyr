@@ -13,13 +13,13 @@ const tool = getTool("up-police-photo");
 const app = APPLICATIONS.upPolice;
 
 const description =
-  "UP Police Constable and SI 2026 forms take a live photo and a 30–50 KB JPG signature, 140 × 60 px or 50 × 20 mm, in black pen. Make the signature file here, free.";
+  "UP Police Constable, SI and ASI 2026 forms take a live photo and a 30–50 KB JPG signature, 140 × 60 px or 50 × 20 mm, in black pen. Make the signature file here, free.";
 
 // Regenerated daily so the application dates below drop the day after the window closes.
 export const revalidate = 86400;
 
 export const metadata: Metadata = pageMetadata({
-  title: "UP Police Photo & Signature Size 2026 – Constable and SI",
+  title: "UP Police Photo & Signature Size 2026 – Constable, SI, ASI",
   description,
   path: tool.path,
 });
@@ -40,8 +40,8 @@ const faqs: FaqItem[] = [
       "A 140 × 60 image is tiny and compresses to a few KB. The tool keeps it at exactly 140 × 60 and fills the file to about 40 KB, the middle of the 30–50 KB range, with bytes image viewers ignore.",
   },
   {
-    question: "Is it the same for UP Police SI 2026?",
-    answer: "Yes. The SI 2026 notice uses the same live photo rules and the same 30–50 KB, 140 × 60 signature as Constable 2026.",
+    question: "Is it the same for UP Police SI and ASI 2026?",
+    answer: "Yes. The SI 2026 and the SI (Confidential) / ASI (Clerk, Accounts) 2026 notices use the same live photo rules and 30–50 KB, 140 × 60 signature as Constable 2026.",
   },
   {
     question: "Can I sign in capital letters?",
@@ -58,7 +58,7 @@ export default function UpPolicePhotoPage() {
   return (
     <ToolPageShell
       tool={tool}
-      h1="UP Police Photo Size and Signature Size (Constable and SI 2026)"
+      h1="UP Police Photo Size and Signature Size (Constable, SI and ASI 2026)"
       schemaDescription={description}
       faqs={faqs}
       content={
@@ -79,6 +79,14 @@ export default function UpPolicePhotoPage() {
             <p>
               Constable 2026 (2,954 posts): apply from 11 December 2026 to 10 January 2027. Sub Inspector 2026 (1,668 posts):
               5 December 2026 to 4 January 2027. Register on the board&apos;s OTR first.
+            </p>
+          </WhileOpen>
+
+          <WhileOpen closes="2027-01-17">
+            <h2>UP Police SI (Confidential) and ASI 2026 dates</h2>
+            <p>
+              SI (Confidential), ASI (Clerk) and ASI (Accounts) 2026 (151 posts): apply and pay the fee from 18 December 2026 to
+              17 January 2027, after OTR.
             </p>
           </WhileOpen>
 
