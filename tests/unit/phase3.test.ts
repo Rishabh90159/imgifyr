@@ -39,6 +39,8 @@ const OFFICIAL_HOSTS = [
   "d16rxdsdysn1nu.cloudfront.net",
   // BCECE Board (DCECE).
   "bceceboard.bihar.gov.in",
+  // Central Selection Board of Constable, Bihar.
+  "csbc.bihar.gov.in",
   // UPSC Common Application Form instructions.
   "upsconline.nic.in",
   // RBI's document server (recruitment advertisements and appendices).
@@ -174,6 +176,7 @@ describe("registry and freshness", () => {
     "bstc-photo": APPLICATIONS.bstc.sets,
     "bihar-bed-cet-photo": APPLICATIONS.biharBedCet.sets,
     "dcece-photo": APPLICATIONS.dcece.sets,
+    "bihar-police-photo": APPLICATIONS.biharPolice.sets,
     "upsc-photo": APPLICATIONS.upsc.sets,
     "nda-cds-photo": APPLICATIONS.upsc.sets,
     "rrc-apprentice-photo": APPLICATIONS.rrc.sets,
@@ -201,9 +204,9 @@ describe("registry and freshness", () => {
   });
 
   it("has 114 tools in five navigation groups, each related list pointing to other existing tools", () => {
-    expect(allTools).toHaveLength(119);
+    expect(allTools).toHaveLength(120);
     expect(toolsIn("size").map((t) => t.id)).toEqual(["10kb-photo", "20kb-photo", "30kb-photo", "50kb-photo", "100kb-photo", "200kb-photo", "500kb-photo", "200x230-photo", "413x531-photo", "630x810-photo", "600x600-photo", "140x60-signature", "20kb-signature", "30kb-signature", "mb-to-kb-converter"]);
-    expect(toolsIn("application")).toHaveLength(44);
+    expect(toolsIn("application")).toHaveLength(45);
     expect(toolsIn("image")).toHaveLength(32);
     expect(toolsIn("convert")).toHaveLength(14);
     expect(toolsIn("pdf").map((t) => t.id)).toEqual(["word-to-pdf", "pdf-to-word", "merge-pdf", "compress-pdf", "compress-pdf-to-50kb", "compress-pdf-to-100kb", "compress-pdf-to-200kb", "compress-pdf-to-300kb", "compress-pdf-to-500kb", "compress-pdf-to-1mb", "compress-pdf-to-2mb", "document-scanner", "pdf-to-jpg", "pdf-to-png"]);

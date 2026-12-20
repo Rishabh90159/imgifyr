@@ -137,6 +137,20 @@ const FINGER_TEXT: (typeof KIND_TEXT)["thumb"] = {
   heading: "Your finger impression file",
 };
 
+// Forms that want the signature twice, in English and in Hindi (Bihar Police, CSBC): the signature slot holds the
+// English one and the declaration slot, labelled "Signature in Hindi", holds the Hindi one.
+function signatureText(language: string): (typeof KIND_TEXT)["signature"] {
+  const lower = language.toLowerCase();
+  return {
+    option: `${language} signature`,
+    prompt: `Drop a photo or scan of your signature in ${language}`,
+    button: `Create ${lower} signature file`,
+    busy: `Preparing ${lower} signature…`,
+    crop: `${language} signature crop area`,
+    heading: `Your ${lower} signature file`,
+  };
+}
+
 function RequirementPhotoToolInner({ tool, sets, groupLabel, setLabel, appName }: RequirementPhotoToolProps) {
   useToolOpen(tool);
   const { source, loading, error, select, clear, setError } = useSourceImage({ tool, accept: RASTER_INPUT_FORMATS });
@@ -167,7 +181,13 @@ function RequirementPhotoToolInner({ tool, sets, groupLabel, setLabel, appName }
   const setCleanBg = (value: boolean) => setCleanBgByKind((current) => ({ ...current, [kind]: value }));
   const [threshold, setThreshold] = useState(190);
   const cleanup: BackgroundCleanup | undefined = kind !== "photo" && cleanBg ? { threshold, to: "white" } : undefined;
-  const kindText = (k: ImageKind) => (k === "thumb" && /finger/i.test(set?.thumb?.label ?? "") ? FINGER_TEXT : KIND_TEXT[k]);
+  const kindText = (k: ImageKind) => {
+    const label = set?.[k]?.label ?? "";
+    if (k === "thumb" && /finger/i.test(label)) return FINGER_TEXT;
+    const language = label.match(/signature in (English|Hindi)/i)?.[1];
+    if ((k === "signature" || k === "declaration") && language) return signatureText(language[0].toUpperCase() + language.slice(1).toLowerCase());
+    return KIND_TEXT[k];
+  };
   const text = kindText(kind);
   // NTA's "80% of the photo is the face" rule gets its own crop guide and a hint on how to use it.
   const faceRule = kind === "photo" && imageSpec?.faceCoverage === 80;
