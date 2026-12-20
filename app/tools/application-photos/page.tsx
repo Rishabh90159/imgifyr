@@ -37,6 +37,7 @@ const ORDER: { id: ApplicationId; tool: ToolId }[] = [
   { id: "biharBedCet", tool: "bihar-bed-cet-photo" },
   { id: "dcece", tool: "dcece-photo" },
   { id: "biharPolice", tool: "bihar-police-photo" },
+  { id: "htet", tool: "htet-photo" },
   { id: "keralaPsc", tool: "kerala-psc-photo" },
   { id: "tnpsc", tool: "tnpsc-photo" },
   { id: "bpsc", tool: "bpsc-photo" },

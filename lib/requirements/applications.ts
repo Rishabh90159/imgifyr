@@ -2075,6 +2075,65 @@ const BIHAR_POLICE_SETS: RequirementSet[] = [
   },
 ];
 
+// ---------------------------------------------------------------- HTET (Haryana TET, BSEH Bhiwani)
+// HTET-2026 Information Bulletin (scanned, 37 pages), section 12 "Application procedure (online)", printed pages 18–19:
+// upload the latest coloured photograph and signature (white background, at least 60% visibility) and the thumb
+// impression, all in JPG only. Sizes: thumb impression 10–30 KB, signature 10–20 KB, photo 20–50 KB, and the photo's
+// dimension 3.5 cm (width) × 4.5 cm (height) only. Section 17(iv): the photo and signature on the admit card are also
+// printed on the certificate. Photo pixels derived at 200 DPI. HTET-2026 applications closed 27 Nov 2026 (BSEH
+// circular 26, 25 Nov 2026); the exam is on 26–27 Dec 2026.
+
+const HTET_SETS: RequirementSet[] = [
+  {
+    id: "htet-2026",
+    name: "HTET 2026: Haryana Teacher Eligibility Test, Levels 1, 2 and 3 (BSEH Bhiwani)",
+    photo: {
+      kind: "photo",
+      format: "JPG",
+      physical: "3.5 cm × 4.5 cm",
+      widthPx: 276,
+      heightPx: 354,
+      pixelBasis: "derived",
+      aspect: 276 / 354,
+      dpi: 200,
+      minKB: 20,
+      maxKB: 50,
+      rules: [
+        "Latest coloured photograph on a white background, face clearly visible",
+        "3.5 cm wide × 4.5 cm high only",
+        "JPG of 20–50 KB",
+      ],
+    },
+    signature: {
+      kind: "signature",
+      format: "JPG",
+      minKB: 10,
+      maxKB: 20,
+      rules: ["Sign on white paper so the signature is clearly visible", "JPG of 10–20 KB"],
+    },
+    thumb: {
+      kind: "thumb",
+      label: "Thumb impression",
+      format: "JPG",
+      minKB: 10,
+      maxKB: 30,
+      rules: ["A clear, properly inked thumb impression on white paper", "JPG of 10–30 KB"],
+    },
+    notes: [
+      "Apply online through the HTET link on bseh.org.in: fill the form, upload the three images, pay the fee, then print the confirmation page.",
+      "The photo is matched with you at the exam centre, and the photo and signature from the admit card are printed on the HTET certificate.",
+      "Photo, signature and thumb impression can be changed only in the correction window the Board announces.",
+    ],
+    source: {
+      title: "Information Bulletin: Haryana Teacher Eligibility Test (HTET) 2026",
+      url: "https://htet2026.org/htet2023/Information_Bulletin%20HTET-2026.pdf",
+      publisher: "Board of School Education Haryana (BSEH), Bhiwani",
+      section: "Section 12, application procedure, printed pages 18–19",
+      lastVerified: "2026-12-20",
+    },
+  },
+];
+
 // ---------------------------------------------------------------- Applications
 
 export const APPLICATIONS = {
@@ -2118,6 +2177,7 @@ export const APPLICATIONS = {
   biharBedCet: { name: "Bihar B.Ed CET", fullName: "Bihar Combined Entrance Test for B.Ed", sets: BIHAR_BED_CET_SETS },
   dcece: { name: "DCECE", fullName: "Diploma Certificate Entrance Competitive Examination, Bihar (BCECEB)", sets: DCECE_SETS },
   biharPolice: { name: "Bihar Police (CSBC)", fullName: "Central Selection Board of Constable, Bihar", sets: BIHAR_POLICE_SETS },
+  htet: { name: "HTET", fullName: "Haryana Teacher Eligibility Test, conducted by BSEH Bhiwani", sets: HTET_SETS },
 } satisfies Record<string, ApplicationRequirements>;
 
 export type ApplicationId = keyof typeof APPLICATIONS;

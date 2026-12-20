@@ -435,6 +435,13 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     supportedBy: ["/tools/application-photos", "/tools/bpsc-photo", "/tools/signature-resizer"],
   },
   {
+    path: "/tools/htet-photo",
+    primary: "htet photo size",
+    secondary: ["htet photo and signature size", "htet signature size", "htet thumb impression size", "haryana tet photo size", "htet photo resizer"],
+    intent: "application",
+    supportedBy: ["/tools/application-photos", "/tools/ctet-photo", "/tools/thumb-impression-resizer"],
+  },
+  {
     path: "/tools/driving-licence-photo",
     primary: "driving licence photo",
     secondary: ["driving licence photo size", "sarathi photo size", "sarathi photo and signature size", "learner licence photo size", "dl photo upload size", "parivahan photo size"],

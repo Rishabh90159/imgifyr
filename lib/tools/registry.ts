@@ -84,6 +84,7 @@ export type ToolId =
   | "bihar-bed-cet-photo"
   | "dcece-photo"
   | "bihar-police-photo"
+  | "htet-photo"
   | "nda-cds-photo"
   | "rbi-photo"
   | "kerala-psc-photo"
@@ -1084,6 +1085,17 @@ export const tools: Record<ToolId, ToolDefinition> = {
     related: ["bpsc-photo", "up-police-photo", "dcece-photo", "signature-resizer", "20kb-photo", "white-background-photo"],
     updated: "2026-12-20",
   },
+  "htet-photo": {
+    id: "htet-photo",
+    path: "/tools/htet-photo",
+    name: "HTET Photo, Signature & Thumb",
+    navLabel: "HTET photo",
+    summary: "HTET (Haryana TET) photo 3.5 × 4.5 cm at 20–50 KB, signature 10–20 KB and thumb impression 10–30 KB, all JPG.",
+    linkText: "Prepare your HTET photo, signature and thumb",
+    category: "application",
+    related: ["ctet-photo", "uptet-photo", "ptet-photo", "signature-resizer", "thumb-impression-resizer", "white-background-photo"],
+    updated: "2026-12-20",
+  },
   "rrc-apprentice-photo": {
     id: "rrc-apprentice-photo",
     path: "/tools/rrc-apprentice-photo",
@@ -1635,6 +1647,7 @@ export const toolOrder: ToolId[] = [
   "bihar-bed-cet-photo",
   "dcece-photo",
   "bihar-police-photo",
+  "htet-photo",
   "dsssb-photo",
   "rrc-apprentice-photo",
   "indian-bank-photo",
