@@ -34,6 +34,7 @@ export const KIT_EXAMS: { id: ApplicationId; tool: ToolId; group: KitGroup }[] =
   { id: "biharBedCet", tool: "bihar-bed-cet-photo", group: "Teaching, police and state jobs" },
   { id: "dcece", tool: "dcece-photo", group: "Teaching, police and state jobs" },
   { id: "biharPolice", tool: "bihar-police-photo", group: "Teaching, police and state jobs" },
+  { id: "htet", tool: "htet-photo", group: "Teaching, police and state jobs" },
   { id: "upsssc", tool: "upsssc-photo", group: "Teaching, police and state jobs" },
   { id: "upPolice", tool: "up-police-photo", group: "Teaching, police and state jobs" },
   { id: "gujaratPolice", tool: "gujarat-police-photo", group: "Teaching, police and state jobs" },

@@ -24,6 +24,7 @@ const SEARCHED = {
   "/tools/bstc-photo": ["bstc photo size", "bstc photo resizer", "pre d.el.ed", "thumb", "100 kb"],
   "/tools/bihar-bed-cet-photo": ["bihar b.ed cet photo size", "bihar b.ed photo resizer", "35 × 45 mm", "black", "100 kb"],
   "/tools/dcece-photo": ["dcece photo size", "dcece photo resizer", "placard", "3.5 × 4.5 cm", "live photo"],
+  "/tools/htet-photo": ["htet photo size", "htet photo resizer", "thumb impression", "3.5 cm", "20–50 kb", "white background"],
   "/tools/bihar-police-photo": ["bihar police photo size", "bihar police photo resizer", "hindi", "15–25 kb", "white background"],
   "/tools/uptet-photo": ["uptet photo and signature size", "uptet photo resizer", "live photo", "10–100 kb", "jpg"],
   "/tools/rbi-photo": ["rbi photo size", "rbi photo and signature size", "rbi signature size", "200 × 230", "declaration"],
