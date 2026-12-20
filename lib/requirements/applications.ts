@@ -670,6 +670,8 @@ const AFCAT_SETS: RequirementSet[] = [
 
 // Constable 2026 (PRPB-B (Constable cadre)-18/2026, 10 Dec 2026, 2,954 posts) and Sub Inspector 2026 (PRPB-B (SI
 // cadre)-25/2026, 4 Dec 2026, 1,668 posts): paras 5.7 and 5.8 are word for word the same in both Hindi scans.
+// SI (Confidential), ASI (Clerk) and ASI (Accounts) 2026 (PRPB-B (Li.Sa.)-01/2026, 17 Dec 2026, 151 posts): the same
+// live photo and signature rules as paras 7.7 and 7.8, pages 19–20; applications 18 Dec 2026 – 17 Jan 2027 (para 2).
 
 const UP_POLICE_SIGNATURE: ImageSpec = {
   kind: "signature",
@@ -732,6 +734,20 @@ const UP_POLICE_SETS: RequirementSet[] = [
       publisher: "Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)",
       section: "Para 2 (dates), 5.7 (photograph) and 5.8 (signature), pages 2, 23–24, in Hindi",
       lastVerified: "2026-12-11",
+    },
+  },
+  {
+    id: "up-police-si-confidential-asi-2026",
+    name: "SI (Confidential), ASI (Clerk) and ASI (Accounts) 2026: 151 posts",
+    signature: UP_POLICE_SIGNATURE,
+    livePhotoCapture: UP_POLICE_LIVE,
+    notes: [...UP_POLICE_NOTES, "Apply online and pay the fee from 18 December 2026 to 17 January 2027."],
+    source: {
+      title: "UPPRPB notice PRPB-B (Li.Sa.)-01/2026: SI (Confidential), ASI (Clerk) and ASI (Accounts), direct recruitment 2026",
+      url: "https://uppbpb.gov.in/FilesUploaded/Notice/vig_17122026468041f3-100b-42af-b723-4af0beba2241.pdf",
+      publisher: "Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)",
+      section: "Para 2 (dates), 7.7 (photograph) and 7.8 (signature), pages 2, 19–20, in Hindi",
+      lastVerified: "2026-12-20",
     },
   },
 ];
