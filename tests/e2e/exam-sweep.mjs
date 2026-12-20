@@ -65,7 +65,7 @@ function parseSpec(line) {
 }
 
 const FIXTURE = { photo: "portrait.jpg", signature: "signature.jpg", thumb: "signature.jpg", declaration: "portrait.jpg" };
-const KIND_BY_LABEL = { Photograph: "photo", Signature: "signature", "Thumb impression": "thumb", "Finger impression": "thumb", Declaration: "declaration" };
+const KIND_BY_LABEL = { Photograph: "photo", Signature: "signature", "Thumb impression": "thumb", "Finger impression": "thumb", "English signature": "signature", "Hindi signature": "signature", Declaration: "declaration" };
 
 const browser = await chromium.launch({ channel: CHANNEL, headless: true });
 await generateFixtures(browser, FIX);

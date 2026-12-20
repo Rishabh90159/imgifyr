@@ -2025,6 +2025,56 @@ const DCECE_SETS: RequirementSet[] = [
   },
 ];
 
+// ---------------------------------------------------------------- Bihar Police constable (CSBC)
+// CSBC Advertisement 01/2025 (19,838 constables, Bihar Police and BSAP; Hindi, Kruti Dev text), page 12, online application
+// instructions: upload (i) the candidate's colour photograph, taken within two months, white background, 15–25 KB, in
+// .jpg/.jpeg/.gif, and (ii) the signature in English and in Hindi, separately, in black or blue ink on a white background,
+// each 15–25 KB in .jpg/.jpeg/.gif. Not following these, or uploading someone else's photo or signature, cancels the
+// application. No pixel size. The Hindi signature uses the declaration slot, labelled so the tool calls it a signature.
+// The 2025 form ran 18 Mar – 18 Apr 2025.
+
+const BIHAR_POLICE_SETS: RequirementSet[] = [
+  {
+    id: "csbc-constable-01-2025",
+    name: "CSBC Constable, Advt. 01/2025: Bihar Police and Bihar Special Armed Police (19,838 posts)",
+    photo: {
+      kind: "photo",
+      format: "JPG/JPEG/GIF",
+      minKB: 15,
+      maxKB: 25,
+      rules: ["Colour photograph taken within the last two months", "White background", "15–25 KB, JPG, JPEG or GIF"],
+    },
+    signature: {
+      kind: "signature",
+      label: "Signature in English",
+      format: "JPG/JPEG/GIF",
+      minKB: 15,
+      maxKB: 25,
+      rules: ["Your signature in English, in black or blue ink", "On a white background", "15–25 KB, a separate file from the Hindi one"],
+    },
+    declaration: {
+      kind: "declaration",
+      label: "Signature in Hindi",
+      format: "JPG/JPEG/GIF",
+      minKB: 15,
+      maxKB: 25,
+      rules: ["Your signature in Hindi, in black or blue ink", "On a white background", "15–25 KB, a separate file from the English one"],
+    },
+    notes: [
+      "Apply online through the link on csbc.bihar.gov.in: register first, then log in to fill the second part and upload the files.",
+      "Uploading another person's photo or signature, or an unrelated image, cancels the application.",
+      "Keep the acknowledgement with your photo; quote it when writing to CSBC.",
+    ],
+    source: {
+      title: "CSBC Advertisement No. 01/2025: Constable in Bihar Police and Bihar Special Armed Police",
+      url: "https://csbc.bihar.gov.in/Advt/Advt-01-2025-Constables.pdf",
+      publisher: "Central Selection Board of Constable (CSBC), Bihar",
+      section: "Page 12, online application instructions, in Hindi",
+      lastVerified: "2026-12-20",
+    },
+  },
+];
+
 // ---------------------------------------------------------------- Applications
 
 export const APPLICATIONS = {
@@ -2067,6 +2117,7 @@ export const APPLICATIONS = {
   bstc: { name: "BSTC (Pre D.El.Ed)", fullName: "Pre D.El.Ed (BSTC) entrance, Rajasthan, conducted by VMOU Kota", sets: BSTC_SETS },
   biharBedCet: { name: "Bihar B.Ed CET", fullName: "Bihar Combined Entrance Test for B.Ed", sets: BIHAR_BED_CET_SETS },
   dcece: { name: "DCECE", fullName: "Diploma Certificate Entrance Competitive Examination, Bihar (BCECEB)", sets: DCECE_SETS },
+  biharPolice: { name: "Bihar Police (CSBC)", fullName: "Central Selection Board of Constable, Bihar", sets: BIHAR_POLICE_SETS },
 } satisfies Record<string, ApplicationRequirements>;
 
 export type ApplicationId = keyof typeof APPLICATIONS;

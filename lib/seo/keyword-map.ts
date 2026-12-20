@@ -428,6 +428,13 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     supportedBy: ["/tools/application-photos", "/tools/bpsc-photo", "/tools/resize-image-to-kb"],
   },
   {
+    path: "/tools/bihar-police-photo",
+    primary: "bihar police photo size",
+    secondary: ["csbc photo size", "bihar police signature size", "bihar police constable photo size", "csbc hindi signature", "bihar police photo resizer"],
+    intent: "application",
+    supportedBy: ["/tools/application-photos", "/tools/bpsc-photo", "/tools/signature-resizer"],
+  },
+  {
     path: "/tools/driving-licence-photo",
     primary: "driving licence photo",
     secondary: ["driving licence photo size", "sarathi photo size", "sarathi photo and signature size", "learner licence photo size", "dl photo upload size", "parivahan photo size"],

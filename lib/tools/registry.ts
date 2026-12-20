@@ -83,6 +83,7 @@ export type ToolId =
   | "bstc-photo"
   | "bihar-bed-cet-photo"
   | "dcece-photo"
+  | "bihar-police-photo"
   | "nda-cds-photo"
   | "rbi-photo"
   | "kerala-psc-photo"
@@ -1072,6 +1073,17 @@ export const tools: Record<ToolId, ToolDefinition> = {
     related: ["bihar-bed-cet-photo", "bpsc-photo", "live-photo-practice", "signature-resizer", "resize-image-to-kb", "resize-image-in-cm"],
     updated: "2026-12-17",
   },
+  "bihar-police-photo": {
+    id: "bihar-police-photo",
+    path: "/tools/bihar-police-photo",
+    name: "Bihar Police Photo & Signature",
+    navLabel: "Bihar Police photo",
+    summary: "Bihar Police (CSBC) constable photo and signatures in English and Hindi: JPG files of 15–25 KB.",
+    linkText: "Prepare your Bihar Police photo and signature",
+    category: "application",
+    related: ["bpsc-photo", "up-police-photo", "dcece-photo", "signature-resizer", "20kb-photo", "white-background-photo"],
+    updated: "2026-12-20",
+  },
   "rrc-apprentice-photo": {
     id: "rrc-apprentice-photo",
     path: "/tools/rrc-apprentice-photo",
@@ -1622,6 +1634,7 @@ export const toolOrder: ToolId[] = [
   "bstc-photo",
   "bihar-bed-cet-photo",
   "dcece-photo",
+  "bihar-police-photo",
   "dsssb-photo",
   "rrc-apprentice-photo",
   "indian-bank-photo",
