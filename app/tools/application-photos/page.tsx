@@ -47,6 +47,7 @@ const ORDER: { id: ApplicationId; tool: ToolId }[] = [
   { id: "dsssb", tool: "dsssb-photo" },
   { id: "indianBank", tool: "indian-bank-photo" },
   { id: "rbi", tool: "rbi-photo" },
+  { id: "nabard", tool: "nabard-photo" },
   { id: "rrc", tool: "rrc-apprentice-photo" },
   { id: "kea", tool: "kea-photo" },
   { id: "afcat", tool: "afcat-photo" },

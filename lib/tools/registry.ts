@@ -87,6 +87,7 @@ export type ToolId =
   | "htet-photo"
   | "nda-cds-photo"
   | "rbi-photo"
+  | "nabard-photo"
   | "kerala-psc-photo"
   | "tnpsc-photo"
   | "bpsc-photo"
@@ -1129,6 +1130,17 @@ export const tools: Record<ToolId, ToolDefinition> = {
     related: ["ibps-photo", "sbi-photo", "indian-bank-photo", "thumb-impression-resizer", "signature-resizer", "change-image-dpi"],
     updated: "2026-12-05",
   },
+  "nabard-photo": {
+    id: "nabard-photo",
+    path: "/tools/nabard-photo",
+    name: "NABARD Photo & Signature",
+    navLabel: "NABARD photo",
+    summary: "NABARD Grade A: photo 200 × 230 (20–50 KB), signature 140 × 60 (10–20 KB), left thumb and hand-written declaration.",
+    linkText: "Prepare your NABARD photo, signature, thumb and declaration",
+    category: "application",
+    related: ["rbi-photo", "ibps-photo", "sbi-photo", "thumb-impression-resizer", "signature-resizer", "200x230-photo"],
+    updated: "2026-12-22",
+  },
   "kerala-psc-photo": {
     id: "kerala-psc-photo",
     path: "/tools/kerala-psc-photo",
@@ -1652,6 +1664,7 @@ export const toolOrder: ToolId[] = [
   "rrc-apprentice-photo",
   "indian-bank-photo",
   "rbi-photo",
+  "nabard-photo",
   "kerala-psc-photo",
   "tnpsc-photo",
   "bpsc-photo",

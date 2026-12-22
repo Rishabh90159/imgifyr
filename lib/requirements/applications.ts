@@ -494,6 +494,39 @@ const RBI_SETS: RequirementSet[] = [
   },
 ];
 
+// ---------------------------------------------------------------- NABARD
+// Advertisement for Assistant Manager in Grade 'A' (RDBS / Legal / Protocol & Security Service) 2025 (91 posts, applied
+// on nabard.org from 8 to 30 Nov 2025), point C "Guidelines for scanning and upload", pages 29–30: the IBPS sizes —
+// photo 200 × 230 px preferred, 20–50 KB; signature 140 × 60 px preferred, 10–20 KB; left thumb 240 × 240 px at 200 DPI,
+// 20–50 KB (right thumb if no left); hand-written declaration 800 × 400 px at 200 DPI, 50–100 KB, IBPS wording. No
+// live photo is mentioned. Grade A is recruited every year; the 2026-27 notice wasn't on nabard.org on 22 Dec 2026.
+
+const NABARD_SETS: RequirementSet[] = [
+  {
+    id: "nabard-grade-a-2025",
+    name: "Assistant Manager in Grade 'A' (RDBS, Legal, Protocol & Security), 2025 advertisement (91 posts)",
+    photo: bankingPhoto(),
+    signature: bankingSignature(),
+    thumb: SBI_THUMB,
+    declaration: bankingDeclaration([
+      "Text: “I ______ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.”",
+      "Visually impaired candidates who cannot write may have the text typed and put their left thumb impression below it",
+    ]),
+    notes: [
+      "Apply only online through the link on nabard.org; one application per candidate, for one post (RDBS, Legal or Protocol & Security).",
+      "Signature and declaration in CAPITAL LETTERS are not accepted; a declaration written by someone else or not in English makes the application invalid.",
+      "Your exam-day signature on the call letter and attendance sheet must match the uploaded one.",
+    ],
+    source: {
+      title: "Advertisement: Assistant Manager in Grade 'A' (RDBS / Legal / Protocol & Security Service) 2025",
+      url: "https://www.nabard.org/auth/writereaddata/CareerNotices/0512255230Final%20Advertisement%20Grade%20A%20(RDBS,%20Legal,%20P&SS)%202025%20(1).pdf",
+      publisher: "National Bank for Agriculture and Rural Development (NABARD)",
+      section: "Point C, guidelines for scanning and upload of documents, pages 29–30",
+      lastVerified: "2026-12-22",
+    },
+  },
+];
+
 // ---------------------------------------------------------------- Driving licence (Parivahan Sarathi)
 // Sarathi's own "Photo and Signature Scan & Upload Process" PDF. Some states take the photo from Aadhaar e-KYC instead.
 
@@ -2162,6 +2195,7 @@ export const APPLICATIONS = {
   rrb: { name: "RRB", fullName: "Railway Recruitment Boards (Indian Railways)", sets: RRB_SETS },
   rrc: { name: "RRC Central Railway", fullName: "Railway Recruitment Cell, Central Railway", sets: RRC_SETS },
   rbi: { name: "RBI", fullName: "Reserve Bank of India Services Board", sets: RBI_SETS },
+  nabard: { name: "NABARD", fullName: "National Bank for Agriculture and Rural Development", sets: NABARD_SETS },
   indianBank: { name: "Indian Bank", fullName: "Indian Bank (public sector bank)", sets: INDIAN_BANK_SETS },
   kea: { name: "KEA", fullName: "Karnataka Examinations Authority", sets: KEA_SETS },
   afcat: { name: "AFCAT", fullName: "Air Force Common Admission Test (Indian Air Force)", sets: AFCAT_SETS },
