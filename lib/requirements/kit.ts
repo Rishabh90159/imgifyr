@@ -19,6 +19,7 @@ export const KIT_EXAMS: { id: ApplicationId; tool: ToolId; group: KitGroup }[] =
   { id: "sbi", tool: "sbi-photo", group: "Banking, SSC and railways" },
   { id: "indianBank", tool: "indian-bank-photo", group: "Banking, SSC and railways" },
   { id: "rbi", tool: "rbi-photo", group: "Banking, SSC and railways" },
+  { id: "nabard", tool: "nabard-photo", group: "Banking, SSC and railways" },
   { id: "rrc", tool: "rrc-apprentice-photo", group: "Banking, SSC and railways" },
   { id: "neet", tool: "neet-photo", group: "Entrance exams" },
   { id: "jee", tool: "jee-main-photo", group: "Entrance exams" },

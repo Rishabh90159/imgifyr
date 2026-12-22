@@ -621,6 +621,13 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     supportedBy: ["/tools/application-photos", "/tools/ibps-photo", "/tools/signature-resizer"],
   },
   {
+    path: "/tools/nabard-photo",
+    primary: "nabard photo size",
+    secondary: ["nabard grade a photo size", "nabard signature size", "nabard photo and signature size", "nabard declaration size", "nabard thumb impression size", "nabard photo resizer"],
+    intent: "application",
+    supportedBy: ["/tools/application-photos", "/tools/rbi-photo", "/tools/thumb-impression-resizer"],
+  },
+  {
     path: "/tools/rbi-photo",
     primary: "rbi photo size",
     // Google India autocomplete, 5 Dec 2026: "rbi photo and signature size", "rbi grade b photo size", "rbi signature size", "rbi declaration size".
