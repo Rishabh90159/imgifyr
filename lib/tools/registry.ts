@@ -1139,7 +1139,7 @@ export const tools: Record<ToolId, ToolDefinition> = {
     linkText: "Prepare your NABARD photo, signature, thumb and declaration",
     category: "application",
     related: ["rbi-photo", "ibps-photo", "sbi-photo", "thumb-impression-resizer", "signature-resizer", "200x230-photo"],
-    updated: "2026-12-22",
+    updated: "2026-12-23",
   },
   "kerala-psc-photo": {
     id: "kerala-psc-photo",

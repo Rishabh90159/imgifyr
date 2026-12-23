@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RequirementSummary } from "@/components/requirements/requirement-summary";
+import { WhileOpen } from "@/components/requirements/while-open";
 import { PrivacyNote, ToolPageShell } from "@/components/tool-page/tool-page-shell";
 import { RequirementPhotoTool } from "@/components/tools/requirement-photo-tool";
 import { APPLICATIONS } from "@/lib/requirements/applications";
@@ -13,6 +14,9 @@ const app = APPLICATIONS.nabard;
 
 const description =
   "NABARD Grade A photo size: 200 × 230 px, 20–50 KB; signature 140 × 60 px, 10–20 KB; plus left thumb and hand-written declaration. Free NABARD photo resizer.";
+
+// Regenerated daily so the application dates below drop the day after the window closes.
+export const revalidate = 86400;
 
 export const metadata: Metadata = pageMetadata({
   title: "NABARD Photo Size – Grade A Signature, Thumb & Declaration",
@@ -41,8 +45,8 @@ const faqs: FaqItem[] = [
       "Copy the text shown in the size table on this page, in English and in your own running handwriting. A declaration written by someone else makes the form invalid.",
   },
   {
-    question: "Are these the same as the IBPS sizes?",
-    answer: "Yes, NABARD's Grade A advertisement uses the same four sizes as IBPS bank exams, so one set of files fits both.",
+    question: "Is there a live photo in the NABARD form?",
+    answer: "Yes. Besides the uploaded photo, the 2026-27 form captures a live photo with your webcam or phone, against a light background.",
   },
 ];
 
@@ -61,6 +65,14 @@ export default function NabardPhotoPage() {
             <li>Change the file type to Signature, then Left thumb impression, using a sheet of white paper for each.</li>
             <li>Write out the declaration by hand on plain paper, take a picture and save it as the 800 × 400 file.</li>
           </ol>
+
+          <WhileOpen closes="2027-01-11">
+            <h2>NABARD Grade A 2026-27 dates</h2>
+            <p>
+              Apply on nabard.org from 23 December 2026 to 11 January 2027 for 158 Assistant Manager posts in RDBS, Rajbhasha
+              and Protocol &amp; Security.
+            </p>
+          </WhileOpen>
 
           <p>
             Also applying to the Reserve Bank? Its files are the same size; see the{" "}

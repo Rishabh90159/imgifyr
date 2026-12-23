@@ -495,16 +495,16 @@ const RBI_SETS: RequirementSet[] = [
 ];
 
 // ---------------------------------------------------------------- NABARD
-// Advertisement for Assistant Manager in Grade 'A' (RDBS / Legal / Protocol & Security Service) 2025 (91 posts, applied
-// on nabard.org from 8 to 30 Nov 2025), point C "Guidelines for scanning and upload", pages 29–30: the IBPS sizes —
-// photo 200 × 230 px preferred, 20–50 KB; signature 140 × 60 px preferred, 10–20 KB; left thumb 240 × 240 px at 200 DPI,
-// 20–50 KB (right thumb if no left); hand-written declaration 800 × 400 px at 200 DPI, 50–100 KB, IBPS wording. No
-// live photo is mentioned. Grade A is recruited every year; the 2026-27 notice wasn't on nabard.org on 22 Dec 2026.
+// Advertisement No. 06/Grade A/2026-27, Assistant Manager in Grade 'A' (RDBS / Rajbhasha / Protocol & Security Service),
+// 158 posts, online on nabard.org from 23 Dec 2026 to 11 Jan 2027 (page 1). Upload guidelines, pages 28 and 30–32: the
+// IBPS sizes — photo 200 × 230 px preferred, 20–50 KB; signature 140 × 60 px preferred, 10–20 KB; left thumb 240 × 240
+// px at 200 DPI, 20–50 KB (right thumb if no left); hand-written declaration 800 × 400 px at 200 DPI, 50–100 KB, IBPS
+// wording — plus a live photograph captured by webcam or phone (page 31), which the 2025 advertisement didn't have.
 
 const NABARD_SETS: RequirementSet[] = [
   {
-    id: "nabard-grade-a-2025",
-    name: "Assistant Manager in Grade 'A' (RDBS, Legal, Protocol & Security), 2025 advertisement (91 posts)",
+    id: "nabard-grade-a-2026-27",
+    name: "Assistant Manager in Grade 'A' (RDBS, Rajbhasha, Protocol & Security), Advt. 06/2026-27 (158 posts)",
     photo: bankingPhoto(),
     signature: bankingSignature(),
     thumb: SBI_THUMB,
@@ -512,17 +512,24 @@ const NABARD_SETS: RequirementSet[] = [
       "Text: “I ______ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.”",
       "Visually impaired candidates who cannot write may have the text typed and put their left thumb impression below it",
     ]),
+    livePhotoCapture: {
+      rules: [
+        "Besides the uploaded photo, a live photo is captured with your webcam, or with your phone by scanning the QR code shown",
+        "Use a light, preferably white background and good light; look straight at the camera",
+        "No cap, coloured glasses or sunglasses, mask or shadow on the face; the photo must not be blurred",
+      ],
+    },
     notes: [
-      "Apply only online through the link on nabard.org; one application per candidate, for one post (RDBS, Legal or Protocol & Security).",
+      "Apply only online through the link on nabard.org from 23 December 2026 to 11 January 2027; one application per candidate, for one post (RDBS, Rajbhasha or Protocol & Security).",
       "Signature and declaration in CAPITAL LETTERS are not accepted; a declaration written by someone else or not in English makes the application invalid.",
       "Your exam-day signature on the call letter and attendance sheet must match the uploaded one.",
     ],
     source: {
-      title: "Advertisement: Assistant Manager in Grade 'A' (RDBS / Legal / Protocol & Security Service) 2025",
-      url: "https://www.nabard.org/auth/writereaddata/CareerNotices/0512255230Final%20Advertisement%20Grade%20A%20(RDBS,%20Legal,%20P&SS)%202025%20(1).pdf",
+      title: "Advertisement No. 06/Grade A/2026-27: Assistant Manager in Grade 'A' (RDBS / Rajbhasha / Protocol & Security Service)",
+      url: "https://www.nabard.org/auth/writereaddata/CareerNotices/2144954755Final%20Advertisement%20Grade%20A%20-%202026.pdf",
       publisher: "National Bank for Agriculture and Rural Development (NABARD)",
-      section: "Point C, guidelines for scanning and upload of documents, pages 29–30",
-      lastVerified: "2026-12-22",
+      section: "Page 1 (dates), page 28 (declaration) and pages 30–32 (scanning, upload and live photo)",
+      lastVerified: "2026-12-23",
     },
   },
 ];
