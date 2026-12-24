@@ -151,6 +151,21 @@ function signatureText(language: string): (typeof KIND_TEXT)["signature"] {
   };
 }
 
+// Agniveervayu asks for a parent's signature from candidates under 18; the declaration slot then holds it.
+const PARENT_SIGNATURE_TEXT: (typeof KIND_TEXT)["signature"] = {
+  option: "Parent's signature",
+  prompt: "Drop a photo or scan of your parent's signature",
+  button: "Create parent's signature file",
+  busy: "Preparing parent's signature…",
+  crop: "Parent's signature crop area",
+  heading: "Your parent's signature file",
+};
+
+/** A declaration slot labelled as a signature (Hindi signature, parent's signature) is checked like a signature. */
+function cantCheck(kind: ImageKind, label?: string): string {
+  return kind === "declaration" && label && /signature/i.test(label) ? CANT_CHECK.signature : CANT_CHECK[kind];
+}
+
 function RequirementPhotoToolInner({ tool, sets, groupLabel, setLabel, appName }: RequirementPhotoToolProps) {
   useToolOpen(tool);
   const { source, loading, error, select, clear, setError } = useSourceImage({ tool, accept: RASTER_INPUT_FORMATS });
@@ -184,6 +199,7 @@ function RequirementPhotoToolInner({ tool, sets, groupLabel, setLabel, appName }
   const kindText = (k: ImageKind) => {
     const label = set?.[k]?.label ?? "";
     if (k === "thumb" && /finger/i.test(label)) return FINGER_TEXT;
+    if ((k === "signature" || k === "declaration") && /parent/i.test(label)) return PARENT_SIGNATURE_TEXT;
     const language = label.match(/signature in (English|Hindi)/i)?.[1];
     if ((k === "signature" || k === "declaration") && language) return signatureText(language[0].toUpperCase() + language.slice(1).toLowerCase());
     return KIND_TEXT[k];
@@ -633,7 +649,7 @@ function Checklist({
         </Alert>
       ) : allOk ? (
         <Alert tone="success" title="Meets the size and file limits shown above">
-          This tool checks dimensions, file size and format only. {CANT_CHECK[made.kind]}
+          This tool checks dimensions, file size and format only. {cantCheck(made.kind, spec?.label)}
         </Alert>
       ) : null}
       <Alert tone="info" title="Verify before submitting">

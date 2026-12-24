@@ -48,6 +48,7 @@ export const KIT_EXAMS: { id: ApplicationId; tool: ToolId; group: KitGroup }[] =
   { id: "kea", tool: "kea-photo", group: "Teaching, police and state jobs" },
   { id: "gds", tool: "india-post-gds-photo", group: "Teaching, police and state jobs" },
   { id: "afcat", tool: "afcat-photo", group: "Teaching, police and state jobs" },
+  { id: "agniveerVayu", tool: "agniveer-vayu-photo", group: "Teaching, police and state jobs" },
   { id: "pan", tool: "pan-card-photo", group: "ID documents" },
   { id: "eci", tool: "voter-id-photo", group: "ID documents" },
   { id: "sarathi", tool: "driving-licence-photo", group: "ID documents" },
