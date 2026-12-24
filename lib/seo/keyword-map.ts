@@ -491,6 +491,13 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     supportedBy: ["/tools/application-photos", "/tools/voter-id-photo", "/tools/20kb-photo"],
   },
   {
+    path: "/tools/agniveer-vayu-photo",
+    primary: "agniveer vayu photo size",
+    secondary: ["agniveervayu photo size", "air force agniveer photo size", "agniveer vayu signature size", "agniveer vayu thumb impression size", "agniveer slate photo", "agniveer vayu photo resizer"],
+    intent: "application",
+    supportedBy: ["/tools/application-photos", "/tools/afcat-photo", "/tools/thumb-impression-resizer"],
+  },
+  {
     path: "/tools/afcat-photo",
     primary: "afcat photo size",
     // Search Console, 28 days to 10 Dec 2026: "afcat passport size photo" (position 8, no clicks).

@@ -2190,6 +2190,72 @@ const HTET_SETS: RequirementSet[] = [
   },
 ];
 
+// ---------------------------------------------------------------- Agniveervayu (Indian Air Force)
+// IAF recruitment portal, Agniveervayu "Upload documents" page (iafrecruitment.edcil.co.in/agniveervayu/uploadDoc.html):
+// a recent passport-size colour photo taken holding a black slate with the name and the photo date in white chalk
+// capitals, JPG 100–200 KB, matched against a live image captured during registration; left thumb impression JPG
+// 50–100 KB; candidate's signature JPG 80–150 KB; a parent's signature, 80–150 KB, if the candidate is under 18. No
+// pixel size is given, so files keep their own dimensions. The parent's signature uses the declaration slot, labelled
+// so the tool calls it a signature. Intakes are recruited twice a year; the 01/2027 registration ran in January 2026.
+
+const AGNIVEER_VAYU_SETS: RequirementSet[] = [
+  {
+    id: "agniveervayu-online-registration",
+    name: "Agniveervayu online registration (Indian Air Force, Agnipath scheme)",
+    photo: {
+      kind: "photo",
+      format: "JPEG/JPG",
+      minKB: 100,
+      maxKB: 200,
+      rules: [
+        "Recent passport-size colour photo, front portrait, no headgear (except for Sikhs)",
+        "Hold a black slate in front of your chest with your name and the date of the photo written in white chalk, in capital letters",
+        "JPEG/JPG of 100–200 KB",
+      ],
+    },
+    signature: {
+      kind: "signature",
+      format: "JPEG/JPG",
+      minKB: 80,
+      maxKB: 150,
+      rules: ["Sign on plain white paper and scan it properly", "JPEG/JPG of 80–150 KB"],
+    },
+    thumb: {
+      kind: "thumb",
+      label: "Left thumb impression",
+      format: "JPEG/JPG",
+      minKB: 50,
+      maxKB: 100,
+      rules: ["Ink your left thumb on a stamp pad and press it on plain blank paper", "JPEG/JPG of 50–100 KB"],
+    },
+    declaration: {
+      kind: "declaration",
+      label: "Parent's signature",
+      format: "JPEG/JPG",
+      minKB: 80,
+      maxKB: 150,
+      rules: ["Only if you are under 18 on the day you apply", "Your parent signs on plain white paper", "JPEG/JPG of 80–150 KB"],
+    },
+    livePhotoCapture: {
+      rules: [
+        "A live image is captured with your webcam during registration",
+        "Your face in the uploaded photo is matched with the live image; you can submit only if they match",
+      ],
+    },
+    notes: [
+      "Register online on the IAF recruitment portal (iafrecruitment.edcil.co.in) when an Agniveervayu intake is announced.",
+      "Keep the photo, thumb impression and signatures ready before you start, with a working webcam for the live photo.",
+    ],
+    source: {
+      title: "Agniveervayu: documents to upload (IAF recruitment portal)",
+      url: "https://iafrecruitment.edcil.co.in/agniveervayu/uploadDoc.html",
+      publisher: "Indian Air Force, Central Airmen Selection Board",
+      section: "Upload documents page",
+      lastVerified: "2026-12-24",
+    },
+  },
+];
+
 // ---------------------------------------------------------------- Applications
 
 export const APPLICATIONS = {
@@ -2202,6 +2268,7 @@ export const APPLICATIONS = {
   rrb: { name: "RRB", fullName: "Railway Recruitment Boards (Indian Railways)", sets: RRB_SETS },
   rrc: { name: "RRC Central Railway", fullName: "Railway Recruitment Cell, Central Railway", sets: RRC_SETS },
   rbi: { name: "RBI", fullName: "Reserve Bank of India Services Board", sets: RBI_SETS },
+  agniveerVayu: { name: "Agniveervayu", fullName: "Agniveervayu, Indian Air Force (Agnipath scheme)", sets: AGNIVEER_VAYU_SETS },
   nabard: { name: "NABARD", fullName: "National Bank for Agriculture and Rural Development", sets: NABARD_SETS },
   indianBank: { name: "Indian Bank", fullName: "Indian Bank (public sector bank)", sets: INDIAN_BANK_SETS },
   kea: { name: "KEA", fullName: "Karnataka Examinations Authority", sets: KEA_SETS },
