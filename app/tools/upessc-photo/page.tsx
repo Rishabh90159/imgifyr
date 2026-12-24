@@ -90,7 +90,7 @@ export default function UpesscPhotoPage() {
               </WhileOpen>
             </ul>
             <p>
-              Certificates for these forms are PDFs of 20–200 KB; the <Link href="/tools/compress-pdf">PDF compressor</Link>{" "}
+              Certificates for these forms are PDFs of 20–200 KB; <Link href="/tools/compress-pdf-to-200kb">compress PDF to 200KB</Link>{" "}
               can shrink a large scan.
             </p>
           </WhileOpen>

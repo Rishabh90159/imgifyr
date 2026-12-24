@@ -65,6 +65,10 @@ export default function CuetPhotoPage() {
               saves it at 10–50 KB.
             </li>
           </ol>
+          <p>
+            A disability (UDID) certificate goes up as a PDF of 50–300 KB. Is your scan bigger? Bring it down with the{" "}
+            <Link href="/tools/compress-pdf-to-300kb">300 KB PDF compressor</Link>.
+          </p>
 
           <PrivacyNote>
             <p>Your CUET photo and signature are processed in your browser and never uploaded here.</p>

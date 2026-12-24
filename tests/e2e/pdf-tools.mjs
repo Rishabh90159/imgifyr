@@ -248,7 +248,8 @@ check("titles are unique", titles.size === 4);
   }));
   for (const route of ["/tools/word-to-pdf", "/tools/pdf-to-word", "/tools/merge-pdf"]) {
     check(`header links ${route}`, nav.header.includes(route));
-    check(`footer links ${route}`, nav.footer.includes(route));
+    // Since PR #61 the footer lists the PDF size pages instead of Word/PDF; those stay in the header menu.
+    if (route === "/tools/merge-pdf") check(`footer links ${route}`, nav.footer.includes(route));
   }
   check("footer links the PDF hub", nav.footer.includes("/tools/pdf-tools"));
   check("homepage links the PDF hub", nav.main.includes("/tools/pdf-tools"));

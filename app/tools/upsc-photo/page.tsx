@@ -71,7 +71,9 @@ export default function UpscPhotoPage() {
           </ul>
           <p>
             Applying for NDA or CDS? See the <Link href="/tools/nda-cds-photo">NDA and CDS photo</Link> page. To change a
-            background to white, use the <Link href="/tools/white-background-photo">white background tool</Link>.
+            background to white, use the <Link href="/tools/white-background-photo">white background tool</Link>. Category,
+            disability and other certificates in the form are PDFs of 50–300 KB; <Link href="/tools/compress-pdf-to-300kb">compress PDF to 300KB</Link>{" "}
+            if one is larger.
           </p>
 
           <PrivacyNote>

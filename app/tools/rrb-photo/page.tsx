@@ -74,7 +74,9 @@ export default function RrbPhotoPage() {
           <p>
             ALP, JE and other notices set their own rules: choose <strong>Other</strong> in the tool and enter the numbers
             from your CEN. Central Railway Act Apprentices have a separate{" "}
-            <Link href="/tools/rrc-apprentice-photo">railway apprentice photo page</Link>.
+            <Link href="/tools/rrc-apprentice-photo">railway apprentice photo page</Link>. Asking for a free travel pass?
+            Your SC/ST certificate must be a PDF under 400 KB; <Link href="/tools/compress-pdf-to-300kb">compress PDF to 300KB</Link>{" "}
+            keeps it safely below.
           </p>
 
           <PrivacyNote>

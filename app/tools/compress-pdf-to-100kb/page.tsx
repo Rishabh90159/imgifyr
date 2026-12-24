@@ -24,7 +24,7 @@ const faqs: FaqItem[] = [
   },
   {
     question: "How do I compress a PDF under 100KB?",
-    answer: "Choose the PDF and select Compress; the PDF size reducer saves it at 100 KB or less, keeping it as readable as it can.",
+    answer: "Choose the PDF and select Compress; the PDF size reducer brings the file size to 100 KB or under, keeping it as readable as it can.",
   },
   {
     question: "Why is my PDF still above 100KB?",
@@ -50,12 +50,12 @@ export default function CompressPdfTo100kbPage() {
     <ToolPageShell
       tool={tool}
       h1="Compress PDF to 100KB"
-      intro={<p>Shrink a PDF to 100 KB or less, one of the tightest limits upload forms set.</p>}
+      intro={<p>Shrink a PDF to less than 100 KB, one of the tightest limits upload forms set.</p>}
       schemaDescription={description}
       faqs={faqs}
       content={
         <>
-          <h2>How to compress a PDF to 100KB</h2>
+          <h2>How to compress or resize a PDF to 100KB</h2>
           <ol>
             <li>Choose the PDF; the target is already 100 KB.</li>
             <li>
