@@ -2256,6 +2256,46 @@ const AGNIVEER_VAYU_SETS: RequirementSet[] = [
   },
 ];
 
+// ---------------------------------------------------------------- Army Agniveer (Join Indian Army)
+// Indian Army "e-Book: An illustrative guidance for Agniveers" (amended 11 Feb 2026, joinindianarmy.nic.in), Part VI,
+// para 17.10, page 28: in the online application the candidate uploads a recent colour passport-size photograph of
+// 5–20 KB and a scanned signature of 5–10 KB. No pixel size or file format is stated (the tool saves JPG). Para 17.1:
+// Agniveer applications generally open in February/March; registration on JIA is through Aadhaar or the
+// matriculation certificate via DigiLocker.
+
+const ARMY_AGNIVEER_SETS: RequirementSet[] = [
+  {
+    id: "army-agniveer-online-application",
+    name: "Agniveer online application (Indian Army, Join Indian Army website)",
+    photo: {
+      kind: "photo",
+      format: "JPG",
+      minKB: 5,
+      maxKB: 20,
+      rules: ["Recent colour passport-size photograph", "5–20 KB"],
+    },
+    signature: {
+      kind: "signature",
+      format: "JPG",
+      minKB: 5,
+      maxKB: 10,
+      rules: ["Scanned signature", "5–10 KB"],
+    },
+    notes: [
+      "Register on joinindianarmy.nic.in first, with your Aadhaar number or matriculation certificate through DigiLocker; your name and date of birth must match the Class 10 certificate.",
+      "Agniveer applications generally open in February or March; the photo and signature are uploaded right after the personal details.",
+      "No pixel size or file type is specified; the tool saves a JPG inside the KB range.",
+    ],
+    source: {
+      title: "e-Book: An Illustrative Guidance for Agniveers (amended 11 Feb 2026)",
+      url: "https://joinindianarmy.nic.in/writereaddata/Portal/Images/pdf/Amdt_e_Book_Agniveer_and_Recruitment_Process_11_FEB_2026.pdf",
+      publisher: "Indian Army, Join Indian Army (Directorate General of Recruiting)",
+      section: "Part VI, online application procedure, para 17.10, page 28",
+      lastVerified: "2026-12-24",
+    },
+  },
+];
+
 // ---------------------------------------------------------------- Applications
 
 export const APPLICATIONS = {
@@ -2268,6 +2308,7 @@ export const APPLICATIONS = {
   rrb: { name: "RRB", fullName: "Railway Recruitment Boards (Indian Railways)", sets: RRB_SETS },
   rrc: { name: "RRC Central Railway", fullName: "Railway Recruitment Cell, Central Railway", sets: RRC_SETS },
   rbi: { name: "RBI", fullName: "Reserve Bank of India Services Board", sets: RBI_SETS },
+  armyAgniveer: { name: "Army Agniveer", fullName: "Agniveer, Indian Army (Agnipath scheme)", sets: ARMY_AGNIVEER_SETS },
   agniveerVayu: { name: "Agniveervayu", fullName: "Agniveervayu, Indian Air Force (Agnipath scheme)", sets: AGNIVEER_VAYU_SETS },
   nabard: { name: "NABARD", fullName: "National Bank for Agriculture and Rural Development", sets: NABARD_SETS },
   indianBank: { name: "Indian Bank", fullName: "Indian Bank (public sector bank)", sets: INDIAN_BANK_SETS },

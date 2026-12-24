@@ -14,6 +14,7 @@ const OFFICIAL_HOSTS = [
   "sbi.bank.in",
   "afcat.edcil.co.in",
   "iafrecruitment.edcil.co.in",
+  "joinindianarmy.nic.in",
   "cdn.s3waas.gov.in",
   "uppbpb.gov.in",
   "indiapost.gov.in",
@@ -188,6 +189,7 @@ describe("registry and freshness", () => {
     "rbi-photo": APPLICATIONS.rbi.sets,
     "nabard-photo": APPLICATIONS.nabard.sets,
     "agniveer-vayu-photo": APPLICATIONS.agniveerVayu.sets,
+    "army-agniveer-photo": APPLICATIONS.armyAgniveer.sets,
     "kerala-psc-photo": APPLICATIONS.keralaPsc.sets,
     "tnpsc-photo": APPLICATIONS.tnpsc.sets,
     "bpsc-photo": APPLICATIONS.bpsc.sets,
@@ -210,9 +212,9 @@ describe("registry and freshness", () => {
   });
 
   it("has 114 tools in five navigation groups, each related list pointing to other existing tools", () => {
-    expect(allTools).toHaveLength(123);
+    expect(allTools).toHaveLength(124);
     expect(toolsIn("size").map((t) => t.id)).toEqual(["10kb-photo", "20kb-photo", "30kb-photo", "50kb-photo", "100kb-photo", "200kb-photo", "500kb-photo", "200x230-photo", "413x531-photo", "630x810-photo", "600x600-photo", "140x60-signature", "20kb-signature", "30kb-signature", "mb-to-kb-converter"]);
-    expect(toolsIn("application")).toHaveLength(48);
+    expect(toolsIn("application")).toHaveLength(49);
     expect(toolsIn("image")).toHaveLength(32);
     expect(toolsIn("convert")).toHaveLength(14);
     expect(toolsIn("pdf").map((t) => t.id)).toEqual(["word-to-pdf", "pdf-to-word", "merge-pdf", "compress-pdf", "compress-pdf-to-50kb", "compress-pdf-to-100kb", "compress-pdf-to-200kb", "compress-pdf-to-300kb", "compress-pdf-to-500kb", "compress-pdf-to-1mb", "compress-pdf-to-2mb", "document-scanner", "pdf-to-jpg", "pdf-to-png"]);

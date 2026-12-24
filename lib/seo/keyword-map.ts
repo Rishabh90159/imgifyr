@@ -491,6 +491,13 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     supportedBy: ["/tools/application-photos", "/tools/voter-id-photo", "/tools/20kb-photo"],
   },
   {
+    path: "/tools/army-agniveer-photo",
+    primary: "army agniveer photo size",
+    secondary: ["indian army agniveer photo size", "agniveer photo size", "agniveer signature size", "join indian army photo size", "agniveer photo resizer", "agniveer photo 20 kb"],
+    intent: "application",
+    supportedBy: ["/tools/application-photos", "/tools/agniveer-vayu-photo", "/tools/20kb-photo"],
+  },
+  {
     path: "/tools/agniveer-vayu-photo",
     primary: "agniveer vayu photo size",
     secondary: ["agniveervayu photo size", "air force agniveer photo size", "agniveer vayu signature size", "agniveer vayu thumb impression size", "agniveer slate photo", "agniveer vayu photo resizer"],

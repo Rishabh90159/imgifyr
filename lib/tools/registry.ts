@@ -99,6 +99,7 @@ export type ToolId =
   | "kea-photo"
   | "afcat-photo"
   | "agniveer-vayu-photo"
+  | "army-agniveer-photo"
   | "cuet-photo"
   | "ctet-photo"
   | "up-police-photo"
@@ -1106,7 +1107,18 @@ export const tools: Record<ToolId, ToolDefinition> = {
     summary: "Agniveervayu (Air Force): slate photo 100–200 KB, signature 80–150 KB, left thumb 50–100 KB and parent's signature, all JPG.",
     linkText: "Prepare your Agniveer Vayu photo, signature and thumb",
     category: "application",
-    related: ["afcat-photo", "nda-cds-photo", "thumb-impression-resizer", "signature-resizer", "200kb-photo", "100kb-photo"],
+    related: ["army-agniveer-photo", "afcat-photo", "nda-cds-photo", "thumb-impression-resizer", "signature-resizer", "200kb-photo"],
+    updated: "2026-12-24",
+  },
+  "army-agniveer-photo": {
+    id: "army-agniveer-photo",
+    path: "/tools/army-agniveer-photo",
+    name: "Army Agniveer Photo & Signature",
+    navLabel: "Army Agniveer photo",
+    summary: "Indian Army Agniveer application: passport-size colour photo of 5–20 KB and scanned signature of 5–10 KB.",
+    linkText: "Prepare your Army Agniveer photo and signature",
+    category: "application",
+    related: ["agniveer-vayu-photo", "afcat-photo", "20kb-photo", "10kb-photo", "signature-resizer", "passport-photo-resizer"],
     updated: "2026-12-24",
   },
   "rrc-apprentice-photo": {
@@ -1686,6 +1698,7 @@ export const toolOrder: ToolId[] = [
   "kea-photo",
   "afcat-photo",
   "agniveer-vayu-photo",
+  "army-agniveer-photo",
   "cuet-photo",
   "ctet-photo",
   "up-police-photo",

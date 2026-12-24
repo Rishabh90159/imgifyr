@@ -52,6 +52,7 @@ const ORDER: { id: ApplicationId; tool: ToolId }[] = [
   { id: "kea", tool: "kea-photo" },
   { id: "afcat", tool: "afcat-photo" },
   { id: "agniveerVayu", tool: "agniveer-vayu-photo" },
+  { id: "armyAgniveer", tool: "army-agniveer-photo" },
   { id: "cuet", tool: "cuet-photo" },
   { id: "ctet", tool: "ctet-photo" },
   { id: "upPolice", tool: "up-police-photo" },

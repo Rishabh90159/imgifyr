@@ -27,6 +27,7 @@ const SEARCHED = {
   "/tools/htet-photo": ["htet photo size", "htet photo resizer", "thumb impression", "3.5 cm", "20–50 kb", "white background"],
   "/tools/bihar-police-photo": ["bihar police photo size", "bihar police photo resizer", "hindi", "15–25 kb", "white background"],
   "/tools/uptet-photo": ["uptet photo and signature size", "uptet photo resizer", "live photo", "10–100 kb", "jpg"],
+  "/tools/army-agniveer-photo": ["army agniveer photo size", "agniveer photo resizer", "5–20 kb", "5–10 kb", "digilocker"],
   "/tools/agniveer-vayu-photo": ["agniveer vayu photo size", "agniveer vayu photo resizer", "slate", "100–200 kb", "parent's signature"],
   "/tools/nabard-photo": ["nabard photo size", "nabard grade a photo size", "nabard photo resizer", "200 × 230", "declaration"],
   "/tools/rbi-photo": ["rbi photo size", "rbi photo and signature size", "rbi signature size", "200 × 230", "declaration"],

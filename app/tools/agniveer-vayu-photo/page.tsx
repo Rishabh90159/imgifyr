@@ -63,7 +63,8 @@ export default function AgniveerVayuPhotoPage() {
           </ol>
 
           <p>
-            Applying as an officer instead? See the <Link href="/tools/afcat-photo">AFCAT photo and signature size</Link>.
+            Applying to the Army instead? See the <Link href="/tools/army-agniveer-photo">Army Agniveer photo size</Link>; for
+            officer entry, the <Link href="/tools/afcat-photo">AFCAT photo and signature size</Link>.
           </p>
 
           <PrivacyNote>
