@@ -24,7 +24,7 @@ const faqs: FaqItem[] = [
   },
   {
     question: "How do I compress a PDF to less than 1 MB?",
-    answer: "Use this PDF to 1 MB converter: the target is already 1 MB, so the file comes back below 1 MB, ready for any portal that caps uploads there.",
+    answer: "Use this PDF to 1 MB converter, a PDF size reducer with the target already set to 1 MB: the file comes back under 1 MB, ready for any portal that caps uploads there.",
   },
   {
     question: "Is 1 MB 1,000 KB or 1,024 KB?",
@@ -55,7 +55,7 @@ export default function CompressPdfTo1mbPage() {
       faqs={faqs}
       content={
         <>
-          <h2>Steps to compress a PDF to 1MB</h2>
+          <h2>Steps to compress or resize a PDF to 1MB</h2>
           <ol>
             <li>Open the PDF; the 1 MB target is preselected.</li>
             <li>

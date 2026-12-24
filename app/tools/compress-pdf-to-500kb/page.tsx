@@ -47,7 +47,7 @@ export default function CompressPdfTo500kbPage() {
     <ToolPageShell
       tool={tool}
       h1="Compress PDF to 500KB"
-      intro={<p>Fit resumes, reports and multi-page applications under 500 KB without making them hard to read.</p>}
+      intro={<p>Resize resumes, reports and multi-page applications to fit under 500 KB without making them hard to read.</p>}
       schemaDescription={description}
       faqs={faqs}
       content={

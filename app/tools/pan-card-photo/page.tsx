@@ -69,6 +69,10 @@ export default function PanCardPhotoPage() {
             </li>
           </ol>
           <p>Downloads come out at 200 DPI: the photo below 20 KB, the signature below 10 KB, ready for the Protean form.</p>
+          <p>
+            Proof documents may be PDFs of up to 300 KB per page. A heavy scan? Shrink it with{" "}
+            <Link href="/tools/compress-pdf-to-300kb">compress PDF to 300KB</Link>.
+          </p>
 
           <PrivacyNote>
             <p>Your PAN photo and signature are processed in your browser and never uploaded here.</p>

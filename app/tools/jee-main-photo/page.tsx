@@ -89,7 +89,7 @@ export default function JeeMainPhotoPage() {
             <li>A half-body photo, a mask, hidden ears or a coloured background.</li>
             <li>Filters or face edits: morphed photos count as unfair means.</li>
             <li>
-              A Class 10 marksheet PDF over 300 KB. Shrink it with the <Link href="/tools/compress-pdf">PDF compressor</Link>.
+              A Class 10 marksheet PDF over 300 KB. Shrink it with <Link href="/tools/compress-pdf-to-300kb">compress PDF to 300KB</Link>.
             </li>
           </ul>
 

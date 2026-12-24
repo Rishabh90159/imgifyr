@@ -796,7 +796,7 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     path: "/tools/compress-pdf-to-100kb",
     primary: "compress pdf to 100kb",
     // Search Console, 7 days to 5 Dec 2026: "pdf reducer 100 kb" (a click at 6.7), "pdf size reducer 100 kb" (7.4).
-    secondary: ["reduce pdf size to 100kb", "pdf size reducer 100kb", "compress pdf to 100kb on phone", "pdf reducer 100 kb", "resize pdf to 100kb"],
+    secondary: ["reduce pdf size to 100kb", "pdf size reducer 100kb", "compress pdf to 100kb on phone", "pdf reducer 100 kb", "resize pdf to 100kb", "less than 100kb pdf", "pdf under 100kb"],
     intent: "file-size",
     supportedBy: ["/tools/compress-pdf", "/tools/pdf-tools"],
   },
@@ -827,7 +827,7 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     path: "/tools/compress-pdf-to-500kb",
     primary: "compress pdf to 500kb",
     // Search Console, 28 days to 22 Nov 2026: "pdf compressor 500 kb" (a click at position 22).
-    secondary: ["reduce pdf size to 500kb", "compress resume pdf to 500kb", "reduce multi page pdf size", "pdf compressor 500 kb"],
+    secondary: ["reduce pdf size to 500kb", "compress resume pdf to 500kb", "reduce multi page pdf size", "pdf compressor 500 kb", "resize pdf to 500kb"],
     intent: "file-size",
     supportedBy: ["/tools/compress-pdf", "/tools/pdf-tools"],
   },
@@ -835,7 +835,7 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     path: "/tools/compress-pdf-to-1mb",
     primary: "compress pdf to 1mb",
     // Search Console, 28 days to 22 Nov 2026: "compress pdf to 1mb free", "compress pdf file below 1mb", "1 mb pdf converter".
-    secondary: ["reduce pdf size to 1mb", "compress pdf under 1mb", "compress pdf to 1mb for email", "compress pdf to 1mb free", "compress pdf file below 1mb", "1 mb pdf converter", "pdf converter below 1 mb", "pdf less than 1mb"],
+    secondary: ["reduce pdf size to 1mb", "compress pdf under 1mb", "compress pdf to 1mb for email", "compress pdf to 1mb free", "compress pdf file below 1mb", "1 mb pdf converter", "pdf converter below 1 mb", "pdf less than 1mb", "pdf under 1 mb", "resize pdf to 1mb", "pdf reducer 1 mb"],
     intent: "file-size",
     supportedBy: ["/tools/compress-pdf", "/tools/pdf-tools"],
   },
